@@ -1,68 +1,78 @@
 /**
- * Genera le icone dell'app da un unico disegno.
+ * Genera le icone dell'app dall'immagine di riferimento.
  *
- *   node scripts/genera-icone.mjs
+ *   node scripts/genera-icone.mjs [percorso/immagine.webp]
  *
- * L'icona è la faccia di TraineeUX senza bocca: due occhi, una U e una X,
- * al centro della squircle menta. Senza la bocca gli occhi scendono al centro
- * e crescono un po': la U X è la prima cosa che si legge, anche a 40 pixel.
+ * La sorgente è scripts/icona-sorgente.webp: la squircle menta in rilievo con
+ * gli occhi U e X, già scontornata su fondo trasparente. Le icone si ricavano
+ * da lì e non si ridisegnano, così restano identiche all'originale.
  *
  * Quattro file, perché ogni sistema vuole il suo formato:
- *   icon-192.png, icon-512.png  squircle su fondo trasparente (manifest, browser)
- *   icon-maskable-512.png       fondo pieno, faccia dentro la zona sicura: Android
- *                               ritaglia a cerchio o a goccia, e un'icona che
- *                               arriva al bordo perderebbe gli occhi
- *   apple-touch-icon.png        fondo pieno e niente trasparenza: iOS arrotonda
- *                               da sé, e sulla trasparenza mette il nero
+ *   icon-192.png, icon-512.png  la squircle su trasparente (manifest, browser)
+ *   icon-maskable-512.png       quadrato pieno: Android ritaglia a cerchio o a
+ *                               goccia, e gli occhi devono stare nella zona
+ *                               sicura, un cerchio di raggio 40% del lato
+ *   apple-touch-icon.png        quadrato pieno senza trasparenza: iOS arrotonda
+ *                               da sé gli angoli, e la trasparenza la riempie
+ *                               di nero
+ *
+ * Per i due quadrati pieni si prende la parte interna della squircle, quella
+ * che non tocca gli angoli arrotondati: allargare il fondo con un colore piatto
+ * non funziona, perché la squircle è sfumata dall'alto al basso e il bordo si
+ * vedrebbe.
  */
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
+const SORGENTE = process.argv[2] ?? fileURLToPath(new URL("./icona-sorgente.webp", import.meta.url));
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
 
-const MENTA = "#9fe7c7";
-const MENTA_SCURA = "#6fd4a8";
-const INK = "#0f1117";
-
-/** La faccia, centrata su (250, 252): il centro della parte chiara, che è
- *  spostata in alto a sinistra rispetto al bordo scuro. */
-function faccia(scala) {
-  const occhio = (cx) => `<ellipse cx="${cx}" cy="252" rx="54" ry="58" fill="#fff"/>`;
-  return `
-  <g transform="translate(250 252) scale(${scala}) translate(-250 -252)">
-    <ellipse cx="180" cy="146" rx="62" ry="38" fill="#fff" opacity="0.45" transform="rotate(-24 180 146)"/>
-    <circle cx="292" cy="120" r="11" fill="#fff" opacity="0.35"/>
-    ${occhio(172)}${occhio(328)}
-    <path d="M 155 232 V 258 Q 155 276 172 276 Q 189 276 189 258 V 232"
-          stroke="${INK}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M 311 233 L 345 271 M 345 233 L 311 271"
-          stroke="${INK}" stroke-width="19" stroke-linecap="round" fill="none"/>
-  </g>`;
+/** Il riquadro della squircle: i pixel non trasparenti. */
+async function riquadro(file) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < info.height; y++)
+    for (let x = 0; x < info.width; x++)
+      if (data[(y * info.width + x) * 4 + 3] > 8) {
+        if (x < x0) x0 = x;
+        if (y < y0) y0 = y;
+        if (x > x1) x1 = x;
+        if (y > y1) y1 = y;
+      }
+  return { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
 }
 
-/** squircle: forma arrotondata su trasparente. pieno: tutto il quadrato. */
-function svg({ forma, scala }) {
-  const fondo =
-    forma === "squircle"
-      ? `<rect width="512" height="512" rx="118" fill="${MENTA_SCURA}"/>
-         <rect width="500" height="500" rx="114" fill="${MENTA}"/>`
-      : `<rect width="512" height="512" fill="${MENTA_SCURA}"/>
-         <rect width="500" height="500" fill="${MENTA}"/>`;
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">${fondo}${faccia(scala)}</svg>`,
-  );
+const r = await riquadro(SORGENTE);
+const lato = Math.max(r.width, r.height);
+
+// La squircle intera, centrata in un quadrato trasparente.
+const squircle = await sharp(SORGENTE)
+  .extract(r)
+  .extend({
+    top: Math.floor((lato - r.height) / 2),
+    bottom: Math.ceil((lato - r.height) / 2),
+    left: Math.floor((lato - r.width) / 2),
+    right: Math.ceil((lato - r.width) / 2),
+    background: { r: 0, g: 0, b: 0, alpha: 0 },
+  })
+  .png()
+  .toBuffer();
+
+// La parte interna: rientro di r·(1 − 1/√2), con r il raggio degli angoli
+// (circa il 22% del lato, come le icone di sistema) e un margine.
+const rientro = Math.round(lato * 0.22 * (1 - Math.SQRT1_2)) + Math.round(lato * 0.01);
+const interno = await sharp(squircle)
+  .extract({ left: rientro, top: rientro, width: lato - 2 * rientro, height: lato - 2 * rientro })
+  .flatten({ background: "#75dfc1" })
+  .png()
+  .toBuffer();
+
+async function scrivi(nome, sorgente, px) {
+  await sharp(sorgente).resize(px, px, { kernel: "lanczos3" }).png().toFile(PUBLIC + nome);
+  console.log(`  ${nome}  ${px}×${px}`);
 }
 
-async function scrivi(nome, lato, opzioni, pieno) {
-  let img = sharp(svg(opzioni), { density: 300 }).resize(lato, lato);
-  if (pieno) img = img.flatten({ background: MENTA });
-  await img.png().toFile(PUBLIC + nome);
-  console.log(`  ${nome}  ${lato}×${lato}`);
-}
-
-await scrivi("icon-192.png", 192, { forma: "squircle", scala: 1 });
-await scrivi("icon-512.png", 512, { forma: "squircle", scala: 1 });
-// Zona sicura delle maskable: un cerchio di raggio 40% del lato. La faccia,
-// occhi compresi, ci deve stare dentro con margine.
-await scrivi("icon-maskable-512.png", 512, { forma: "pieno", scala: 0.78 }, true);
-await scrivi("apple-touch-icon.png", 180, { forma: "pieno", scala: 0.9 }, true);
+await scrivi("icon-192.png", squircle, 192);
+await scrivi("icon-512.png", squircle, 512);
+await scrivi("icon-maskable-512.png", interno, 512);
+await scrivi("apple-touch-icon.png", interno, 180);

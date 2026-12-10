@@ -9,10 +9,17 @@ import type { LevelId } from "@/lib/types";
  * ciascuna. Così è markup, arriva con la pagina, scala senza sfocare ed eredita
  * il tema.
  *
- * Non ha bocca: tutte le espressioni stanno negli occhi — forma, palpebre,
- * pupille. Ed è opaca, non lucida: il volume viene da sfumature morbide, una
- * luce in alto a sinistra e un bordo più scuro, come un oggetto di argilla e
- * non di plastica. Niente riflessi bianchi.
+ * Non ha bocca: tutte le espressioni stanno negli occhi. Lo stile è quello
+ * della tavola di riferimento scelta da Gianmarco: una palla opaca, come di
+ * argilla, con la luce in alto a sinistra e il bordo in basso più scuro; occhi
+ * a bottone bianchi in rilievo, con un filo d'ombra sotto; le espressioni
+ * fatte da tratti neri spessi — una linea che taglia la parte alta
+ * dell'occhio, archi, stelle, > <. Niente riflessi lucidi.
+ *
+ * Disegnata e non presa dall'immagine: a 165 pixel per palla, la Bity grande
+ * della correzione (128 punti, cioè quasi 400 pixel su un iPhone) sarebbe
+ * sgranata, e una foto non potrebbe cambiare colore col livello né battere le
+ * palpebre.
  *
  * Nessun "use client": sono forme e animazioni CSS, niente stato. useId si
  * può usare anche lato server, e serve a dare a ogni Bity sfumature sue: con
@@ -80,46 +87,22 @@ const BITY_TINT_BY_LEVEL: Record<LevelId, BityTint> = {
 };
 
 /**
- * Quattro toni per tinta, dalla luce al bordo. Base e deep sono i pastelli
- * dell'app; light e bordo li allungano verso il bianco e verso lo scuro, che è
- * quello che serve per far girare la luce attorno a una forma senza lucidarla.
+ * Quattro toni per tinta, campionati dalla tavola di riferimento: la luce in
+ * alto a sinistra, il colore pieno, l'ombra in basso a destra e il bordo
+ * inferiore.
  */
 const TINTS: Record<BityTint, { light: string; base: string; deep: string; bordo: string }> = {
-  mint: { light: "#d6f7e8", base: "#9fe7c7", deep: "#6fd4a8", bordo: "#4bb98a" },
-  sky: { light: "#d9f1fa", base: "#a8ddf0", deep: "#6cc7e8", bordo: "#46acd3" },
-  butter: { light: "#fff3d1", base: "#ffe3a3", deep: "#f5c76a", bordo: "#dfa83f" },
-  blush: { light: "#ffdcef", base: "#ffb6dc", deep: "#ff8ec9", bordo: "#ee6aae" },
-  plum: { light: "#e6dcfc", base: "#cbb8f7", deep: "#a98ceb", bordo: "#8a68d8" },
+  mint: { light: "#a6efcc", base: "#87d6ac", deep: "#5b9f78", bordo: "#4d8f69" },
+  sky: { light: "#abe6fc", base: "#82c6e8", deep: "#5391b3", bordo: "#4781a4" },
+  butter: { light: "#feea9e", base: "#f3cd79", deep: "#bb924a", bordo: "#ad843e" },
+  blush: { light: "#ffb3d4", base: "#ef96bb", deep: "#b9607e", bordo: "#aa5574" },
+  plum: { light: "#d0b9fa", base: "#b29ae5", deep: "#7e6ab0", bordo: "#6e5c9d" },
 };
 
 const INK = "#0f1117";
 
-/** Centro verticale degli occhi. Senza bocca scendono al centro della palla. */
-const OCCHI_Y = 61;
-
-/**
- * Il corpo si deforma con l'umore: è quello che rende un cerchio un personaggio
- * invece di un bollino. Schiacciato quando esulta o riposa, teso quando è
- * incuriosito. Scala orizzontale, verticale, spostamento in basso.
- */
-const SQUASH: Record<BityMood, [number, number, number]> = {
-  /* Il gradino zero: nessuna emozione, non un'emozione triste. */
-  neutro: [1, 1, 0],
-  felice: [1, 1, 0],
-  /* Il corpo si tira su di mezzo punto: a 44 pixel non si nota da solo, ma si
-     somma alla palpebra storta. */
-  sicuro: [0.985, 1.025, -1],
-  /* Petto in fuori: la sicurezza si vede da come sta. */
-  fiero: [1.03, 1.05, -3],
-  /* Resta dritto anche se esulta: nella scala dei livelli sta in fila con
-     altri quattro, e uno schiacciato in mezzo sembrerebbe difettoso. */
-  trionfante: [1, 1, 0],
-  curioso: [0.975, 1.035, -1],
-  esulta: [1.065, 0.935, 3],
-  pensieroso: [1, 1, 0],
-  spiacente: [1.035, 0.96, 2],
-  assonnato: [1.05, 0.93, 4],
-};
+/** Centro verticale degli occhi: a metà della palla, come nel riferimento. */
+const OCCHI_Y = 62;
 
 /** Occhi che si aprono e si chiudono: a quelli ad arco o strizzati non si
  *  può battere le palpebre. */
@@ -133,8 +116,6 @@ const OCCHI_APERTI = new Set<BityMood>([
   "spiacente",
   "assonnato",
 ]);
-
-const STELLINE = new Set<BityMood>(["trionfante", "esulta"]);
 
 export function Bity({
   mood = "felice",
@@ -171,7 +152,6 @@ export function Bity({
 }) {
   const id = `bity${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const t = TINTS[level ? BITY_TINT_BY_LEVEL[level] : tint];
-  const [sx, sy, ty] = SQUASH[mood];
 
   // Solo la comparsa a molla resta sull'intera figura: quella deve prendere
   // anche l'ombra. Il galleggiamento invece sta più in dentro, sul solo corpo,
@@ -187,7 +167,7 @@ export function Bity({
       className={battePalpebre ? "bity-occhio" : undefined}
       style={battePalpebre ? { animationDelay: ritardo } : undefined}
     >
-      <Occhio cx={cx} cy={OCCHI_Y} mood={mood} lato={lato} pelle={corpo} bianco={`url(#${id}-occhio)`} />
+      <Occhio cx={cx} cy={OCCHI_Y} mood={mood} lato={lato} bianco={`url(#${id}-occhio)`} taglio={`${id}-taglio${lato}`} />
     </g>
   );
 
@@ -205,61 +185,57 @@ export function Bity({
       focusable="false"
     >
       <defs>
-        {/* La luce: in alto a sinistra, sfuma verso il pastello e poi verso un
-            bordo più scuro. In coordinate della figura, non del singolo
-            elemento, così le palpebre — dipinte con la stessa sfumatura — si
-            confondono con la pelle invece di sembrare toppe di un altro tono. */}
-        <radialGradient id={`${id}-corpo`} gradientUnits="userSpaceOnUse" cx="46" cy="42" r="62">
+        {/* La luce: una zona più chiara in alto a sinistra, poi colore quasi
+            pieno su tutta la palla. Come nell'argilla, il volume si vede dal
+            bordo, non da una sfumatura forte. In coordinate della figura. */}
+        <radialGradient id={`${id}-corpo`} gradientUnits="userSpaceOnUse" cx="40" cy="34" r="72">
           <stop offset="0" stopColor={t.light} />
-          <stop offset="0.42" stopColor={t.base} />
-          <stop offset="0.8" stopColor={t.deep} />
-          <stop offset="1" stopColor={t.bordo} />
+          <stop offset="0.48" stopColor={t.base} />
+          <stop offset="0.8" stopColor={t.base} />
+          <stop offset="1" stopColor={t.deep} />
         </radialGradient>
-        {/* Luce di rimbalzo dal basso: è il dettaglio che fa leggere una
-            sfera opaca invece di un disco sfumato. */}
-        <radialGradient id={`${id}-rimbalzo`} gradientUnits="userSpaceOnUse" cx="56" cy="104" r="34">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.32" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        {/* Il bordo: un anello più scuro, più marcato in basso, dove la palla
+            gira e non prende luce. */}
+        <radialGradient id={`${id}-bordo`} gradientUnits="userSpaceOnUse" cx="60" cy="57" r="48">
+          <stop offset="0.78" stopColor={t.bordo} stopOpacity="0" />
+          <stop offset="1" stopColor={t.bordo} stopOpacity="0.75" />
         </radialGradient>
-        {/* L'occhio è una piccola sfera incassata: bianco al centro, appena
-            in ombra verso il bordo alto, dove la palpebra lo copre. */}
-        <radialGradient id={`${id}-occhio`} cx="0.5" cy="0.62" r="0.62">
+        {/* L'ombra sotto la palla, sfumata con un gradiente e non con un
+            filtro: si anima insieme al galleggiamento, e animare un filtro
+            rallenta i telefoni. */}
+        <radialGradient id={`${id}-ombra`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor={INK} stopOpacity="0.28" />
+          <stop offset="1" stopColor={INK} stopOpacity="0" />
+        </radialGradient>
+        {/* Il bottone dell'occhio: bianco, appena grigio verso il basso,
+            dove il rilievo gira e prende meno luce. */}
+        <linearGradient id={`${id}-occhio`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.68" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#dfe4ea" />
-        </radialGradient>
+          <stop offset="0.6" stopColor="#fbfbfc" />
+          <stop offset="1" stopColor="#e3e6ea" />
+        </linearGradient>
       </defs>
 
       {/* Ombra di contatto. Sta fuori dal gruppo che galleggia, e resta
           inchiodata a terra: quando il corpo sale lei si stringe, quando
           scende si allarga. */}
       <g className={float ? "bity-ombra" : undefined}>
-        <ellipse cx="60" cy="108" rx="27" ry="4.5" fill={INK} opacity="0.08" />
-        <ellipse cx="60" cy="108" rx="18" ry="3" fill={INK} opacity="0.06" />
+        <ellipse cx="63" cy="105" rx="38" ry="9" fill={`url(#${id}-ombra)`} />
       </g>
 
       <g className={float ? "animate-bity-float" : undefined}>
-        {STELLINE.has(mood) ? <Sparkles color={t.deep} /> : null}
-
-        {/* Due gruppi annidati e non uno: la deformazione dell'umore sta
-            nell'attributo transform, il respiro in una animazione CSS. Sullo
-            stesso elemento la seconda cancellerebbe la prima. */}
-        <g transform={`translate(60 ${62 + ty}) scale(${sx} ${sy}) translate(-60 -62)`}>
           <g
             className={alive ? "bity-respiro" : undefined}
             style={alive ? { animationDelay: ritardo } : undefined}
           >
-            <ellipse cx="60" cy="62" rx="42" ry="41" fill={corpo} />
-            <ellipse cx="60" cy="62" rx="42" ry="41" fill={`url(#${id}-rimbalzo)`} />
-            {occhio(46, -1)}
-            {occhio(74, 1)}
+            <circle cx="60" cy="62" r="42" fill={corpo} />
+            <circle cx="60" cy="62" r="42" fill={`url(#${id}-bordo)`} />
+            {occhio(47.5, -1)}
+            {occhio(72.5, 1)}
           </g>
-        </g>
 
-        {/* La lente sta fuori dal gruppo che si deforma, come le stelline: un
-            vetro schiacciato non sarebbe piu' un vetro. Dentro il gruppo che
-            galleggia, invece, perche' Bity la tiene in mano e deve salire e
-            scendere con lei. */}
+        {/* La lente sta nel gruppo che galleggia, perche' Bity la tiene in
+            mano e deve salire e scendere con lei. */}
         {lente ? <Lente /> : null}
       </g>
     </svg>
@@ -269,148 +245,138 @@ export function Bity({
 /**
  * Un occhio, con tutta l'espressione dentro.
  *
- * Gli strumenti sono tre: la forma (tondo, ad arco, strizzato), la palpebra
- * — un lembo di pelle che scende sull'occhio, dritto, storto o pesante — e
- * dove guarda la pupilla. Senza bocca, è la palpebra a fare quasi tutto:
- * storta da un lato è sicurezza, abbassata ai lati esterni è tristezza,
- * pesante e bassa è sonno.
+ * Il bottone bianco è in rilievo: un filo d'ombra sotto, e il bianco che
+ * scurisce appena verso il basso. Le espressioni con la palpebra sono una
+ * linea nera spessa che taglia la parte alta dell'occhio: sopra la linea il
+ * bianco non c'è. Inclinata con gli estremi interni in basso è sicurezza,
+ * con gli estremi interni in alto è tristezza, dritta è noia o sonno, a
+ * seconda di quanto scende.
  *
  * lato: -1 per l'occhio sinistro, 1 per il destro, per le espressioni
- * asimmetriche o speculari.
+ * speculari.
  */
 function Occhio({
   cx,
   cy,
   mood,
   lato,
-  pelle,
   bianco,
+  taglio,
 }: {
   cx: number;
   cy: number;
   mood: BityMood;
   lato: -1 | 1;
-  pelle: string;
   bianco: string;
+  taglio: string;
 }) {
-  const sclera = (rx = 10, ry = 11) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={bianco} />;
-  const pupilla = (dx: number, dy: number, r: number) => (
+  const bottone = (r = 10.2) => (
+    <>
+      <ellipse cx={cx} cy={cy + 1.4} rx={r} ry={r * 1.03} fill={INK} opacity="0.16" />
+      <ellipse cx={cx} cy={cy} rx={r} ry={r * 1.03} fill={bianco} />
+    </>
+  );
+  const pupilla = (dx: number, dy: number, r: number, doppia = false) => (
     <>
       <circle cx={cx + dx} cy={cy + dy} r={r} fill={INK} />
-      {/* Un punto di luce piccolo e tenue: dà vita allo sguardo senza fare
-          brillare la faccia. */}
-      <circle cx={cx + dx - r * 0.35} cy={cy + dy - r * 0.42} r={r * 0.26} fill="#ffffff" opacity="0.75" />
+      <circle cx={cx + dx - r * 0.38} cy={cy + dy - r * 0.4} r={r * 0.3} fill="#ffffff" />
+      {doppia ? <circle cx={cx + dx + r * 0.4} cy={cy + dy + r * 0.38} r={r * 0.15} fill="#ffffff" /> : null}
     </>
   );
-  /** Palpebra: il lembo di pelle sopra la linea da (sinistra) a (destra). */
-  const palpebra = (ySx: number, yDx: number, curva = 0): ReactNode => (
-    <>
-      <path
-        d={`M ${cx - 12.5} ${cy - 13.5} H ${cx + 12.5} V ${yDx} Q ${cx} ${(ySx + yDx) / 2 + curva} ${cx - 12.5} ${ySx} Z`}
-        fill={pelle}
-      />
-      <path
-        d={`M ${cx - 10.5} ${ySx + (yDx - ySx) * 0.05} Q ${cx} ${(ySx + yDx) / 2 + curva} ${cx + 10.5} ${yDx - (yDx - ySx) * 0.05}`}
-        stroke={INK}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.85"
-      />
-    </>
+  const tratto = (d: string, w = 3) => (
+    <path d={d} stroke={INK} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
   );
-  const tratto = (d: string) => (
-    <path d={d} stroke={INK} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-  );
+  /**
+   * Occhio con la linea della palpebra da (sinistra, ySx) a (destra, yDx):
+   * il bianco e la pupilla esistono solo sotto la linea.
+   */
+  const conPalpebra = (ySx: number, yDx: number, pupille: ReactNode) => {
+    const x0 = cx - 13;
+    const x1 = cx + 13;
+    const k = (yDx - ySx) / 23;
+    return (
+      <>
+        <clipPath id={taglio}>
+          <path d={`M ${x0} ${ySx - k * 1.5} L ${x1} ${yDx + k * 1.5} L ${x1} ${cy + 14} L ${x0} ${cy + 14} Z`} />
+        </clipPath>
+        <g clipPath={`url(#${taglio})`}>
+          {bottone()}
+          {pupille}
+        </g>
+        {/* Spostata un po' verso l'esterno: fra le due linee resta uno
+            stacco, come nel riferimento, invece di quasi toccarsi al centro. */}
+        {tratto(`M ${cx - 11.5 + lato * 1.3} ${ySx} L ${cx + 11.5 + lato * 1.3} ${yDx}`, 3.5)}
+      </>
+    );
+  };
 
   switch (mood) {
     case "neutro":
       return (
         <>
-          {sclera()}
-          {pupilla(0, 0, 5)}
+          {bottone()}
+          {pupilla(0, 0.3, 3.9)}
         </>
       );
     case "felice":
-      // Pupille grandi e un po' in alto: lo sguardo contento.
+      // Pupille grandi, con due punti di luce.
       return (
         <>
-          {sclera()}
-          {pupilla(0, -1.5, 5.6)}
+          {bottone()}
+          {pupilla(-0.4, -0.3, 4.9, true)}
         </>
       );
     case "sicuro": {
-      // Palpebre a mezz'asta inclinate nello stesso verso, e sguardo di lato:
-      // "so quello che faccio". Non speculari, a differenza di spiacente: è
-      // l'asimmetria della faccia intera a fare la differenza fra sicurezza e
-      // tristezza.
-      return (
-        <>
-          {sclera()}
-          {pupilla(2.2, 1.8, 5)}
-          {palpebra(cy - 1.5, cy - 5.5)}
-        </>
-      );
+      // Linee con gli estremi interni più bassi: lo sguardo di chi sa
+      // quello che fa.
+      const esterno = cy - 6.4;
+      const interno = cy - 3.6;
+      return lato < 0
+        ? conPalpebra(esterno, interno, pupilla(0.4, 1.8, 3.8))
+        : conPalpebra(interno, esterno, pupilla(-0.4, 1.8, 3.8));
     }
     case "fiero":
       // Occhi ad arco: sorride con gli occhi.
-      return tratto(`M ${cx - 8.5} ${cy + 3} Q ${cx} ${cy - 8} ${cx + 8.5} ${cy + 3}`);
+      return tratto(`M ${cx - 9.8} ${cy + 3.4} Q ${cx} ${cy - 8.2} ${cx + 9.8} ${cy + 3.4}`, 3.8);
     case "trionfante": {
-      // Pupille a stella.
-      const r = 7.5;
-      const s = `M ${cx} ${cy - r} L ${cx + r * 0.3} ${cy - r * 0.3} L ${cx + r} ${cy} L ${cx + r * 0.3} ${cy + r * 0.3} L ${cx} ${cy + r} L ${cx - r * 0.3} ${cy + r * 0.3} L ${cx - r} ${cy} L ${cx - r * 0.3} ${cy - r * 0.3} Z`;
+      // Pupille a stella, coi lati incurvati.
+      const r = 7.2;
+      const q = r * 0.22;
+      const stella = `M ${cx} ${cy - r} Q ${cx + q} ${cy - q} ${cx + r} ${cy} Q ${cx + q} ${cy + q} ${cx} ${cy + r} Q ${cx - q} ${cy + q} ${cx - r} ${cy} Q ${cx - q} ${cy - q} ${cx} ${cy - r} Z`;
       return (
         <>
-          {sclera(10.5, 11.5)}
-          <path d={s} fill={INK} />
+          {bottone()}
+          <path d={stella} fill={INK} />
         </>
       );
     }
     case "esulta":
       // Strizzati: > <
       return lato < 0
-        ? tratto(`M ${cx - 6} ${cy - 7} L ${cx + 5} ${cy} L ${cx - 6} ${cy + 7}`)
-        : tratto(`M ${cx + 6} ${cy - 7} L ${cx - 5} ${cy} L ${cx + 6} ${cy + 7}`);
-    case "curioso": {
-      // Spalancati, e uno più grande dell'altro: la curiosità è un po' storta.
-      const k = lato < 0 ? 1 : 1.16;
+        ? tratto(`M ${cx - 7} ${cy - 8.4} L ${cx + 6} ${cy} L ${cx - 7} ${cy + 8.4}`, 4)
+        : tratto(`M ${cx + 7} ${cy - 8.4} L ${cx - 6} ${cy} L ${cx + 7} ${cy + 8.4}`, 4);
+    case "curioso":
+      // Occhi più grandi, pupille piccole che guardano in alto.
       return (
         <>
-          {sclera(10.5 * k, 11.5 * k)}
-          {pupilla(0, -1, 3.8 * k)}
+          {bottone(11.2)}
+          {pupilla(-1.6, -1.8, 3.4)}
         </>
       );
-    }
     case "pensieroso":
-      // Guarda di lato verso l'alto, palpebre appena abbassate.
-      return (
-        <>
-          {sclera()}
-          {pupilla(-4, -1, 4.6)}
-          {palpebra(cy - 8.5, cy - 8.5)}
-        </>
-      );
+      // Linea dritta in alto, pupille che guardano su, a filo della linea.
+      return conPalpebra(cy - 4, cy - 4, pupilla(0.8, -0.4, 3.9));
     case "spiacente": {
-      // Palpebre che scendono verso l'esterno e sguardo in basso.
-      const esterno = cy - 0.5;
-      const interno = cy - 7.5;
-      return (
-        <>
-          {sclera()}
-          {pupilla(0, 3.5, 4.6)}
-          {lato < 0 ? palpebra(esterno, interno) : palpebra(interno, esterno)}
-        </>
-      );
+      // Linee con gli estremi interni più alti, sguardo in basso.
+      const esterno = cy - 3.2;
+      const interno = cy - 6.6;
+      return lato < 0
+        ? conPalpebra(esterno, interno, pupilla(0, 2.4, 3.8))
+        : conPalpebra(interno, esterno, pupilla(0, 2.4, 3.8));
     }
     case "assonnato":
-      // Palpebre pesanti, a metà dell'occhio.
-      return (
-        <>
-          {sclera()}
-          {pupilla(0, 4, 4.4)}
-          {palpebra(cy + 1.5, cy + 1.5, 3)}
-        </>
-      );
+      // Palpebre a metà: resta solo la parte bassa dell'occhio.
+      return conPalpebra(cy - 0.6, cy - 0.6, pupilla(0, 2.6, 3.9));
   }
 }
 
@@ -433,19 +399,6 @@ function Lente() {
         strokeWidth="7.5"
         strokeLinecap="round"
       />
-    </g>
-  );
-}
-
-/** Stelline dell'esultanza: fuori dal corpo, così non si deformano con lui. */
-function Sparkles({ color }: { color: string }) {
-  const star = (x: number, y: number, s: number) =>
-    `M ${x} ${y - s} Q ${x} ${y} ${x + s} ${y} Q ${x} ${y} ${x} ${y + s} Q ${x} ${y} ${x - s} ${y} Q ${x} ${y} ${x} ${y - s} Z`;
-  return (
-    <g fill={color}>
-      <path d={star(15, 40, 7)} opacity="0.75" />
-      <path d={star(105, 50, 5.5)} opacity="0.6" />
-      <path d={star(22, 88, 4.5)} opacity="0.5" />
     </g>
   );
 }
