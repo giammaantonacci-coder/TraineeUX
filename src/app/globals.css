@@ -4,7 +4,9 @@
   /* Superfici */
   --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-muted: #f5f7f9;
+  /* Traslucido come le card: un grigio pieno, sulla luce pastello, sembrava
+     una toppa. */
+  --color-surface-muted: rgb(255 255 255 / 0.5);
   --color-ink: #0f1117;
   --color-ink-soft: #1b1e28;
   --color-ink-muted: #5d6472;
@@ -24,6 +26,10 @@
 
   --radius-card: 28px;
   --radius-pill: 999px;
+
+  /* Il fondo della pagina, sotto la luce pastello. Le finestre di dialogo e
+     tutto ciò che resta pieno usano ancora canvas, bianco. */
+  --color-fondo: #f3f6f5;
 }
 
 :root {
@@ -34,11 +40,39 @@
    di rotta, e con lo scorrimento morbido quel ritorno diventa un'animazione
    che si somma all'attesa: la navigazione sembra piu' lenta di quanto sia. */
 
-html,
+html {
+  background: var(--color-fondo);
+}
+
+/* Body trasparente: lo strato di luce qui sotto sta a z-index -1, e un fondo
+   pieno sul body lo coprirebbe. */
 body {
-  background: var(--color-canvas);
+  background: transparent;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * La luce sotto il vetro.
+ *
+ * Tre macchie dei pastelli dell'app — menta in alto a sinistra, cielo a
+ * destra, lilla in basso — su un fondo appena verde. È quello che il vetro
+ * delle card lascia passare, e che dà colore a superfici altrimenti bianche.
+ *
+ * Fisso e non sul body: con background-attachment: fixed iOS lo ignora, e la
+ * luce scorrerebbe via con la pagina. Un livello fisso resta fermo mentre il
+ * contenuto gli scorre sopra, che è proprio l'effetto del vetro.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 0% 0%, rgb(159 231 199 / 0.7), transparent 70%),
+    radial-gradient(55% 38% at 100% 22%, rgb(168 221 240 / 0.62), transparent 70%),
+    radial-gradient(70% 45% at 25% 100%, rgb(203 184 247 / 0.5), transparent 70%);
 }
 
 /* Il margine predefinito di figure va azzerato, altrimenti il browser gli
@@ -82,19 +116,58 @@ body {
    esercizio erano invisibili da sempre, e il bordo del non letto nel centro
    notifiche lo sarebbe stato uguale. */
 @layer components {
+  /*
+   * Le card sono vetro: bianco traslucido con un filo di luce sul bordo alto.
+   *
+   * Niente backdrop-filter qui. Sotto una card c'è solo la luce del fondo,
+   * che è già sfumata: la sfocatura non cambierebbe niente di visibile e
+   * costerebbe un passaggio di composizione per ogni card, dieci o venti a
+   * schermata, a ogni fotogramma di scorrimento. La sfocatura vera sta solo
+   * dove sotto passa del contenuto: la barra di navigazione e quella di
+   * consegna.
+   *
+   * Dimensioni, raggi e bordi restano quelli di prima: cambia la superficie,
+   * non l'impaginazione. Il bordo è ancora di un pixel, solo bianco invece che
+   * grigio, e la card scura usa un anello interno invece di un bordo per non
+   * crescere di un pixel rispetto a prima.
+   */
   .card-dark {
-    background: var(--color-ink);
+    background: rgb(15 17 23 / 0.88);
     color: #fff;
     border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 14px 32px -20px rgb(15 17 23 / 0.6);
   }
 
   .card-light {
-    background: var(--color-surface);
+    background: rgb(255 255 255 / 0.62);
     border-radius: var(--radius-card);
-    /* Su fondo bianco l'ombra da sola non basta a staccare la card:
-       serve il filo di bordo, altrimenti sparisce. */
-    border: 1px solid rgba(15, 17, 23, 0.08);
-    box-shadow: 0 1px 2px rgba(15, 17, 23, 0.03), 0 10px 30px -24px rgba(15, 17, 23, 0.5);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 1px 2px rgb(15 17 23 / 0.04),
+      0 12px 32px -22px rgb(15 17 23 / 0.45);
+  }
+
+  /* Le card colorate (il prossimo esercizio, le testate dei moduli): la tinta
+     pastello resta, con la stessa luce sul bordo del vetro bianco. Anello
+     interno e non bordo, perché prima non ne avevano e non devono crescere. */
+  .vetro-tinta {
+    background-image: linear-gradient(150deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0) 60%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.55),
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 12px 28px -20px rgb(15 17 23 / 0.4);
+  }
+
+  /* Vetro sfocato vero, per ciò che sta sopra il contenuto che scorre. */
+  .vetro-sfocato {
+    background: rgb(255 255 255 / 0.6);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.8);
   }
 }
 
@@ -272,7 +345,12 @@ body {
      circa ventotto pixel dal bordo, quindi trentasei lo coprono con otto pixel
      di margine. Sotto, le scritte tornano a toccarlo. */
   height: max(env(safe-area-inset-top), 2.25rem);
-  background: var(--color-canvas);
+  /* Vetro e non bianco pieno: sopra la luce pastello una fascia bianca
+     sembrava una toppa. Il contenuto che scorre sotto l'orologio resta
+     illeggibile grazie alla sfocatura, che è quello che serve. */
+  background: rgb(243 246 245 / 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
   pointer-events: none;
 }
 

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#e4f4ec",
   // Serve perché env(safe-area-inset-bottom) abbia un valore reale:
   // è quello che tiene la nav flottante sopra la barra home dell'iPhone.
   viewportFit: "cover",

@@ -1,3 +1,4 @@
+import { useId, type ReactNode } from "react";
 import type { LevelId } from "@/lib/types";
 
 /**
@@ -8,7 +9,16 @@ import type { LevelId } from "@/lib/types";
  * ciascuna. Così è markup, arriva con la pagina, scala senza sfocare ed eredita
  * il tema.
  *
- * Nessun "use client": sono forme e animazioni CSS, niente stato.
+ * Non ha bocca: tutte le espressioni stanno negli occhi — forma, palpebre,
+ * pupille. Ed è opaca, non lucida: il volume viene da sfumature morbide, una
+ * luce in alto a sinistra e un bordo più scuro, come un oggetto di argilla e
+ * non di plastica. Niente riflessi bianchi.
+ *
+ * Nessun "use client": sono forme e animazioni CSS, niente stato. useId si
+ * può usare anche lato server, e serve a dare a ogni Bity sfumature sue: con
+ * id ripetuti, il primo Bity della pagina presterebbe le sue agli altri, e se
+ * fosse dentro una finestra chiusa (display: none) le sfumature sparirebbero
+ * per tutti.
  */
 
 /**
@@ -69,94 +79,62 @@ const BITY_TINT_BY_LEVEL: Record<LevelId, BityTint> = {
   expert: "plum",
 };
 
-const TINTS: Record<BityTint, { base: string; deep: string }> = {
-  mint: { base: "#9fe7c7", deep: "#6fd4a8" },
-  sky: { base: "#a8ddf0", deep: "#6cc7e8" },
-  butter: { base: "#ffe3a3", deep: "#f5c76a" },
-  blush: { base: "#ffb6dc", deep: "#ff8ec9" },
-  plum: { base: "#cbb8f7", deep: "#a98ceb" },
+/**
+ * Quattro toni per tinta, dalla luce al bordo. Base e deep sono i pastelli
+ * dell'app; light e bordo li allungano verso il bianco e verso lo scuro, che è
+ * quello che serve per far girare la luce attorno a una forma senza lucidarla.
+ */
+const TINTS: Record<BityTint, { light: string; base: string; deep: string; bordo: string }> = {
+  mint: { light: "#d6f7e8", base: "#9fe7c7", deep: "#6fd4a8", bordo: "#4bb98a" },
+  sky: { light: "#d9f1fa", base: "#a8ddf0", deep: "#6cc7e8", bordo: "#46acd3" },
+  butter: { light: "#fff3d1", base: "#ffe3a3", deep: "#f5c76a", bordo: "#dfa83f" },
+  blush: { light: "#ffdcef", base: "#ffb6dc", deep: "#ff8ec9", bordo: "#ee6aae" },
+  plum: { light: "#e6dcfc", base: "#cbb8f7", deep: "#a98ceb", bordo: "#8a68d8" },
 };
 
 const INK = "#0f1117";
 
-type Eyes = "aperti" | "spalancati" | "felici" | "chiusi" | "laterali" | "bassi";
-type Mouth =
-  | "sorriso"
-  | "cerchietto"
-  | "aperta"
-  | "linea"
-  | "dritta"
-  | "sghemba"
-  | "incerta"
-  | "riposo";
-type Brows = "alzato" | "preoccupate";
-
-interface Face {
-  /** deformazione del corpo: scala orizzontale, verticale, spostamento in basso */
-  squash: [number, number, number];
-  eyes: Eyes;
-  mouth: Mouth;
-  brows?: Brows;
-  sparkles?: boolean;
-}
+/** Centro verticale degli occhi. Senza bocca scendono al centro della palla. */
+const OCCHI_Y = 61;
 
 /**
  * Il corpo si deforma con l'umore: è quello che rende un cerchio un personaggio
  * invece di un bollino. Schiacciato quando esulta o riposa, teso quando è
- * incuriosito.
+ * incuriosito. Scala orizzontale, verticale, spostamento in basso.
  */
-const FACES: Record<BityMood, Face> = {
-  /* Il gradino zero: nessuna emozione, non un'emozione triste. Bocca dritta e
-     corpo fermo — se fosse anche solo un po' curva sembrerebbe contento, e la
-     scala partirebbe dal secondo gradino. */
-  neutro: { squash: [1, 1, 0], eyes: "aperti", mouth: "dritta" },
-  felice: { squash: [1, 1, 0], eyes: "aperti", mouth: "sorriso" },
-  /* Sicuro di se': il sorriso storto e il sopracciglio alzato. L'asimmetria e'
-     tutta la differenza fra "contento" e "so quello che faccio" — un sorriso
-     simmetrico non ha mai fatto quell'effetto. Il corpo si tira su di mezzo
-     punto, che a 44 pixel non si nota da solo ma si somma. */
-  sicuro: {
-    squash: [0.985, 1.025, -1],
-    eyes: "aperti",
-    mouth: "sghemba",
-    brows: "alzato",
-  },
-  /* Fiero: petto in fuori e occhi ad arco. Un gradino sopra il sorriso storto,
-     uno sotto l'esultanza — qui la sicurezza si vede da come sta, non da cosa
-     fa. */
-  fiero: { squash: [1.03, 1.05, -3], eyes: "felici", mouth: "sorriso" },
-  /* Il gradino piu' alto di una scala, che e' un'altra cosa dall'esultanza.
-     Ha le stelline e la bocca aperta come "esulta", ma il corpo resta dritto:
-     l'esultanza schiaccia perche' e' un momento — il salto dopo un punteggio
-     alto — mentre qui si sta in fila con altri quattro, e uno schiacciato in
-     mezzo a quattro tondi sembra difettoso, non euforico. */
-  trionfante: {
-    squash: [1, 1, 0],
-    eyes: "felici",
-    mouth: "aperta",
-    sparkles: true,
-  },
-  curioso: {
-    squash: [0.975, 1.035, -1],
-    eyes: "spalancati",
-    mouth: "cerchietto",
-    brows: "alzato",
-  },
-  esulta: {
-    squash: [1.065, 0.935, 3],
-    eyes: "felici",
-    mouth: "aperta",
-    sparkles: true,
-  },
-  pensieroso: { squash: [1, 1, 0], eyes: "laterali", mouth: "linea" },
-  spiacente: {
-    squash: [1.035, 0.96, 2],
-    eyes: "bassi",
-    mouth: "incerta",
-    brows: "preoccupate",
-  },
-  assonnato: { squash: [1.05, 0.93, 4], eyes: "chiusi", mouth: "riposo" },
+const SQUASH: Record<BityMood, [number, number, number]> = {
+  /* Il gradino zero: nessuna emozione, non un'emozione triste. */
+  neutro: [1, 1, 0],
+  felice: [1, 1, 0],
+  /* Il corpo si tira su di mezzo punto: a 44 pixel non si nota da solo, ma si
+     somma alla palpebra storta. */
+  sicuro: [0.985, 1.025, -1],
+  /* Petto in fuori: la sicurezza si vede da come sta. */
+  fiero: [1.03, 1.05, -3],
+  /* Resta dritto anche se esulta: nella scala dei livelli sta in fila con
+     altri quattro, e uno schiacciato in mezzo sembrerebbe difettoso. */
+  trionfante: [1, 1, 0],
+  curioso: [0.975, 1.035, -1],
+  esulta: [1.065, 0.935, 3],
+  pensieroso: [1, 1, 0],
+  spiacente: [1.035, 0.96, 2],
+  assonnato: [1.05, 0.93, 4],
 };
+
+/** Occhi che si aprono e si chiudono: a quelli ad arco o strizzati non si
+ *  può battere le palpebre. */
+const OCCHI_APERTI = new Set<BityMood>([
+  "neutro",
+  "felice",
+  "sicuro",
+  "trionfante",
+  "curioso",
+  "pensieroso",
+  "spiacente",
+  "assonnato",
+]);
+
+const STELLINE = new Set<BityMood>(["trionfante", "esulta"]);
 
 export function Bity({
   mood = "felice",
@@ -191,19 +169,27 @@ export function Bity({
   label?: string;
   className?: string;
 }) {
-  const { base, deep } = TINTS[level ? BITY_TINT_BY_LEVEL[level] : tint];
-  const face = FACES[mood];
-  const [sx, sy, ty] = face.squash;
+  const id = `bity${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const t = TINTS[level ? BITY_TINT_BY_LEVEL[level] : tint];
+  const [sx, sy, ty] = SQUASH[mood];
 
   // Solo la comparsa a molla resta sull'intera figura: quella deve prendere
   // anche l'ombra. Il galleggiamento invece sta più in dentro, sul solo corpo,
   // perché un'ombra che si alza insieme a chi la proietta non è un'ombra.
   const motion = pop ? "animate-bity-pop" : "";
 
-  // Occhi chiusi o ad arco non hanno palpebre da chiudere.
-  const battePalpebre =
-    alive && (face.eyes === "aperti" || face.eyes === "spalancati" || face.eyes === "laterali" || face.eyes === "bassi");
+  const battePalpebre = alive && OCCHI_APERTI.has(mood);
   const ritardo = `${((seed * 1.37) % 4.6).toFixed(2)}s`;
+
+  const corpo = `url(#${id}-corpo)`;
+  const occhio = (cx: number, lato: -1 | 1) => (
+    <g
+      className={battePalpebre ? "bity-occhio" : undefined}
+      style={battePalpebre ? { animationDelay: ritardo } : undefined}
+    >
+      <Occhio cx={cx} cy={OCCHI_Y} mood={mood} lato={lato} pelle={corpo} bianco={`url(#${id}-occhio)`} />
+    </g>
+  );
 
   return (
     <svg
@@ -218,18 +204,42 @@ export function Bity({
       aria-hidden={label ? undefined : true}
       focusable="false"
     >
+      <defs>
+        {/* La luce: in alto a sinistra, sfuma verso il pastello e poi verso un
+            bordo più scuro. In coordinate della figura, non del singolo
+            elemento, così le palpebre — dipinte con la stessa sfumatura — si
+            confondono con la pelle invece di sembrare toppe di un altro tono. */}
+        <radialGradient id={`${id}-corpo`} gradientUnits="userSpaceOnUse" cx="46" cy="42" r="62">
+          <stop offset="0" stopColor={t.light} />
+          <stop offset="0.42" stopColor={t.base} />
+          <stop offset="0.8" stopColor={t.deep} />
+          <stop offset="1" stopColor={t.bordo} />
+        </radialGradient>
+        {/* Luce di rimbalzo dal basso: è il dettaglio che fa leggere una
+            sfera opaca invece di un disco sfumato. */}
+        <radialGradient id={`${id}-rimbalzo`} gradientUnits="userSpaceOnUse" cx="56" cy="104" r="34">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.32" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
+        {/* L'occhio è una piccola sfera incassata: bianco al centro, appena
+            in ombra verso il bordo alto, dove la palpebra lo copre. */}
+        <radialGradient id={`${id}-occhio`} cx="0.5" cy="0.62" r="0.62">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.68" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#dfe4ea" />
+        </radialGradient>
+      </defs>
+
       {/* Ombra di contatto. Sta fuori dal gruppo che galleggia, e resta
           inchiodata a terra: quando il corpo sale lei si stringe, quando
-          scende si allarga. Prima l'animazione era sull'intera figura, quindi
-          l'ombra si alzava insieme al corpo — e un'ombra che si stacca dal
-          suolo smette di leggersi come ombra, diventa una macchia appesa. */}
+          scende si allarga. */}
       <g className={float ? "bity-ombra" : undefined}>
-        <ellipse cx="60" cy="108" rx="27" ry="4.5" fill={INK} opacity="0.06" />
-        <ellipse cx="60" cy="108" rx="18" ry="3" fill={INK} opacity="0.05" />
+        <ellipse cx="60" cy="108" rx="27" ry="4.5" fill={INK} opacity="0.08" />
+        <ellipse cx="60" cy="108" rx="18" ry="3" fill={INK} opacity="0.06" />
       </g>
 
       <g className={float ? "animate-bity-float" : undefined}>
-        {face.sparkles ? <Sparkles color={deep} /> : null}
+        {STELLINE.has(mood) ? <Sparkles color={t.deep} /> : null}
 
         {/* Due gruppi annidati e non uno: la deformazione dell'umore sta
             nell'attributo transform, il respiro in una animazione CSS. Sullo
@@ -239,36 +249,10 @@ export function Bity({
             className={alive ? "bity-respiro" : undefined}
             style={alive ? { animationDelay: ritardo } : undefined}
           >
-            {/* Volume in tre strati invece di un gradiente: il lato in ombra è
-                il corpo scuro che sporge da sotto quello chiaro, spostato in
-                alto a sinistra verso la luce. */}
-            <ellipse cx="60" cy="62" rx="42" ry="41" fill={deep} />
-            <ellipse cx="57.5" cy="59" rx="39.5" ry="38.5" fill={base} />
-            <ellipse
-              cx="45"
-              cy="43"
-              rx="14"
-              ry="9.5"
-              fill="#ffffff"
-              opacity="0.45"
-              transform="rotate(-28 45 43)"
-            />
-            <circle cx="64" cy="34" r="2.6" fill="#ffffff" opacity="0.32" />
-
-            {face.brows ? <Brows kind={face.brows} /> : null}
-            <g
-              className={battePalpebre ? "bity-occhio" : undefined}
-              style={battePalpebre ? { animationDelay: ritardo } : undefined}
-            >
-              <Eye cx={47} cy={60} kind={face.eyes} />
-            </g>
-            <g
-              className={battePalpebre ? "bity-occhio" : undefined}
-              style={battePalpebre ? { animationDelay: ritardo } : undefined}
-            >
-              <Eye cx={73} cy={60} kind={face.eyes} />
-            </g>
-            <Mouth kind={face.mouth} />
+            <ellipse cx="60" cy="62" rx="42" ry="41" fill={corpo} />
+            <ellipse cx="60" cy="62" rx="42" ry="41" fill={`url(#${id}-rimbalzo)`} />
+            {occhio(46, -1)}
+            {occhio(74, 1)}
           </g>
         </g>
 
@@ -282,143 +266,151 @@ export function Bity({
   );
 }
 
-function Eye({ cx, cy, kind }: { cx: number; cy: number; kind: Eyes }) {
-  if (kind === "felici") {
-    return (
-      <path
-        d={`M ${cx - 8} ${cy + 2} Q ${cx} ${cy - 7} ${cx + 8} ${cy + 2}`}
-        stroke={INK}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        fill="none"
-      />
-    );
-  }
-
-  if (kind === "chiusi") {
-    return (
-      <path
-        d={`M ${cx - 7} ${cy - 1} Q ${cx} ${cy + 4} ${cx + 7} ${cy - 1}`}
-        stroke={INK}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        fill="none"
-      />
-    );
-  }
-
-  const wide = kind === "spalancati";
-  const rx = wide ? 9.4 : 8.4;
-  const ry = wide ? 10.4 : 9.4;
-  const pr = wide ? 4.2 : 4.7;
-  const dx = kind === "laterali" ? 2.6 : 0;
-  const dy = kind === "bassi" ? 2.6 : kind === "spalancati" ? -1 : 0;
-
-  return (
+/**
+ * Un occhio, con tutta l'espressione dentro.
+ *
+ * Gli strumenti sono tre: la forma (tondo, ad arco, strizzato), la palpebra
+ * — un lembo di pelle che scende sull'occhio, dritto, storto o pesante — e
+ * dove guarda la pupilla. Senza bocca, è la palpebra a fare quasi tutto:
+ * storta da un lato è sicurezza, abbassata ai lati esterni è tristezza,
+ * pesante e bassa è sonno.
+ *
+ * lato: -1 per l'occhio sinistro, 1 per il destro, per le espressioni
+ * asimmetriche o speculari.
+ */
+function Occhio({
+  cx,
+  cy,
+  mood,
+  lato,
+  pelle,
+  bianco,
+}: {
+  cx: number;
+  cy: number;
+  mood: BityMood;
+  lato: -1 | 1;
+  pelle: string;
+  bianco: string;
+}) {
+  const sclera = (rx = 10, ry = 11) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={bianco} />;
+  const pupilla = (dx: number, dy: number, r: number) => (
     <>
-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" />
-      <circle cx={cx + dx} cy={cy + dy} r={pr} fill={INK} />
-      <circle cx={cx + dx - 1.5} cy={cy + dy - 2} r="1.5" fill="#ffffff" opacity="0.9" />
+      <circle cx={cx + dx} cy={cy + dy} r={r} fill={INK} />
+      {/* Un punto di luce piccolo e tenue: dà vita allo sguardo senza fare
+          brillare la faccia. */}
+      <circle cx={cx + dx - r * 0.35} cy={cy + dy - r * 0.42} r={r * 0.26} fill="#ffffff" opacity="0.75" />
     </>
   );
-}
-
-function Brows({ kind }: { kind: Brows }) {
-  if (kind === "alzato") {
-    return (
-      <path
-        d="M 66 43.5 Q 73 39 80 43.5"
-        stroke={INK}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        fill="none"
-      />
-    );
-  }
-  return (
+  /** Palpebra: il lembo di pelle sopra la linea da (sinistra) a (destra). */
+  const palpebra = (ySx: number, yDx: number, curva = 0): ReactNode => (
     <>
       <path
-        d="M 39 50 L 53 45.5"
-        stroke={INK}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        fill="none"
+        d={`M ${cx - 12.5} ${cy - 13.5} H ${cx + 12.5} V ${yDx} Q ${cx} ${(ySx + yDx) / 2 + curva} ${cx - 12.5} ${ySx} Z`}
+        fill={pelle}
       />
       <path
-        d="M 81 50 L 67 45.5"
+        d={`M ${cx - 10.5} ${ySx + (yDx - ySx) * 0.05} Q ${cx} ${(ySx + yDx) / 2 + curva} ${cx + 10.5} ${yDx - (yDx - ySx) * 0.05}`}
         stroke={INK}
-        strokeWidth="2.8"
+        strokeWidth="2.4"
         strokeLinecap="round"
         fill="none"
+        opacity="0.85"
       />
     </>
   );
-}
+  const tratto = (d: string) => (
+    <path d={d} stroke={INK} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  );
 
-function Mouth({ kind }: { kind: Mouth }) {
-  switch (kind) {
-    case "sorriso":
+  switch (mood) {
+    case "neutro":
       return (
-        <path
-          d="M 51 79 Q 60 88.5 69 79"
-          stroke={INK}
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <>
+          {sclera()}
+          {pupilla(0, 0, 5)}
+        </>
       );
-    case "cerchietto":
-      return <ellipse cx="60" cy="82" rx="3.6" ry="4.2" fill={INK} />;
-    case "aperta":
-      /* Senza lingua: a 24px un dettaglio rosa di due pixel non si legge come
-         lingua, si legge come un difetto di rendering. */
-      return <path d="M 48 77 Q 60 94 72 77 Z" fill={INK} />;
-    case "linea":
+    case "felice":
+      // Pupille grandi e un po' in alto: lo sguardo contento.
       return (
-        <path
-          d="M 54 84 L 66 80.5"
-          stroke={INK}
-          strokeWidth="3"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <>
+          {sclera()}
+          {pupilla(0, -1.5, 5.6)}
+        </>
       );
-    case "dritta":
-      /* Orizzontale e centrata, a differenza di "linea" che è inclinata: quella
-         legge come perplessità, questa come assenza di espressione. */
+    case "sicuro": {
+      // Palpebre a mezz'asta inclinate nello stesso verso, e sguardo di lato:
+      // "so quello che faccio". Non speculari, a differenza di spiacente: è
+      // l'asimmetria della faccia intera a fare la differenza fra sicurezza e
+      // tristezza.
       return (
-        <path
-          d="M 53.5 81.5 L 66.5 81.5"
-          stroke={INK}
-          strokeWidth="3"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <>
+          {sclera()}
+          {pupilla(2.2, 1.8, 5)}
+          {palpebra(cy - 1.5, cy - 5.5)}
+        </>
       );
-    case "sghemba":
-      /* Un angolo sale e l'altro no. La curva parte bassa a sinistra e finisce
-         alta a destra, così il sorriso resta mezzo. */
+    }
+    case "fiero":
+      // Occhi ad arco: sorride con gli occhi.
+      return tratto(`M ${cx - 8.5} ${cy + 3} Q ${cx} ${cy - 8} ${cx + 8.5} ${cy + 3}`);
+    case "trionfante": {
+      // Pupille a stella.
+      const r = 7.5;
+      const s = `M ${cx} ${cy - r} L ${cx + r * 0.3} ${cy - r * 0.3} L ${cx + r} ${cy} L ${cx + r * 0.3} ${cy + r * 0.3} L ${cx} ${cy + r} L ${cx - r * 0.3} ${cy + r * 0.3} L ${cx - r} ${cy} L ${cx - r * 0.3} ${cy - r * 0.3} Z`;
       return (
-        <path
-          d="M 51.5 80 Q 59 87.5 68 77"
-          stroke={INK}
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <>
+          {sclera(10.5, 11.5)}
+          <path d={s} fill={INK} />
+        </>
       );
-    case "incerta":
+    }
+    case "esulta":
+      // Strizzati: > <
+      return lato < 0
+        ? tratto(`M ${cx - 6} ${cy - 7} L ${cx + 5} ${cy} L ${cx - 6} ${cy + 7}`)
+        : tratto(`M ${cx + 6} ${cy - 7} L ${cx - 5} ${cy} L ${cx + 6} ${cy + 7}`);
+    case "curioso": {
+      // Spalancati, e uno più grande dell'altro: la curiosità è un po' storta.
+      const k = lato < 0 ? 1 : 1.16;
       return (
-        <path
-          d="M 52.5 84 Q 56.5 79.5 60 83.5 Q 63.5 87.5 67.5 83"
-          stroke={INK}
-          strokeWidth="3"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <>
+          {sclera(10.5 * k, 11.5 * k)}
+          {pupilla(0, -1, 3.8 * k)}
+        </>
       );
-    case "riposo":
-      return <ellipse cx="60" cy="83" rx="2.6" ry="3.2" fill={INK} />;
+    }
+    case "pensieroso":
+      // Guarda di lato verso l'alto, palpebre appena abbassate.
+      return (
+        <>
+          {sclera()}
+          {pupilla(-4, -1, 4.6)}
+          {palpebra(cy - 8.5, cy - 8.5)}
+        </>
+      );
+    case "spiacente": {
+      // Palpebre che scendono verso l'esterno e sguardo in basso.
+      const esterno = cy - 0.5;
+      const interno = cy - 7.5;
+      return (
+        <>
+          {sclera()}
+          {pupilla(0, 3.5, 4.6)}
+          {lato < 0 ? palpebra(esterno, interno) : palpebra(interno, esterno)}
+        </>
+      );
+    }
+    case "assonnato":
+      // Palpebre pesanti, a metà dell'occhio.
+      return (
+        <>
+          {sclera()}
+          {pupilla(0, 4, 4.4)}
+          {palpebra(cy + 1.5, cy + 1.5, 3)}
+        </>
+      );
   }
 }
 

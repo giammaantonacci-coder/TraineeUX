@@ -322,7 +322,7 @@ function SuggestionCard({
     return (
       <Link
         href={href}
-        className={`block rounded-[28px] ${ACCENT_BG[mod.accent]} tappable p-5 hover:-translate-y-0.5 md:p-6`}
+        className={`vetro-tinta block rounded-[28px] ${ACCENT_BG[mod.accent]} tappable p-5 hover:-translate-y-0.5 md:p-6`}
       >
         {/* In alto l'icona del modulo a sinistra e le etichette a destra, in
             fondo il pulsante. Le due estremita' della prima riga si tengono

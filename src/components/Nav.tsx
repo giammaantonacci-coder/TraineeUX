@@ -150,7 +150,7 @@ export function BottomNav() {
           leggibile a filo delle etichette. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-canvas via-canvas/85 to-transparent md:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-fondo/70 via-fondo/40 to-transparent backdrop-blur-[3px] [mask-image:linear-gradient(to_top,black_45%,transparent)] md:hidden"
       />
       <div className="fixed inset-x-0 bottom-0 z-40 px-5 pb-[max(1.15rem,env(safe-area-inset-bottom))] md:hidden">
         {/* Da compatta la barra si stringe oltre che abbassarsi: senza, restava
@@ -177,7 +177,7 @@ export function BottomNav() {
               spezzerebbe alla prima voce aggiunta. */}
           <ul
             style={{ gridTemplateColumns: `repeat(${ITEMS.length}, minmax(0, 1fr))` }}
-            className="relative grid rounded-full border border-black/[0.07] bg-white/[0.92] p-1.5 shadow-[0_2px_6px_rgba(15,17,23,0.05),0_18px_40px_-24px_rgba(15,17,23,0.75)] backdrop-blur-xl"
+            className="vetro-sfocato relative grid rounded-full p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(15,17,23,0.05),0_18px_40px_-24px_rgba(15,17,23,0.75)]"
           >
             {/* La pillola scura scorre da una colonna all'altra. La larghezza
                 toglie il padding del contenitore, così un passo di traslazione

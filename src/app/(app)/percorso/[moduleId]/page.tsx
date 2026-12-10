@@ -59,7 +59,7 @@ export default async function ModulePage({
         ‹ Percorso
       </Link>
 
-      <header className={`rounded-[28px] ${ACCENT_BG[mod.accent]} p-6 md:p-8`}>
+      <header className={`vetro-tinta rounded-[28px] ${ACCENT_BG[mod.accent]} p-6 md:p-8`}>
         {/* La stessa icona della card da cui si arriva, e in linea con le
             pillole come sulla home: prima stava sopra, e le due schermate
             usavano due disposizioni diverse per lo stesso identico blocco di

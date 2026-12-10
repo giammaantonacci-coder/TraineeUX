@@ -150,7 +150,7 @@ export function ExerciseRunner({
   if (phase === "intro") {
     return (
       <div>
-        <header className={`rounded-[28px] ${ACCENT_BG[moduleAccent]} p-6 md:p-8`}>
+        <header className={`vetro-tinta rounded-[28px] ${ACCENT_BG[moduleAccent]} p-6 md:p-8`}>
           <div className="flex flex-wrap items-center gap-2">
             <Pill tone="dark">{EXERCISE_TYPE_LABEL[exercise.type]}</Pill>
             <Pill className="bg-white/60">{levelName}</Pill>
@@ -730,7 +730,7 @@ export function ExerciseRunner({
         <div className="fixed inset-x-0 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-30 px-4 md:bottom-6 md:px-6">
           {/* max-w-5xl e il rientro da desktop replicano la colonna del
               contenuto: 224px di barra laterale più 32px di stacco. */}
-          <div className="mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-black/10 bg-white p-2 pl-4 shadow-[0_2px_8px_rgba(15,17,23,0.08),0_18px_36px_-20px_rgba(15,17,23,0.65)] md:ml-[calc(50%-32rem+16rem)]">
+          <div className="vetro-sfocato mx-auto flex max-w-5xl bg-white/[0.97] items-center gap-3 rounded-full p-2 pl-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(15,17,23,0.08),0_18px_36px_-20px_rgba(15,17,23,0.65)] md:ml-[calc(50%-32rem+16rem)]">
             <div className="min-w-0 flex-1">
               {/* Il conteggio cambia a ogni risposta: senza regione live, chi
                   usa uno screen reader non sa di aver completato. */}
