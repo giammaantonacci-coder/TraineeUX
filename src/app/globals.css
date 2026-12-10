@@ -69,9 +69,15 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* La prima riga è una dissolvenza dal colore del fondo: in alto la pagina
+     deve essere a tinta unita, uguale alla fascia che iOS dipinge dietro
+     l'orologio (theme-color). Con la macchia menta che partiva dall'angolo,
+     il colore di iOS, la fascia di vetro della barra di stato e la luce si
+     davano il cambio con tre bordi netti, e la cima sembrava una scala. */
   background:
-    radial-gradient(60% 42% at 0% 0%, rgb(159 231 199 / 0.7), transparent 70%),
-    radial-gradient(55% 38% at 100% 22%, rgb(168 221 240 / 0.62), transparent 70%),
+    linear-gradient(to bottom, var(--color-fondo) 0, rgb(243 246 245 / 0) 10rem),
+    radial-gradient(60% 42% at 0% 14%, rgb(159 231 199 / 0.7), transparent 70%),
+    radial-gradient(55% 38% at 100% 28%, rgb(168 221 240 / 0.62), transparent 70%),
     radial-gradient(70% 45% at 25% 100%, rgb(203 184 247 / 0.5), transparent 70%);
 }
 
@@ -351,6 +357,10 @@ body {
   background: rgb(243 246 245 / 0.72);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
+  /* Sfuma in basso invece di finire con un taglio: sopra il fondo a tinta
+     unita non si vede, e quando sotto scorre il contenuto si dissolve. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
   pointer-events: none;
 }
 

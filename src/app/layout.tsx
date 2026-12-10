@@ -42,7 +42,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e4f4ec",
+  // Lo stesso colore del fondo in cima alla pagina: iOS lo usa per la fascia
+  // dietro l'orologio, e un tono diverso si vedeva come uno scalino.
+  themeColor: "#f3f6f5",
   // Serve perché env(safe-area-inset-bottom) abbia un valore reale:
   // è quello che tiene la nav flottante sopra la barra home dell'iPhone.
   viewportFit: "cover",
