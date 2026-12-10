@@ -68,7 +68,7 @@ export default function PrivacyPage() {
             diciannove del server.
           </Voce>
           <Voce cosa="Amici e cartoline">
-            Chi hai nel giro, chi ti ci ha messo e le cartoline scambiate, con
+            Chi sono i tuoi amici, chi ti ha invitato e le cartoline scambiate, con
             mittente e data. Il codice invito è generato a caso e non contiene
             niente di te. Un&apos;amicizia la crei tu e la sciogli tu, e
             sciogliendola sparisce da tutte e due le parti.
@@ -96,14 +96,15 @@ export default function PrivacyPage() {
           dal Profilo, senza perdere nient&apos;altro.
         </p>
         <p className="mt-3">
-          Anche il giro di amici è sul tuo consenso: nessuno entra senza che tu
-          gli abbia dato il codice o abbia usato il suo, e uscirne è un tocco.
+          Anche gli amici dipendono dal tuo consenso: nessuno ti aggiunge senza
+          che tu gli abbia dato il codice o abbia usato il suo, e togliere un
+          amico è un tocco.
         </p>
       </Sezione>
 
       <Sezione titolo="Quello che vedono i tuoi amici">
         <p>
-          Chi è nel tuo giro vede quattro cose: il{" "}
+          I tuoi amici vedono quattro cose: il{" "}
           <strong className="font-bold text-ink">nome</strong> che hai scelto, il{" "}
           <strong className="font-bold text-ink">livello</strong> a cui sei
           arrivato, gli <strong className="font-bold text-ink">XP</strong> — di

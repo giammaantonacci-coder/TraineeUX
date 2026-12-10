@@ -50,7 +50,7 @@ export default async function AmiciPage({
 
       <PageHeader
         eyebrow="Amici"
-        title="Il tuo giro"
+        title="I tuoi amici"
         bity={{ mood: amici.length === 0 ? "curioso" : "felice", level: io?.livello }}
         subtitle={
           amici.length === 0
@@ -70,7 +70,7 @@ export default async function AmiciPage({
             Qui non c&apos;è ancora nessuno
           </h2>
           <p className="mx-auto mt-2 max-w-sm text-center text-[15px] leading-relaxed text-white/70">
-            Manda il tuo codice a chi vuoi nel giro. Appena entra, comparite
+            Manda il tuo codice a chi vuoi invitare. Appena lo usa, comparite
             tutti e due in classifica.
           </p>
           <div className="mx-auto mt-5 max-w-sm">
@@ -139,7 +139,7 @@ export default async function AmiciPage({
         </ul>
         {amici.length === 0 ? (
           <p className="mt-3 text-[13px] text-ink-muted">
-            Per mandarne una serve almeno un amico nel giro.
+            Per mandarne una ti serve almeno un amico.
           </p>
         ) : null}
       </section>
@@ -148,7 +148,7 @@ export default async function AmiciPage({
         <CampoCodice />
         {amici.length > 0 && dati.codice ? (
           <div className="mt-5 border-t border-black/[0.07] pt-5">
-            <p className="text-sm font-semibold">Porta qualcun altro nel giro</p>
+            <p className="text-sm font-semibold">Invita qualcun altro</p>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
               Manda il tuo codice: vi ritrovate in classifica insieme.
             </p>

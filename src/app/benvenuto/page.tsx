@@ -144,13 +144,13 @@ export default async function BenvenutoPage({
       contenuto: (
         <>
           <h1 className="text-[28px] font-extrabold leading-tight tracking-tight md:text-4xl">
-            Cinque livelli, che non aggiungono strumenti
+            Cinque livelli, decisioni sempre più grandi
           </h1>
           <p className="mt-3 text-[16px] leading-relaxed text-ink-muted">
-            Allargano l&apos;ambito su cui decidi: dallo schermo che hai davanti
-            alle scelte che reggono per anni. Puoi affrontare i moduli
-            nell&apos;ordine che preferisci — i moltiplicatori di XP crescono con
-            il livello.
+            Salendo di livello non impari strumenti nuovi: impari a decidere su
+            cose più grandi. Si parte da un singolo schermo e si arriva a scelte
+            che pesano sul prodotto per anni. Puoi fare i moduli nell&apos;ordine
+            che preferisci; più alto è il livello, più XP vale ogni esercizio.
           </p>
 
           {/* Una lista ordinata, non cinque div: la sequenza dei livelli è

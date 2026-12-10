@@ -91,7 +91,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Risolvi bene un problema visibile e usi quel credito per entrare prima",
+                label: "Risolvi un problema visibile, così la volta dopo ti chiamano prima",
               },
               {
                 id: "c",
@@ -99,7 +99,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Costruisci il design system, per dare coerenza a ciò che esiste",
+                label: "Costruisci subito il design system, per dare coerenza a ciò che esiste",
               },
             ],
             correctId: "b",
@@ -117,11 +117,11 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Espliciti i criteri, dichiari il perimetro, cambi il tuo ruolo",
+                label: "Gli chiarisci i criteri e su cosa decide lui, e smetti di approvare",
               },
               {
                 id: "c",
-                label: "Riduci la frequenza degli incontri, così deve decidere lui",
+                label: "Riduci la frequenza dei vostri incontri, così è costretto a decidere lui",
               },
               {
                 id: "d",
@@ -143,7 +143,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Risolve la coerenza e riporta il design a essere un servizio",
+                label: "Risolve la coerenza, ma riduce il design a un servizio su richiesta",
               },
               {
                 id: "c",
@@ -156,7 +156,7 @@ export const leadModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "È il pendolo organizzativo classico: si centralizza per la coerenza, si perde il contesto di dominio, si decentralizza per il contesto, si perde la coerenza, e si riorganizza ogni diciotto mesi. La (c) è il distrattore più forte perché il design system è parte della soluzione: da solo produce coerenza visiva, non concettuale, e non dice a chi appartengono le decisioni che attraversano i prodotti. Il modello che tiene entrambe le cose è designer incorporati nei team più un nucleo condiviso.",
+              "È il pendolo organizzativo classico: si centralizza per la coerenza, si perde il contesto di dominio, si decentralizza per il contesto, si perde la coerenza, e si riorganizza ogni diciotto mesi. La (c) è la risposta sbagliata più convincente, perché il design system è parte della soluzione: da solo produce coerenza visiva, non concettuale, e non dice a chi appartengono le decisioni che attraversano i prodotti. Il modello che tiene entrambe le cose è designer incorporati nei team più un nucleo condiviso.",
           },
           {
             id: "q4",
@@ -169,7 +169,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Sei esplicito sull'ambito, con esempi, e definite due occasioni",
+                label: "Gli mostri con esempi che serve impatto oltre il suo team, e come",
               },
               {
                 id: "c",
@@ -182,7 +182,7 @@ export const leadModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La (a) e la (c) sono le versioni gentili e le più dannose: la prima gli dice che il criterio non dipende da lui, la seconda costruisce un'aspettativa che fra un anno diventerà rabbia legittima. La (d) è il distrattore interessante perché è un buon complemento e un cattivo sostituto: il giudizio è tuo, e chiedere la diagnosi alla persona giudicata è evitamento travestito da coaching. L'unica versione rispettosa è specifica, con esempi di cosa fa un principal in azienda, e con occasioni reali per dimostrarlo.",
+              "Una persona che non viene promossa ha diritto a sapere esattamente perché, e cosa può fare per arrivarci. Quindi la conversazione deve essere concreta: con esempi di cosa fa un principal in azienda, cioè avere impatto anche fuori dal proprio team, e con occasioni reali per dimostrarlo. È la (b). La (a) e la (c) sembrano gentili e sono le più dannose. La (a) gli dice che la decisione non dipende da lui. La (c) crea un'aspettativa che fra un anno diventerà una rabbia giustificata. La (d) va bene come domanda in più, non al posto della tua valutazione: il giudizio spetta a te, e chiedere alla persona di diagnosticarsi da sola è un modo di evitare la conversazione.",
           },
           {
             id: "q5",
@@ -195,7 +195,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Passi dalle esecuzioni alle decisioni, e rendi pubblici i criteri",
+                label: "Scrivi i criteri con cui giudichi e smetti di rivedere tutto",
               },
               {
                 id: "c",
@@ -203,12 +203,12 @@ export const leadModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Assumi un design manager, per dividere il lavoro di revisione",
+                label: "Assumi un design manager, per dividere con lui il lavoro di revisione",
               },
             ],
             correctId: "b",
             explanation:
-              "La (a) sposta il collo di bottiglia su due persone e lo replica identico. La (c) abbassa la qualità senza aumentare l'autonomia: meno controlli sullo stesso team che non ha imparato a giudicare. La (d) aggiunge un livello gerarchico a un problema di metodo, e costa mesi. La leva è cambiare l'oggetto della revisione: se si discutono i criteri invece dei margini, il team li interiorizza e inizia ad applicarli da solo — che è l'unico modo in cui la qualità scala oltre le tue ore.",
+              "Il problema non è quante revisioni fai, è che il team non sa giudicare senza di te. Finché i criteri stanno solo nella tua testa, ogni decisione deve passare da te. Se li scrivi e nelle revisioni discuti quelli, invece dei dettagli delle schermate, il team impara ad applicarli da solo. È la (b), ed è l'unico modo in cui la qualità regge oltre le tue ore. La (a) sposta il collo di bottiglia su due persone e lo copia identico. La (c) abbassa la qualità senza rendere nessuno più autonomo: meno controlli su un team che non ha ancora imparato a giudicare. La (d) aggiunge un capo a un problema di metodo, e richiede mesi.",
           }
         ],
       },
@@ -384,7 +384,7 @@ export const leadModules: Module[] = [
             description:
               "È chiaro chi decide, su quali evidenze e con quale calendario?",
             excellent:
-              "Due punti se prevedi evidenza raccolta nel tempo, voce di più valutatori e una decisione con un responsabile unico. Un punto se il processo è vago o interamente delegato al manager diretto.",
+              "Due punti se prevedi prove raccolte nel tempo, voce di più valutatori e una decisione con un responsabile unico. Un punto se il processo è vago o interamente delegato al manager diretto.",
           },
           {
             id: "r4",
@@ -392,7 +392,7 @@ export const leadModules: Module[] = [
             description:
               "Hai meccanismi che impediscono che il livello diventi automatico dopo N anni?",
             excellent:
-              "Due punti se richiedi evidenza di impatto già dimostrato e dichiari esplicitamente che il tempo di servizio non è un criterio. Un punto se lo affermi senza meccanismo.",
+              "Due punti se richiedi la prova di un impatto già dimostrato e dichiari esplicitamente che il tempo di servizio non è un criterio. Un punto se lo affermi senza meccanismo.",
           },
           {
             id: "r5",
@@ -405,7 +405,7 @@ export const leadModules: Module[] = [
         expertAnswer: [
           "**Definizione, in una frase.** Un Principal Designer produce risultati che nessun singolo team avrebbe potuto produrre, su problemi che nessuno gli ha assegnato, e lascia dietro di sé capacità che restano quando lui passa ad altro.",
           "**I tre assi, con la soglia esplicita.** Ambito: il Senior possiede un prodotto o un'area e un orizzonte trimestrale; il Principal opera trasversalmente su più team con un orizzonte annuale o pluriennale. Autonomia: il Senior decide come risolvere un problema che gli è stato dato; il Principal identifica quale problema vale la pena risolvere e convince l'organizzazione. Leva: il Senior consegna lavoro eccellente; il Principal cambia il modo in cui il lavoro viene prodotto — attraverso strumenti, standard, o l'aver reso più bravi altri designer.",
-          "**Tre comportamenti osservabili, con la prova richiesta.** Uno: *ha cambiato una direzione di prodotto sulla base di evidenza che ha generato lui*. Prova: la decisione, la ricerca o l'analisi che l'ha innescata, la testimonianza di chi ha deciso. Due: *ha risolto un problema che attraversava più team senza avere autorità gerarchica su nessuno*. Prova: il problema, chi era coinvolto, cosa esiste oggi che prima non esisteva. Tre: *ha reso misurabilmente più capaci altri designer*, tramite uno strumento, un metodo o un affiancamento. Prova: cosa fanno oggi gli altri che prima non facevano, con il loro riscontro diretto.",
+          "**Tre comportamenti osservabili, con la prova richiesta.** Uno: *ha cambiato una direzione di prodotto sulla base di dati che ha raccolto lui*. Prova: la decisione, la ricerca o l'analisi che l'ha innescata, la testimonianza di chi ha deciso. Due: *ha risolto un problema che attraversava più team senza avere autorità gerarchica su nessuno*. Prova: il problema, chi era coinvolto, cosa esiste oggi che prima non esisteva. Tre: *ha reso misurabilmente più capaci altri designer*, tramite uno strumento, un metodo o un affiancamento. Prova: cosa fanno oggi gli altri che prima non facevano, con il loro riscontro diretto.",
           "**Perché servono le prove e non i giudizi.** Ognuno dei tre comportamenti è formulato in modo che la risposta 'sì, lo fa' debba essere accompagnata da un fatto specifico. È questo, e non la formulazione dei criteri, ciò che impedisce a una promozione di essere un'impressione condivisa.",
           "**Processo.** Le evidenze si raccolgono lungo tutto l'anno in un documento che il designer aggiorna e il manager commenta — non si costruisce un dossier a marzo. La valutazione avviene una volta l'anno, con almeno tre voci esterne al rapporto diretto (un PM, un tech lead, un designer di un altro team), perché l'impatto trasversale per definizione si osserva fuori dal proprio team. La decisione finale è mia, singola e motivata per iscritto in mezza pagina che viene condivisa con la persona: un processo collegiale senza un responsabile identificabile produce compromessi che nessuno può spiegare.",
           "**La difesa contro l'anzianità, in tre punti.** Il documento dice esplicitamente che gli anni di esperienza non sono un criterio e che restare Senior a tempo indeterminato è un esito legittimo e rispettato — quest'ultima frase è la più importante del documento intero. La promozione richiede impatto già dimostrato, mai potenziale. E ogni promozione produce una motivazione scritta con i fatti: se la motivazione non si riesce a scrivere in modo convincente, la promozione non è matura.",
@@ -443,7 +443,7 @@ export const leadModules: Module[] = [
       },
       {
         claim:
-          "Puoi quantificare il debito di design e portarlo in una conversazione di prioritizzazione insieme al debito tecnico.",
+          "Puoi quantificare il debito di design e portarlo nella discussione sulle priorità, insieme al debito tecnico.",
         signal:
           "Finché il debito di design non è visibile e quantificato, perde ogni confronto contro una funzione nuova.",
       },
@@ -530,7 +530,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Abbassi il costo, fissi la data di rimozione, rendi visibile lo stato",
+                label: "Rendi più facile migrare, fissi una data e mostri a che punto sono",
               },
               {
                 id: "c",
@@ -556,7 +556,7 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Segmenti la coorte esperta e conti i passi dei loro compiti",
+                label: "Guardi i dati dei soli esperti e conti quanti passi fanno ora",
               },
               {
                 id: "c",
@@ -582,11 +582,11 @@ export const leadModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Che il tempo per le funzioni cross-prodotto è cresciuto del 40%",
+                label: "Che sviluppare funzioni comuni ai prodotti richiede il 40% in più",
               },
               {
                 id: "c",
-                label: "Che i designer sono frustrati e il rischio di uscite è concreto",
+                label: "Che i designer sono frustrati e il rischio che se ne vadano è concreto",
               },
               {
                 id: "d",

@@ -93,7 +93,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Prima il guardrail a valle: ritenzione e attivazione della coorte",
+                label: "Prima controlli se chi si iscrive poi usa davvero il prodotto",
               },
               {
                 id: "c",
@@ -106,7 +106,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Ridurre l'attrito in ingresso aumenta quasi sempre il volume e quasi sempre abbassa la qualità della coorte: si toglie il campo 'dimensione azienda', le iscrizioni salgono, e tre mesi dopo la conversione a pagamento crolla. La (c) è il distrattore metodologicamente educato: allunga un test sulla metrica sbagliata, quindi produce più certezza su una domanda che non conta. La (d) dimezza il passo e non aggiunge conoscenza. Il numero da guardare non è quanti entrano, ma quanti restano e valgono.",
+              "Ridurre l'attrito in ingresso aumenta quasi sempre il volume e quasi sempre abbassa la qualità della coorte: si toglie il campo 'dimensione azienda', le iscrizioni salgono, e tre mesi dopo la conversione a pagamento crolla. La (c) è la risposta sbagliata più educata dal punto di vista del metodo: allunga un test sulla metrica sbagliata, quindi produce più certezza su una domanda che non conta. La (d) dimezza il passo e non aggiunge conoscenza. Il numero da guardare non è quanti entrano, ma quanti restano e valgono.",
           },
           {
             id: "q2",
@@ -119,11 +119,11 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Poco: con venti confronti un falso positivo è più probabile che no",
+                label: "Poco: con venti varianti, è probabile che una vinca solo per caso",
               },
               {
                 id: "c",
-                label: "Abbastanza, se il campione per variante è sufficientemente ampio",
+                label: "Abbastanza, se il campione di ogni variante è sufficientemente ampio",
               },
               {
                 id: "d",
@@ -132,7 +132,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Con venti test indipendenti a soglia 0,05 la probabilità di almeno un falso positivo è 1 − 0,95²⁰, circa il 64%: trovarne uno è più probabile che non trovarlo. La (c) è il distrattore più insidioso perché la potenza per variante è un requisito reale, e non c'entra niente con questo problema: il campione grande rende preciso ogni singolo test e non corregge la molteplicità. La (d) sposta su un tema vero e diverso. La difesa è la correzione per confronti multipli, o la replica indipendente della sola vincente.",
+              "Con venti test indipendenti a soglia 0,05 la probabilità di almeno un falso positivo è 1 − 0,95²⁰, circa il 64%: trovarne uno è più probabile che non trovarlo. La (c) è la trappola più insidiosa, perché la potenza per variante è un requisito reale, e non c'entra niente con questo problema: il campione grande rende preciso ogni singolo test e non corregge la molteplicità. La (d) sposta su un tema vero e diverso. La difesa è la correzione per confronti multipli, o la replica indipendente della sola vincente.",
           },
           {
             id: "q3",
@@ -145,7 +145,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Positivo se la gerarchia delle metriche era dichiarata prima",
+                label: "Positivo, se si era deciso prima quale metrica contava di più",
               },
               {
                 id: "c",
@@ -158,7 +158,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Nel merito la (c) ha ragione, e per questo è il distrattore che seleziona: il completamento di azioni è quasi certamente la metrica migliore. Ma se la gerarchia non era dichiarata prima del test, scegliere dopo quella che ha vinto è HARKing — costruire l'ipotesi conoscendo il risultato — e anche quando la conclusione è giusta erode la credibilità di tutti i tuoi risultati futuri. La differenza fra la (b) e la (c) non è la conclusione: è se hai il diritto di trarla.",
+              "Il ragionamento parte da una regola: la metrica che conta di più si sceglie prima di vedere i risultati. Se la scegli dopo, prendi quella che ti dà ragione. Si chiama HARKing, costruire l'ipotesi quando conosci già il risultato. Per questo la risposta è la (b): il risultato è positivo solo se si era deciso prima che le azioni completate contavano più dei click. Nel merito la (c) dice una cosa probabilmente giusta, completare azioni vale più di un click. Ma se lo decidi a risultati visti, anche quando hai ragione rendi meno credibili tutti i tuoi risultati futuri. La differenza fra (b) e (c) non è la conclusione, è se hai il diritto di trarla. La (a) e la (d) leggono i numeri senza un criterio.",
           },
           {
             id: "q4",
@@ -171,7 +171,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Una stima con le assunzioni esplicite, più il test che le verifica",
+                label: "Una stima con le ipotesi scritte, più un test per verificarle",
               },
               {
                 id: "c",
@@ -197,11 +197,11 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Per uno strumento il tempo è un costo: conta l'esito per tempo",
+                label: "In uno strumento di lavoro il tempo è un costo: conta finire prima",
               },
               {
                 id: "c",
-                label: "Che va segmentato per tipo di utente prima di fissare l'obiettivo",
+                label: "Che va segmentato per tipo di utente prima di fissare qualsiasi obiettivo",
               },
               {
                 id: "d",
@@ -320,7 +320,7 @@ export const seniorModules: Module[] = [
                 outcome:
                   "Il meccanismo funziona — l'abitudine è reale e utile — ed è la punizione a produrre il danno. Dopo la modifica: le sessioni scendono del 6%, la ritenzione a 90 giorni risale al 29% in quattro mesi, e le recensioni che citano ansia si dimezzano. Il costo è piccolo e circoscritto, il beneficio è strutturale.",
               },
-              { id: "b", label: "Rimuoverli del tutto: sono la causa evidente del danno misurato", score: 1, outcome: "Butti via un meccanismo di formazione dell'abitudine che, senza la componente punitiva, ha evidenza solida a supporto. Le sessioni crollano, il team crescita perde fiducia nel nuovo modello di obiettivi, e il prossimo cambiamento sarà molto più difficile da ottenere." },
+              { id: "b", label: "Rimuoverli del tutto: sono la causa evidente del danno misurato", score: 1, outcome: "Butti via un meccanismo di formazione dell'abitudine che, senza la parte punitiva, è supportato da studi solidi. Le sessioni crollano, il team crescita perde fiducia nel nuovo modello di obiettivi, e il prossimo cambiamento sarà molto più difficile da ottenere." },
               {
                 id: "c",
                 label: "Mantenerli come sono e compensare il danno da un'altra parte",
@@ -471,7 +471,7 @@ export const seniorModules: Module[] = [
           "Struttura: un esito desiderato in cima (misurabile), sotto le opportunità (bisogni, difficoltà, desideri emersi dalla ricerca), sotto le soluzioni per ciascuna opportunità, sotto gli esperimenti per ciascuna soluzione.",
           "Il valore non è l'albero: è la disciplina di non passare a una soluzione senza avere l'opportunità sopra, e di non passare a un'opportunità senza avere l'esito sopra. È un vincolo di tracciabilità che rende visibile il lavoro che non serve a niente.",
           "La regola che cambia le riunioni: quando qualcuno propone una funzione, la domanda non è 'è una buona idea?' ma 'a quale opportunità risponde?'. Se l'opportunità non è nell'albero, o la ricerca l'ha mancata o la funzione risolve un problema di qualcun altro (spesso interno).",
-          "Confrontare soluzioni all'interno della stessa opportunità è produttivo. Confrontare soluzioni che rispondono a opportunità diverse è un confronto tra mele e pere che si risolve per anzianità di chi parla — ed è ciò che succede nella maggior parte delle riunioni di prioritizzazione.",
+          "Confrontare soluzioni all'interno della stessa opportunità è produttivo. Confrontare soluzioni che rispondono a opportunità diverse è un confronto tra mele e pere che si risolve per anzianità di chi parla — ed è ciò che succede nella maggior parte delle riunioni sulle priorità.",
           "L'albero è anche uno strumento politico: rende visibile che scegliere una soluzione significa non sceglierne altre, e sposta la discussione dal merito della singola idea al costo opportunità. È la conversazione che i team evitano ed è l'unica che conta.",
         ],
         source: "Continuous Discovery Habits — Teresa Torres",
@@ -511,7 +511,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "c",
-                label: "Rifiutare: il prodotto non si piega alle richieste di un cliente",
+                label: "Rifiutare: il prodotto non si piega alle richieste di un singolo cliente",
               },
               {
                 id: "d",
@@ -520,20 +520,20 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La richiesta di un report è quasi sempre l'ombra di una decisione che qualcuno deve prendere ogni settimana, e scoprire quale porta spesso a una soluzione più semplice: un avviso, una soglia, un export che esiste già. La (d) è il distrattore più professionale del set, e salta lo stesso passaggio della (a): decide il come prima di aver capito il cosa, e ti impegna a mantenere una soluzione dedicata per anni. La domanda 'quanti altri hanno lo stesso bisogno sotto' è ciò che distingue una funzione di prodotto da una commessa.",
+              "La richiesta di un report è quasi sempre l'ombra di una decisione che qualcuno deve prendere ogni settimana, e scoprire quale porta spesso a una soluzione più semplice: un avviso, una soglia, un export che esiste già. La (d) è la risposta sbagliata che suona più professionale, e salta lo stesso passaggio della (a): decide il come prima di aver capito il cosa, e ti impegna a mantenere una soluzione dedicata per anni. La domanda 'quanti altri hanno lo stesso bisogno sotto' è ciò che distingue una funzione di prodotto da una commessa.",
           },
           {
             id: "q2",
             prompt:
-              "In una sessione di prioritizzazione il team confronta 'migliorare la ricerca' e 'aggiungere le notifiche push'. Qual è il problema di questo confronto?",
+              "In una riunione sulle priorità il team confronta 'migliorare la ricerca' e 'aggiungere le notifiche push'. Qual è il problema di questo confronto?",
             options: [
               {
                 id: "a",
-                label: "Mancano le stime di sforzo per rendere comparabili le due voci",
+                label: "Mancano le stime di sforzo per rendere davvero comparabili le due voci",
               },
               {
                 id: "b",
-                label: "Sono soluzioni a bisogni diversi: manca l'opportunità a monte",
+                label: "Sono due soluzioni: prima va chiarito quale problema risolvere",
               },
               {
                 id: "c",
@@ -546,7 +546,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Il difetto è strutturale e i punteggi non lo curano. La (d) è il distrattore più forte perché RICE è uno strumento serio: applicato a soluzioni non comparabili produce numeri precisi su una domanda mal posta, con l'effetto collaterale di far sembrare oggettiva una scelta arbitraria. La (a) e la (c) aggiungono colonne alla stessa tabella sbagliata. Risalire alle opportunità permette la domanda a cui la ricerca può rispondere: quale bisogno pesa di più sull'esito che vogliamo.",
+              "Il difetto è strutturale e i punteggi non lo curano. La (d) è la risposta sbagliata più convincente, perché RICE è uno strumento serio: applicato a soluzioni non comparabili produce numeri precisi su una domanda mal posta, con l'effetto collaterale di far sembrare oggettiva una scelta arbitraria. La (a) e la (c) aggiungono colonne alla stessa tabella sbagliata. Risalire alle opportunità permette la domanda a cui la ricerca può rispondere: quale bisogno pesa di più sull'esito che vogliamo.",
           },
           {
             id: "q3",
@@ -572,7 +572,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "L'evento scatenante è il cuore del metodo: la gente non cerca una soluzione perché ha un problema — coi problemi convive per anni — ma perché è successo qualcosa che l'ha reso insostenibile in quel momento. La (c) è il distrattore che sembra più ricco e produce l'elenco dei fastidi cronici, cioè esattamente quelli con cui l'utente ha imparato a convivere. La (a) chiede una soluzione a chi ha il problema. La (d) misura un sentimento e non spiega niente.",
+              "L'evento scatenante è il cuore del metodo: la gente non cerca una soluzione perché ha un problema — coi problemi convive per anni — ma perché è successo qualcosa che l'ha reso insostenibile in quel momento. La (c) è la domanda che sembra più ricca, e produce l'elenco dei fastidi cronici, cioè esattamente quelli con cui l'utente ha imparato a convivere. La (a) chiede una soluzione a chi ha il problema. La (d) misura un sentimento e non spiega niente.",
           },
           {
             id: "q4",
@@ -585,7 +585,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Accetti la direzione e negozi a quale compito lento si applica",
+                label: "Accetti l'idea, ma scegli un compito in cui l'AI aiuta davvero",
               },
               {
                 id: "c",
@@ -611,7 +611,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Un'alternativa che serve lo stesso bisogno, più il costo del sì",
+                label: "Un'altra soluzione allo stesso bisogno, e quanto costerebbe dire sì",
               },
               {
                 id: "c",
@@ -619,12 +619,12 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Che i concorrenti che l'hanno fatta non ne hanno tratto beneficio",
+                label: "Che i concorrenti che l'hanno fatta non ne hanno tratto alcun beneficio",
               },
             ],
             correctId: "b",
             explanation:
-              "La (a) è il distrattore migliore perché è quasi vera, ed è la versione educata di 'gli utenti non sanno cosa vogliono': come argomento in stanza suona condiscendente e non porta nulla di costruibile. La (c) funziona solo se la visione è condivisa e specifica, altrimenti è un no elegante. La (d) invita a un confronto che non controlli. L'argomento che regge unisce un'alternativa concreta al costo reale del sì, che non è il tempo di sviluppo ma la complessità permanente aggiunta a tutto ciò che verrà dopo.",
+              "Per convincere un team a non fare qualcosa non basta dire di no: serve un'alternativa concreta, e serve far vedere quanto costerebbe davvero il sì. Il costo vero non è solo il tempo di sviluppo, è la complessità che resta nel prodotto e rende più difficile tutto quello che verrà dopo. È la (b). La (a) è quasi vera, ma detta in riunione suona come 'gli utenti non sanno cosa vogliono': è un po' arrogante e non propone niente da costruire. La (c) funziona solo se la visione di prodotto è chiara e condivisa, altrimenti è un no detto in modo elegante. La (d) apre un confronto sui concorrenti che non hai modo di controllare.",
           }
         ],
       },
@@ -673,7 +673,7 @@ export const seniorModules: Module[] = [
                   "Continui a raccogliere dati per rafforzare il caso, prima di parlarne",
                 score: 1,
                 outcome:
-                  "L'evidenza è già sufficiente e il tempo lavora contro: ogni settimana il team si impegna di più sui progetti in corso e il costo del cambiamento sale. Rimandare una conversazione difficile la rende più difficile.",
+                  "Le prove bastano già, e il tempo lavora contro: ogni settimana il team si impegna di più sui progetti in corso e il costo del cambiamento sale. Rimandare una conversazione difficile la rende più difficile.",
               },
             ],
             debrief:
@@ -707,7 +707,7 @@ export const seniorModules: Module[] = [
                   "Proponi di intervistare i clienti in fase di rinnovo per confermare",
                 score: 2,
                 outcome:
-                  "Metodologicamente valido e lento. L'evidenza per rispondere probabilmente esiste già nei dati di rinnovo e nei ticket: cercarla lì costa un pomeriggio invece di tre settimane.",
+                  "Metodologicamente valido e lento. I dati per rispondere probabilmente ci sono già, in quelli di rinnovo e nei ticket: cercarla lì costa un pomeriggio invece di tre settimane.",
               },
               {
                 id: "d",
@@ -926,11 +926,11 @@ export const seniorModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "Lo lasci parlare: è la persona con più esperienza in stanza",
+                label: "Lo lasci parlare quanto vuole: è la persona con più esperienza in stanza",
               },
               {
                 id: "b",
-                label: "Ringrazi, annoti a vista, e riporti la parola al gruppo",
+                label: "Ringrazi, scrivi il commento dove tutti lo vedono e ridai la parola",
               },
               {
                 id: "c",
@@ -969,7 +969,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Chi ha cinque minuti e trenta riunioni al giorno deve sapere subito cosa fare con l'informazione. La (a) è la struttura corretta per un pubblico che ha tempo e la peggiore per chi non ne ha: il rischio concreto è che al minuto quattro, quando arriva la richiesta, l'attenzione sia altrove. La (d) è il distrattore che sembra più rispettoso e scarica su di lui una decisione che dovresti aver preso tu. La (c) mostra come funziona a chi deve decidere se farlo. Il contesto si tiene pronto per le domande.",
+              "Chi ha cinque minuti e trenta riunioni al giorno deve sapere subito cosa fare con l'informazione. La (a) è la struttura corretta per un pubblico che ha tempo e la peggiore per chi non ne ha: il rischio concreto è che al minuto quattro, quando arriva la richiesta, l'attenzione sia altrove. La (d) è la risposta che sembra più rispettosa, e scarica su di lui una decisione che dovresti aver preso tu. La (c) mostra come funziona a chi deve decidere se farlo. Il contesto si tiene pronto per le domande.",
           },
           {
             id: "q3",
@@ -995,7 +995,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La (b) riporta la persona nel compito dell'utente, che è il terreno su cui il design si valuta, e produce quasi sempre un'informazione utilizzabile che quel dirigente possiede e tu no. La (a) è meglio di niente e resta nel registro dell'opinione: ti fa scegliere fra due categorie tue. La (d) sposta la conversazione sul tuo processo, che non è ciò che lo ha lasciato perplesso. La (c) mette la sua percezione in competizione coi tuoi dati e chiude la conversazione, anche quando i dati ti danno ragione.",
+              "'Sembra confusa' è un'impressione, e discutere un'impressione non porta da nessuna parte. Conviene riportare la conversazione su cosa deve fare l'utente con quella schermata, perché è lì che il design si giudica. Chiedere cosa si aspetterebbe di fare per primo, la (b), fa proprio questo. E spesso tira fuori un'informazione che il dirigente ha e tu no: magari sa cosa chiedono i clienti più grandi. La (a) è meglio di niente, ma resta sul piano dei gusti, e lo costringe a scegliere fra due categorie che hai deciso tu. La (d) sposta il discorso sul tuo processo, che non è quello che lo ha lasciato perplesso. La (c) mette la sua impressione contro i tuoi dati e chiude la conversazione, anche quando i dati ti danno ragione.",
           },
           {
             id: "q4",
@@ -1008,7 +1008,7 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Esegui e registri il rischio con metrica e data, concordate",
+                label: "Esegui, ma concordi una metrica e una data per verificare il rischio",
               },
               {
                 id: "c",
@@ -1016,12 +1016,12 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Rifiuti di lavorarci, per coerenza professionale con i dati",
+                label: "Ti rifiuti di lavorarci, per coerenza professionale con i dati raccolti",
               },
             ],
             correctId: "b",
             explanation:
-              "La differenza fra la (b) e la (c) è tutta qui: la prima registra un rischio, la seconda si costruisce un alibi. La forma conta — neutra, orientata alla verifica, e concordata con lui, non depositata altrove. Se il rischio si materializza, la conversazione successiva parte da una previsione condivisa invece che da un conflitto; se non si materializza, hai imparato qualcosa e non hai perso nulla. La (d) è appropriata per questioni etiche o legali, non per un disaccordo di merito.",
+              "Quando hai già argomentato e la decisione è presa, l'obiettivo cambia: non devi più vincere, devi fare in modo che si scopra presto se il rischio era reale. Per questo ti accordi con il VP su una metrica e una data per controllare, che è la (b). Il tono conta: neutro, pensato per verificare, concordato con lui e non scritto alle sue spalle. Se il rischio si avvera, la conversazione dopo parte da una previsione che avevate fatto insieme, non da uno scontro. Se non si avvera, hai imparato qualcosa e non hai perso niente. La (c) sembra simile ma è l'opposto: scrivere il dissenso al tuo responsabile serve a costruirti un alibi, non a verificare. La (a) rinuncia a imparare dall'esito. La (d) è giusta per questioni etiche o legali, non per un disaccordo sul merito.",
           },
           {
             id: "q5",
@@ -1034,11 +1034,11 @@ export const seniorModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Far dichiarare il perimetro all'inizio e sintetizzare alla fine",
+                label: "Chiarire all'inizio su cosa serve feedback, e riassumere alla fine",
               },
               {
                 id: "c",
-                label: "Far votare il gruppo sui commenti più importanti da tenere",
+                label: "Far votare al gruppo i commenti più importanti da tenere e da scartare",
               },
               {
                 id: "d",
@@ -1047,7 +1047,7 @@ export const seniorModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La paralisi nasce da due assenze: nessun perimetro dichiarato all'inizio e nessuna sintesi alla fine. Il perimetro rende legittimo scartare ciò che è fuori tema; la sintesi trasforma quindici voci in tre temi e restituisce a chi presenta l'autorità sulla decisione. La (c) fa l'opposto ed è il distrattore più dannoso: trasforma la critique in un organo deliberante, mentre il suo compito è informare. La (a) e la (d) riducono il volume e non l'ambiguità: quindici commenti su un perimetro chiaro non paralizzano nessuno.",
+              "La paralisi nasce da due assenze: nessun perimetro dichiarato all'inizio e nessuna sintesi alla fine. Il perimetro rende legittimo scartare ciò che è fuori tema; la sintesi trasforma quindici voci in tre temi e restituisce a chi presenta l'autorità sulla decisione. La (c) fa l'opposto ed è la risposta più dannosa: trasforma la critique in un organo deliberante, mentre il suo compito è informare. La (a) e la (d) riducono il volume e non l'ambiguità: quindici commenti su un perimetro chiaro non paralizzano nessuno.",
           }
         ],
       },

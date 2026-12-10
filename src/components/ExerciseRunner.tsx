@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { submitExercise, type SubmitResult } from "@/app/actions";
 import type { ExerciseAnswer, PublicExercise } from "@/lib/grading";
-import type { Capability, LevelId } from "@/lib/types";
+import type { Capability, Fonte, LevelId } from "@/lib/types";
 import { MASTERY_THRESHOLD } from "@/lib/progression";
 import { badgeById } from "@/content/badges";
 import { EXERCISE_TYPE_LABEL, verdict } from "@/lib/labels";
@@ -341,23 +341,30 @@ export function ExerciseRunner({
                     {line.points}/{line.maxPoints}
                   </span>
                 </div>
-                {line.given ? (
-                  <p className="text-[14px] leading-relaxed text-ink-muted">
-                    <span className="font-semibold text-ink">La tua risposta: </span>
-                    {line.given}
-                  </p>
-                ) : null}
-                {line.expected ? (
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
-                    <span className="font-semibold text-ink">
-                      {grade.type === "scenario" ? "Scelta migliore: " : "Corretto: "}
-                    </span>
-                    {line.expected}
-                  </p>
-                ) : null}
+                {line.opzioni ? (
+                  <OpzioniCorrette opzioni={line.opzioni} />
+                ) : (
+                  <>
+                    {line.given ? (
+                      <p className="text-[14px] leading-relaxed text-ink-muted">
+                        <span className="font-semibold text-ink">La tua risposta: </span>
+                        {line.given}
+                      </p>
+                    ) : null}
+                    {line.expected ? (
+                      <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                        <span className="font-semibold text-ink">
+                          {grade.type === "scenario" ? "Scelta migliore: " : "Corretto: "}
+                        </span>
+                        {line.expected}
+                      </p>
+                    ) : null}
+                  </>
+                )}
                 <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
                   {line.explanation}
                 </p>
+                {line.fonti?.length ? <Approfondisci fonti={line.fonti} /> : null}
               </li>
             ))}
           </ul>
@@ -381,6 +388,19 @@ export function ExerciseRunner({
                 </p>
               </details>
             ) : null}
+          </section>
+        ) : null}
+
+        {grade.fonti?.length ? (
+          <section className="mt-6">
+            <h2 className="mb-1 text-lg font-bold tracking-tight">Per approfondire</h2>
+            <p className="mb-3 text-sm text-ink-muted">
+              Da qui vengono le risposte di questo esercizio. Se su qualcosa non
+              sei d&apos;accordo, parti da queste letture.
+            </p>
+            <div className="card-light p-5">
+              <ElencoFonti fonti={grade.fonti} />
+            </div>
           </section>
         ) : null}
 
@@ -444,6 +464,14 @@ export function ExerciseRunner({
                   <span className="mr-2 text-ink-muted">{i + 1}.</span>
                   {q.prompt}
                 </legend>
+                {/* Quando la domanda chiede di immaginare uno schermo, lo
+                    schermo c'è: descritto a parole, il difetto si doveva
+                    ricostruire prima ancora di poterlo giudicare. */}
+                {q.mockId ? (
+                  <div className="mb-4">
+                    <Mock id={q.mockId} />
+                  </div>
+                ) : null}
                 <div className="space-y-2">
                   {q.options.map((o) => (
                     <Choice
@@ -829,3 +857,89 @@ const INSTRUCTIONS: Record<PublicExercise["type"], string> = {
   brief:
     "Un problema aperto da risolvere per iscritto, nel tempo indicato. Poi ti dai un voto con una rubrica, e confronti la tua risposta con quella di un esperto.",
 };
+
+/**
+ * Le opzioni di una domanda, a correzione: tutte, in ordine e con la lettera.
+ *
+ * La spiegazione ragiona per lettere — "la (a) ripete l'errore", "la (c)
+ * sbaglia su Hick" — ma durante il quiz le opzioni arrivano mescolate e senza
+ * lettere. Qui tornano nell'ordine in cui sono scritte, così ogni lettera
+ * della spiegazione ha davanti la sua risposta. La giusta e la propria sono
+ * segnate anche a parole, non solo col colore.
+ */
+function OpzioniCorrette({
+  opzioni,
+}: {
+  opzioni: { lettera: string; label: string; scelta: boolean; giusta: boolean }[];
+}) {
+  return (
+    <ol className="space-y-1.5">
+      {opzioni.map((o) => (
+        <li
+          key={o.lettera}
+          className={`flex gap-2.5 rounded-2xl px-3 py-2 text-[14px] leading-snug ${
+            o.giusta ? "bg-mint/45" : o.scelta ? "bg-blush/35" : "text-ink-muted"
+          }`}
+        >
+          <span className="w-4 shrink-0 font-bold text-ink">{o.lettera}</span>
+          <span className="min-w-0 flex-1">
+            <span className={o.giusta || o.scelta ? "text-ink" : undefined}>{o.label}</span>
+            {o.giusta || o.scelta ? (
+              <span className="mt-0.5 block text-[12px] font-bold text-ink/70">
+                {o.giusta && o.scelta
+                  ? "La tua risposta: giusta"
+                  : o.giusta
+                    ? "Risposta giusta"
+                    : "La tua risposta"}
+              </span>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Le fonti di una riga di correzione, in coda alla spiegazione. */
+function Approfondisci({ fonti }: { fonti: Fonte[] }) {
+  return (
+    <div className="mt-3 rounded-2xl bg-surface-muted px-3.5 py-3">
+      <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+        Per approfondire
+      </p>
+      <div className="mt-1.5">
+        <ElencoFonti fonti={fonti} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Un elenco di fonti. Con l'indirizzo è un link che apre in un'altra scheda —
+ * chi sta leggendo una correzione non deve perderla per guardare la fonte;
+ * senza, è un libro: titolo e autore bastano per trovarlo.
+ */
+function ElencoFonti({ fonti }: { fonti: Fonte[] }) {
+  return (
+    <ul className="space-y-1.5 text-[14px] leading-snug">
+      {fonti.map((f) => (
+        <li key={f.titolo}>
+          {f.url ? (
+            <a
+              href={f.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline decoration-black/25 underline-offset-2 hover:decoration-ink"
+            >
+              {f.titolo}
+              <span aria-hidden="true"> ↗</span>
+              <span className="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+          ) : (
+            <span>{f.titolo}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

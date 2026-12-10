@@ -293,7 +293,7 @@ function ToglieAmico({ amico, finito }: { amico: RigaClassifica; finito: () => v
         onClick={() => setChiede(true)}
         className="tappable mt-5 w-full rounded-full border border-black/10 px-4 py-3 text-[13px] font-bold text-ink-muted"
       >
-        Togli dal giro
+        Togli dagli amici
       </button>
     );
   }

@@ -1,5 +1,6 @@
-import type { Exercise, ExerciseType, Severity } from "./types";
+import type { Exercise, ExerciseType, Fonte, Severity } from "./types";
 import { maxScoreFor } from "./labels";
+import { fontiDi } from "@/content/fonti";
 
 /* ------------------------------------------------------------------ */
 /* Proiezione pubblica: quello che il client può vedere PRIMA di        */
@@ -13,7 +14,12 @@ export interface PublicQuiz {
   title: string;
   description: string;
   minutes: number;
-  questions: { id: string; prompt: string; options: { id: string; label: string }[] }[];
+  questions: {
+    id: string;
+    prompt: string;
+    options: { id: string; label: string }[];
+    mockId?: string;
+  }[];
 }
 
 export interface PublicCritique {
@@ -102,6 +108,7 @@ export function toPublicExercise(exercise: Exercise): PublicExercise {
           id: q.id,
           prompt: q.prompt,
           options: mescola(q.options).map((o) => ({ id: o.id, label: o.label })),
+          ...(q.mockId ? { mockId: q.mockId } : {}),
         })),
       };
     case "critique":
@@ -181,6 +188,15 @@ export interface FeedbackLine {
   maxPoints: number;
   explanation: string;
   severity?: Severity;
+  /**
+   * Solo nei quiz: tutte le opzioni nell'ordine in cui sono scritte, con la
+   * lettera. Le spiegazioni le chiamano "la (a)", "la (c)", ma durante il
+   * quiz le opzioni sono mescolate e senza lettere: senza questa lista, a
+   * correzione, non si capiva a quale risposta si riferisse la spiegazione.
+   */
+  opzioni?: { lettera: string; label: string; scelta: boolean; giusta: boolean }[];
+  /** da dove viene la risposta, per chi vuole approfondire */
+  fonti?: Fonte[];
 }
 
 export interface GradeResult {
@@ -191,6 +207,8 @@ export interface GradeResult {
   lines: FeedbackLine[];
   /** contenuto integrale rivelato dopo la consegna (risposta esperta, debrief) */
   reveal?: string[];
+  /** fonti dell'esercizio nel suo insieme (critique, scenari, brief) */
+  fonti?: Fonte[];
 }
 
 export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): GradeResult {
@@ -213,6 +231,13 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
         points: correct ? 1 : 0,
         maxPoints: 1,
         explanation: q.explanation,
+        opzioni: q.options.map((o) => ({
+          lettera: o.id,
+          label: o.label,
+          scelta: o.id === givenId,
+          giusta: o.id === q.correctId,
+        })),
+        fonti: fontiDi(`${exercise.id}/${q.id}`),
       });
     }
   }
@@ -228,8 +253,8 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
         heading: issue.label,
         given: picked ? "Segnalato come difetto" : "Non segnalato",
         expected: issue.isReal
-          ? `Difetto reale — severità ${issue.severity}`
-          : "Distrattore: non è un difetto",
+          ? `Difetto reale, gravità ${issue.severity}`
+          : "Trappola: non è un difetto",
         correct,
         points: correct ? 1 : 0,
         maxPoints: 1,
@@ -282,7 +307,8 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
   }
 
   const scorePct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
-  return { score, maxScore, scorePct, type: exercise.type, lines, reveal };
+  const fonti = fontiDi(exercise.id);
+  return { score, maxScore, scorePct, type: exercise.type, lines, reveal, fonti };
 }
 
 export { verdict } from "./labels";

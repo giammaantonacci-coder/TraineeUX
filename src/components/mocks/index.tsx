@@ -340,7 +340,101 @@ function AiAssistantMock() {
   );
 }
 
+/* ---- Schermi per le domande dei quiz ----
+   Più piccoli di quelli delle critique: devono mostrare una cosa sola, quella
+   di cui parla la domanda, e stare sopra le opzioni senza spingerle fuori
+   dallo schermo del telefono. */
+
+function GestoreFileMock() {
+  const file = [
+    { nome: "Preventivo_Rossi.pdf", info: "PDF · 240 KB · modificato oggi" },
+    { nome: "Logo_definitivo_v3.png", info: "PNG · 1,2 MB · ieri" },
+    { nome: "Contratto_firmato.pdf", info: "PDF · 860 KB · 3 giorni fa" },
+  ];
+  return (
+    <Frame title="File — Documenti di lavoro">
+      <div className="text-[13px]">
+        <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-100">
+          {file.map((f, i) => (
+            <div
+              key={f.nome}
+              className={`flex items-center gap-3 p-2.5 ${i === 0 ? "bg-[#eff6ff]" : ""}`}
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-6 shrink-0 items-center justify-center rounded-[4px] bg-neutral-200 text-[8px] font-bold text-neutral-500"
+              >
+                {f.nome.split(".").pop()?.toUpperCase()}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{f.nome}</span>
+                <span className="block text-[11px] text-neutral-500">{f.info}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex items-center justify-end gap-3 border-t border-neutral-100 pt-4">
+          <div className="px-2 py-2 text-[12px] text-neutral-500">Chiudi</div>
+          {/* I due pulsanti a 12px l'uno dall'altro, come dice la domanda. */}
+          <div className="flex items-center gap-[12px]">
+            <div className="rounded-md bg-[#dc2626] px-5 py-2.5 font-semibold text-white">
+              Elimina definitivamente
+            </div>
+            <div className="rounded-md bg-[#111827] px-4 py-2.5 font-semibold text-white">
+              Salva
+            </div>
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function DialogoAnnullaMock() {
+  return (
+    <Frame title="palestra.esempio.it/abbonamento">
+      <div className="flex justify-center bg-neutral-100/70 p-4 text-[13px]">
+        <div className="w-full max-w-[300px] rounded-xl bg-white p-4 shadow-lg">
+          <p className="font-semibold">Vuoi annullare l&apos;iscrizione?</p>
+          <p className="mt-1 text-[12px] text-neutral-500">
+            Abbonamento annuale · rinnovo il 14 marzo
+          </p>
+          <div className="mt-4 flex justify-end gap-2">
+            <div className="rounded-md border border-neutral-200 px-4 py-2 font-medium">
+              Annulla
+            </div>
+            <div className="rounded-md bg-[#2563eb] px-5 py-2 font-semibold text-white">
+              OK
+            </div>
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function CampoBordoMock() {
+  return (
+    <Frame title="app.esempio.it/profilo">
+      <div className="mx-auto max-w-xs text-[13px]">
+        <div className="mb-1 text-[12px] font-medium text-neutral-800">Email</div>
+        {/* Bordo #E5E7EB su bianco, testo quasi nero: i due valori della domanda. */}
+        <div className="rounded-md border border-[#E5E7EB] bg-white px-3 py-2.5 text-[#111827]">
+          giulia.ferri@esempio.it
+        </div>
+        <div className="mb-1 mt-3 text-[12px] font-medium text-neutral-800">Telefono</div>
+        <div className="rounded-md border border-[#E5E7EB] bg-white px-3 py-2.5 text-neutral-400">
+          Facoltativo
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 const MOCKS: Record<string, () => ReactNode> = {
+  "gestore-file": GestoreFileMock,
+  "dialogo-annulla": DialogoAnnullaMock,
+  "campo-bordo": CampoBordoMock,
   checkout: CheckoutMock,
   "ricerca-filtri": RicercaFiltriMock,
   "settings-notifiche": SettingsNotificheMock,

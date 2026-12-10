@@ -12,12 +12,12 @@ export const intermedioModules: Module[] = [
     outcomes: [
       "Distinguere un problema di usabilità reale da una preferenza estetica",
       "Applicare Fitts, Hick, Miller e Tesler a decisioni concrete di layout",
-      "Prioritizzare i difetti per severità invece che per fastidio personale",
+      "Ordinare i difetti per gravità, non per quanto danno fastidio a te",
     ],
     capabilities: [
       {
         claim:
-          "Puoi fare una valutazione euristica di un prodotto in 90 minuti e uscirne con una lista prioritizzata per severità, non con una lista della spesa.",
+          "Puoi fare una valutazione euristica di un prodotto in 90 minuti e uscirne con i difetti ordinati per gravità, non con una lista della spesa.",
         signal:
           "Un mid segnala problemi. Un senior li ordina per costo di business e propone il primo da risolvere.",
       },
@@ -47,7 +47,7 @@ export const intermedioModules: Module[] = [
           "— L'utente può tornare indietro o annullare senza danni? (controllo e libertà)",
           "— Il sistema parla la lingua dell'utente o quella del database? (match col mondo reale)",
           "Il resto delle euristiche serve nel secondo passaggio. Nel primo, queste tre trovano l'80% dei difetti gravi.",
-          "La parte che quasi nessuno fa bene è la severità. Un difetto pesa per tre cose: quanti utenti lo incontrano (frequenza), quanto li blocca (impatto), se dà fastidio ogni volta o ci si abitua (persistenza). Tre assi, non 'grave/non grave'.",
+          "La parte che quasi nessuno fa bene è stabilire la gravità. Un difetto pesa per tre cose: quanti utenti lo incontrano (frequenza), quanto li blocca (impatto), se dà fastidio ogni volta o ci si abitua (persistenza). Tre assi, non 'grave/non grave'.",
         ],
         source: "Nielsen Norman Group — Severity Ratings for Usability Problems",
       },
@@ -86,7 +86,8 @@ export const intermedioModules: Module[] = [
           {
             id: "q1",
             prompt:
-              "In un gestore di file, 'Elimina definitivamente' è largo, colorato e a 12px da 'Salva'. Qual è la lettura precisa del difetto?",
+              "Guarda la barra in basso di questo gestore di file. 'Elimina definitivamente' (cancella senza passare dal cestino) è grande e rosso, e sta a 12px da 'Salva', il pulsante che si usa di continuo. Quale principio spiega meglio cosa non va?",
+            mockId: "gestore-file",
             options: [
               {
                 id: "a",
@@ -96,7 +97,7 @@ export const intermedioModules: Module[] = [
               {
                 id: "b",
                 label:
-                  "Viola Fitts: un'azione irreversibile è colpibile quanto quella utile",
+                  "Viola Fitts: cancellare per sempre è facile quanto salvare",
               },
               {
                 id: "c",
@@ -111,12 +112,12 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Fitts lega dimensione e distanza alla probabilità di colpire un bersaglio: applicata al design difensivo, dice che un'azione irreversibile va resa deliberatamente più costosa da raggiungere. Hick (a) riguarda il numero di alternative, non la loro vicinanza. Miller (c) riguarda quanti elementi si tengono a mente, e qui non c'è niente da ricordare. La (d) è la trappola più insidiosa perché è quasi vera: il dialogo esiste, ma dopo la terza volta si chiude in automatico — la cura reale è rendere l'azione annullabile, non chiedere conferma.",
+              "Parti da cosa succede alla mano: più un pulsante è grande e vicino a dove stai già cliccando, più è facile premerlo, anche per sbaglio. È la legge di Fitts. Qui il pulsante più grande e più vicino a 'Salva' è proprio quello che cancella per sempre, quindi un clic sbagliato costa un file. Un'azione che non si può annullare dovrebbe essere più piccola e più lontana. Le altre risposte usano il principio sbagliato. Hick parla di quante opzioni ci sono, non di quanto sono vicine. Miller parla di cosa si tiene a mente, e qui non c'è niente da ricordare. Sul dialogo di conferma: esiste, ma dopo qualche volta si clicca 'OK' senza leggerlo. La cura vera è poter annullare, per esempio passando dal cestino.",
           },
           {
             id: "q2",
             prompt:
-              "Il PM vuole ridurre il menù da 9 a 5 voci 'perché Miller dice massimo 7'. Cosa rispondi?",
+              "Il menù principale di un sito ha 9 voci, scelte dopo uno studio dell'architettura dell'informazione. Il PM vuole tagliarle a 5 'perché Miller dice massimo 7'. Cosa rispondi?",
             options: [
               {
                 id: "a",
@@ -126,12 +127,12 @@ export const intermedioModules: Module[] = [
               {
                 id: "b",
                 label:
-                  "Miller riguarda la memoria, non un menù sempre rileggibile",
+                  "Miller parla di memoria, ma un menù si rilegge: non va ricordato",
               },
               {
                 id: "c",
                 label:
-                  "Meglio tre voci: Hick premia sempre il numero minimo di scelte",
+                  "Meglio ancora tre voci: Hick premia sempre il numero minimo di scelte",
               },
               {
                 id: "d",
@@ -141,7 +142,7 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Il 7±2 di Miller (1956) descrive quanti elementi si trattengono nella memoria di lavoro. Un menù persistente non impegna la memoria: è lì da leggere. La (a) ripete l'errore diffuso. La (c) sbaglia su Hick, che dice che il tempo di decisione cresce col logaritmo delle opzioni — quindi spezzare 9 voci in tre menù da tre aggiunge passi di navigazione e spesso peggiora. La (d) confonde un vincolo di spazio con un vincolo cognitivo. Ridurre le voci può essere giusto, ma per corrispondenza col modello mentale, verificabile con un tree test.",
+              "Il ragionamento è questo: Miller misurava quante cose riusciamo a tenere a mente senza vederle, tipo una serie di numeri appena ascoltata. Un menù non va ricordato, perché è lì e lo rileggi ogni volta. Quindi Miller non dice niente sul numero giusto di voci. Il rischio concreto è un altro: se tagli da 9 a 5 solo per rispettare una regola, le 4 voci tolte finiscono in sottomenù, e l'utente fa più passi per trovarle. Risolvi un problema che non c'era e ne crei uno vero. Il numero di voci va deciso guardando come gli utenti cercano le cose, e lo verifichi con un tree test. Se il test dice che 5 funzionano meglio, bene: ma sarà per quello, non per Miller. Le altre risposte: (a) ripete proprio l'errore. (c) usa Hick al contrario: dividere le voci in più menù aggiunge passaggi. (d) confonde lo spazio sullo schermo con la memoria.",
           },
           {
             id: "q3",
@@ -198,7 +199,7 @@ export const intermedioModules: Module[] = [
           {
             id: "q5",
             prompt:
-              "Due difetti: (A) icona di export ambigua, trovata al secondo tentativo, usata dal 60% ogni settimana. (B) la cancellazione account si blocca al terzo passo, la usa lo 0,5%. Quale prioritizzi?",
+              "Due difetti: (A) icona di export ambigua, trovata al secondo tentativo, usata dal 60% ogni settimana. (B) la cancellazione account si blocca al terzo passo, la usa lo 0,5%. Quale risolvi per primo?",
             options: [
               {
                 id: "a",
@@ -206,7 +207,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "B, perché blocca un compito senza alternative ed è un obbligo",
+                label: "B, perché blocca un compito senza alternative, e la legge lo impone",
               },
               {
                 id: "c",
@@ -214,7 +215,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Pari: una vince per frequenza, l'altra per gravità del blocco",
+                label: "Sono pari: una vince per frequenza, l'altra per la gravità del blocco",
               },
             ],
             correctId: "b",
@@ -228,12 +229,12 @@ export const intermedioModules: Module[] = [
         id: "euristiche-critique-checkout",
         title: "Critique: checkout di un e-commerce",
         description:
-          "Guarda lo schermo con la lente delle euristiche. Seleziona solo i difetti reali: i distrattori costano punti.",
+          "Guarda lo schermo con la lente delle euristiche. Seleziona solo i difetti reali: le trappole costano punti.",
         minutes: 10,
         mockId: "checkout",
         lens: "Euristiche di usabilità e leggi UX",
         context:
-          "Checkout di un e-commerce di elettronica. Compito dell'utente: completare un ordine da 899 €. Il tasso di abbandono su questa schermata è del 34%, contro una mediana di settore intorno al 20%.",
+          "Checkout di un e-commerce di elettronica. Compito dell'utente: completare un ordine da 899 €. Su questa schermata abbandona il 34% di chi ci arriva. Negli altri e-commerce di elettronica, di solito, abbandona circa uno su cinque (20%).",
         issues: [
           {
             id: "i1",
@@ -274,20 +275,20 @@ export const intermedioModules: Module[] = [
           {
             id: "i5",
             label:
-              "Il form usa un layout a colonna singola invece di affiancare i campi correlati",
+              "Tutti i campi sono in un'unica colonna, anche quelli correlati come nome e cognome che si potrebbero affiancare",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore. La colonna singola è la scelta corretta e supportata dai dati: riduce gli errori di percorso oculare e funziona identica su mobile. Affiancare i campi è l'errore, non il contrario. Le uniche eccezioni ragionevoli sono coppie strettamente legate come città/CAP e scadenza/CVV.",
+              "Trappola. La colonna singola è la scelta corretta e supportata dai dati: riduce gli errori di percorso oculare e funziona identica su mobile. Affiancare i campi è l'errore, non il contrario. Le uniche eccezioni ragionevoli sono coppie strettamente legate come città/CAP e scadenza/CVV.",
           },
           {
             id: "i6",
             label:
-              "Le etichette dei campi sono sopra i campi invece che come placeholder interni",
+              "Le etichette stanno fuori, sopra ogni campo: il form diventa più alto del necessario e va scorso di più",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore, ed è l'inverso della verità. Le etichette sopra il campo sono lo standard corretto: i placeholder che fanno da etichetta spariscono quando l'utente digita, distruggono la possibilità di rileggere e ricontrollare, e falliscono con gli screen reader. Se hai selezionato questo, stai scambiando una moda per un principio.",
+              "Trappola, ed è l'inverso della verità. Le etichette sopra il campo sono lo standard corretto: i placeholder che fanno da etichetta spariscono quando l'utente digita, distruggono la possibilità di rileggere e ricontrollare, e falliscono con gli screen reader. Se hai selezionato questo, stai scambiando una moda per un principio.",
           },
           {
             id: "i7",
@@ -380,7 +381,7 @@ export const intermedioModules: Module[] = [
                   "Prepari un documento con le best practice di navigazione dei competitor",
                 score: 1,
                 outcome:
-                  "Un benchmark è materiale di supporto, non evidenza. Il fondatore risponderà — legittimamente — che copiare i competitor è esattamente ciò che vuole evitare.",
+                  "Un benchmark è materiale di supporto, non una prova. Il fondatore risponderà — legittimamente — che copiare i competitor è esattamente ciò che vuole evitare.",
               },
               {
                 id: "d",
@@ -542,7 +543,7 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La domanda è diagnostica su una struttura che esiste già, e il tree test è l'unico metodo che per ogni compito restituisce tasso di successo, percorso seguito e punto esatto di abbandono. Il card sort (a) genera struttura, non la diagnostica: è il metodo giusto per la domanda sbagliata. Le interviste (c) danno racconti, non tassi. Il test moderato (d) è il distrattore più forte perché è un metodo eccellente, ma mescola struttura e design visivo: se il compito fallisce non sai a quale dei due attribuirlo.",
+              "La domanda è diagnostica su una struttura che esiste già, e il tree test è l'unico metodo che per ogni compito restituisce tasso di successo, percorso seguito e punto esatto di abbandono. Il card sort (a) genera struttura, non la diagnostica: è il metodo giusto per la domanda sbagliata. Le interviste (c) danno racconti, non tassi. Il test moderato (d) è la risposta sbagliata più convincente, perché è un metodo eccellente, ma mescola struttura e design visivo: se il compito fallisce non sai a quale dei due attribuirlo.",
           },
           {
             id: "q2",
@@ -555,7 +556,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Verifichi se Report falla anche su altri compiti del test",
+                label: "Controlli se 'Report' crea problemi anche negli altri compiti",
               },
               {
                 id: "c",
@@ -568,7 +569,7 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Il percorso di primo click è il dato più prezioso del tree test, e la (a) lo usa nel modo più naturale e più sbagliato: spostare una voce sulla base di un solo compito rompe la struttura per aggiustare un caso. Il pattern su tutti i compiti dice quale delle due cure serve — un puntatore da Impostazioni se Report falla solo qui, un'etichetta nuova se falla dappertutto. La (c) confonde rarità con accettabilità. La (d) è il modo più elegante di rinviare: quaranta partecipanti danno già numeri stabili.",
+              "Un solo compito andato male non basta per spostare una voce: se la sposti per aggiustare questo caso, rischi di rompere tutti gli altri. Prima guarda gli altri compiti del test. Se 'Report' crea problemi solo qui, basta un rimando da 'Impostazioni' a 'Report'. Se li crea ovunque, il nome 'Report' non funziona e va cambiato. Per questo la mossa giusta è la (b). La (a) è la reazione più istintiva: la gente passa da Impostazioni, quindi metto la voce lì. Ma decide su un compito solo. La (c) confonde un compito raro con un compito che può fallire: il 38% di successo resta basso. La (d) rimanda e basta: con quaranta partecipanti i numeri sono già stabili.",
           },
           {
             id: "q3",
@@ -581,7 +582,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Cambiare l'etichetta: quella è la parola del dominio",
+                label: "Rinominare la voce con la parola che usano gli utenti",
               },
               {
                 id: "c",
@@ -594,7 +595,7 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La (a) è il distrattore più difficile perché non è falsa: i sinonimi vanno aggiunti, e subito. È incompleta, e questa è la differenza che conta — tratta la ricerca come pezza di un'architettura sbagliata, mentre il segnale vero è che l'etichetta del prodotto non è la parola che la gente usa. La (c) è smentita dal fatto che la funzione esiste. La (d) è una spiegazione tecnica plausibile applicata all'osservazione sbagliata: lo stemming confonde 'fattura' con 'fatture', non con 'documenti contabili'.",
+              "Il punto è che la gente cerca 'fattura', mentre il prodotto lo chiama 'Documenti contabili'. Quando i nomi del prodotto non sono le parole degli utenti, la soluzione vera è cambiare il nome, che è la (b). Aggiungere i sinonimi alla ricerca, la (a), va fatto comunque, e subito: ma da solo è una pezza. Chi naviga col menù senza cercare continuerà a non trovare la voce. La (c) è smentita dai fatti, perché la funzione esiste. La (d) dà una spiegazione tecnica al problema sbagliato: lo stemming, cioè ridurre le parole alla radice, può confondere 'fattura' con 'fatture', non con 'documenti contabili'.",
           },
           {
             id: "q4",
@@ -607,11 +608,11 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Faccette con conteggi e filtri attivi rimuovibili a uno a uno",
+                label: "Filtri per attributo, col numero di risultati, da togliere uno a uno",
               },
               {
                 id: "c",
-                label: "Una ricerca con completamento automatico sui nomi prodotto",
+                label: "Una ricerca con completamento automatico sui nomi e i codici prodotto",
               },
               {
                 id: "d",
@@ -633,7 +634,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Mostrare che la nav non è la leva giusta, e portare l'alternativa",
+                label: "Mostrare che il menù non è il mezzo giusto, e proporre un'alternativa",
               },
               {
                 id: "c",
@@ -641,7 +642,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Portare la decisione al livello superiore e farla arbitrare",
+                label: "Portare la questione al tuo responsabile e farla decidere un livello sopra",
               },
             ],
             correctId: "b",
@@ -701,19 +702,19 @@ export const intermedioModules: Module[] = [
           {
             id: "i5",
             label:
-              "L'ordinamento predefinito è per rilevanza invece che per prezzo crescente",
+              "I risultati partono ordinati per rilevanza, e chi cerca il ricambio più economico deve cambiare l'ordinamento a mano",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore. La rilevanza è il default corretto per una ricerca; il prezzo crescente come default premia i prodotti economici indipendentemente dalla pertinenza, ed è dannoso in un contesto B2B dove la compatibilità conta più del costo. Il problema semmai sarebbe non poter cambiare ordinamento.",
+              "Trappola. La rilevanza è il default corretto per una ricerca; il prezzo crescente come default premia i prodotti economici indipendentemente dalla pertinenza, ed è dannoso in un contesto B2B dove la compatibilità conta più del costo. Il problema semmai sarebbe non poter cambiare ordinamento.",
           },
           {
             id: "i6",
-            label: "I filtri sono nella colonna sinistra invece che in cima",
+            label: "I filtri occupano una colonna fissa a sinistra, mentre potrebbero stare in una barra orizzontale sopra i risultati",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore: entrambe le collocazioni sono valide e supportate. La colonna sinistra è la convenzione per cataloghi con molte faccette su desktop; i filtri in cima funzionano quando le faccette sono poche. Nessuna delle due è un difetto in sé.",
+              "Trappola: entrambe le collocazioni sono valide e supportate. La colonna sinistra è la convenzione per cataloghi con molte faccette su desktop; i filtri in cima funzionano quando le faccette sono poche. Nessuna delle due è un difetto in sé.",
           },
           {
             id: "i7",
@@ -895,11 +896,11 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Niente sotto 400ms, skeleton fino a un secondo, poi messaggio",
+                label: "Nulla sotto i 400ms, poi uno skeleton, oltre il secondo un messaggio",
               },
               {
                 id: "c",
-                label: "Un caricamento ottimistico con dati di esempio al posto dei veri",
+                label: "Un caricamento ottimistico, con dati di esempio al posto di quelli veri",
               },
               {
                 id: "d",
@@ -917,7 +918,7 @@ export const intermedioModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "'Pagamento rifiutato dalla banca. Errore 402: non completato.'",
+                label: "'Pagamento rifiutato dalla banca. Errore 402: transazione non completata.'",
               },
               {
                 id: "b",
@@ -934,7 +935,7 @@ export const intermedioModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Un errore utile dice cosa è successo, cosa fare adesso, e non fa sentire stupido chi legge. La (b) aggiunge la cosa che conta di più in un pagamento: rimuove la paura peggiore, l'addebito doppio. La (a) descrive lo stato interno del sistema. La (c) usa un tono giocoso nel momento di massimo stress. La (d) è il distrattore più insidioso perché è educata, chiara e grammaticalmente perfetta: manda l'utente a controllare dati che sono corretti, e cercare un errore che non esiste è peggio che non dire niente.",
+              "Un errore utile dice cosa è successo, cosa fare adesso, e non fa sentire stupido chi legge. La (b) aggiunge la cosa che conta di più in un pagamento: rimuove la paura peggiore, l'addebito doppio. La (a) descrive lo stato interno del sistema. La (c) usa un tono giocoso nel momento di massimo stress. La (d) è la trappola più insidiosa, perché è educata, chiara e grammaticalmente perfetta: manda l'utente a controllare dati che sono corretti, e cercare un errore che non esiste è peggio che non dire niente.",
           },
           {
             id: "q3",
@@ -966,6 +967,7 @@ export const intermedioModules: Module[] = [
             id: "q4",
             prompt:
               "Un dialogo chiede 'Vuoi annullare l'iscrizione?' con i pulsanti [Annulla] [OK]. Qual è il difetto più grave?",
+            mockId: "dialogo-annulla",
             options: [
               {
                 id: "a",
@@ -973,7 +975,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "'Annulla' collide col verbo dell'azione: il dialogo è indecidibile",
+                label: "'Annulla' può voler dire anche 'annulla l'iscrizione': è ambiguo",
               },
               {
                 id: "c",
@@ -981,12 +983,12 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "d",
-                label: "I pulsanti sono nell'ordine sbagliato per questa piattaforma",
+                label: "I due pulsanti sono nell'ordine sbagliato per questa piattaforma",
               },
             ],
             correctId: "b",
             explanation:
-              "La (a) è vera, ed è per questo il distrattore migliore del set: si ferma un passo prima. Anche sostituendo 'OK' con un'etichetta descrittiva, 'Annulla' resterebbe ambiguo — annulla l'iscrizione o annulla il dialogo? La collisione semantica rende il dialogo indecidibile a prescindere dall'altro pulsante, e su un'azione distruttiva produce disiscrizioni non volute. La cura è rendere entrambe le opzioni esplicite e diverse: '[Resta iscritto] [Disiscrivimi]'. La (c) e la (d) sono rifiniture su un difetto strutturale.",
+              "Leggi il dialogo dal punto di vista di chi lo usa: chiede se vuoi annullare l'iscrizione, e uno dei pulsanti si chiama 'Annulla'. Annulla cosa, l'iscrizione o il dialogo? Non si capisce, e su un'azione che toglie l'abbonamento questo produce disiscrizioni per sbaglio. È la (b). Anche la (a) è vera, 'OK' è generico, ma correggerla non basta: con un 'OK' più chiaro, 'Annulla' resterebbe ambiguo. La cura è dare a tutti e due i pulsanti un nome esplicito e diverso, per esempio '[Resta iscritto] [Disiscrivimi]'. La (c) e la (d) sono ritocchi che non toccano il problema.",
           },
           {
             id: "q5",
@@ -999,7 +1001,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Un fallback unico più i dieci errori più frequenti nei log",
+                label: "Un messaggio di riserva per tutti, più i dieci errori più frequenti",
               },
               {
                 id: "c",
@@ -1007,7 +1009,7 @@ export const intermedioModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Mostrare l'errore tecnico in una sezione 'dettagli' richiudibile",
+                label: "Mostrare l'errore tecnico così com'è, in una sezione 'dettagli' richiudibile",
               },
             ],
             correctId: "b",
@@ -1067,11 +1069,11 @@ export const intermedioModules: Module[] = [
           {
             id: "i5",
             label:
-              "Gli interruttori usano il verde per 'attivo' invece di un colore neutro",
+              "Gli interruttori diventano verdi quando sono attivi: un colore così acceso attira l'occhio più del necessario",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore. Il verde per lo stato attivo è una convenzione consolidata e non è un difetto. Un problema di colore esisterebbe se il colore fosse l'unico indicatore dello stato (per i daltonici serve anche la posizione del pallino, che c'è).",
+              "Trappola. Il verde per lo stato attivo è una convenzione consolidata e non è un difetto. Un problema di colore esisterebbe se il colore fosse l'unico indicatore dello stato (per i daltonici serve anche la posizione del pallino, che c'è).",
           },
           {
             id: "i6",
@@ -1085,11 +1087,11 @@ export const intermedioModules: Module[] = [
           {
             id: "i7",
             label:
-              "Il testo di aiuto è sotto ogni impostazione invece che in un tooltip",
+              "Sotto ogni impostazione c'è una riga di spiegazione sempre visibile, che allunga la pagina e potrebbe stare in un tooltip",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore, ed è l'inverso: il testo sempre visibile è preferibile al tooltip, che è invisibile su touch, richiede un'azione per essere scoperto e viene saltato da chi ne avrebbe più bisogno. Se il testo è breve e importante, sta bene dov'è.",
+              "Trappola, ed è l'inverso: il testo sempre visibile è preferibile al tooltip, che è invisibile su touch, richiede un'azione per essere scoperto e viene saltato da chi ne avrebbe più bisogno. Se il testo è breve e importante, sta bene dov'è.",
           },
         ],
       },

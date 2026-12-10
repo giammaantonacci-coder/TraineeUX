@@ -4,13 +4,13 @@ export const LEVELS: LevelMeta[] = [
   {
     id: "intermedio",
     name: "Intermedio",
-    subtitle: "Le fondamenta che un mid deve avere automatiche",
+    subtitle: "Le basi che un designer mid dovrebbe applicare senza pensarci",
     xpMultiplier: 1,
   },
   {
     id: "avanzato",
     name: "Avanzato",
-    subtitle: "Sistemi, ricerca e accessibilità: smetti di disegnare schermate",
+    subtitle: "Design system, ricerca e accessibilità: oltre la singola schermata",
     xpMultiplier: 1.25,
   },
   {
@@ -22,13 +22,13 @@ export const LEVELS: LevelMeta[] = [
   {
     id: "lead",
     name: "Lead / Principal",
-    subtitle: "Scalare persone, piattaforme e decisioni pluriennali",
+    subtitle: "Far crescere un team, gestire piattaforme, decidere per anni",
     xpMultiplier: 1.9,
   },
   {
     id: "expert",
     name: "Expert",
-    subtitle: "Etica, AI e problemi senza precedenti a cui riferirsi",
+    subtitle: "Etica, AI e problemi nuovi, senza casi precedenti da seguire",
     xpMultiplier: 2.3,
   },
 ];

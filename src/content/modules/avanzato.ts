@@ -89,11 +89,11 @@ export const avanzatoModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "Aggiungere primitivi scuri e scegliere fra i due nei componenti",
+                label: "Aggiungere i colori primitivi scuri e scegliere fra i due in ogni componente",
               },
               {
                 id: "b",
-                label: "Introdurre lo strato semantico e rimappare i componenti su quello",
+                label: "Aggiungere token semantici (es. 'sfondo') e collegarli ai componenti",
               },
               {
                 id: "c",
@@ -119,7 +119,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "I booleani esclusivi sono varianti: vanno chiusi in enumerazioni",
+                label: "Sono varianti che si escludono: meglio una sola proprietà a scelta",
               },
               {
                 id: "c",
@@ -127,12 +127,12 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Vanno raccolti in un solo oggetto di configurazione tipizzato",
+                label: "Vanno raccolti tutti in un unico oggetto di configurazione, tipizzato",
               },
             ],
             correctId: "b",
             explanation:
-              "Otto booleani sono 256 combinazioni nominali, quasi tutte prive di senso: isGhost e isDestructive insieme non significano niente. La (c) è il distrattore più forte perché i booleani spariscono davvero — ma il problema si sposta sulla scelta del componente giusto e la manutenzione si moltiplica per quattro. La (d) cambia la sintassi e non lo spazio degli stati: le combinazioni impossibili restano possibili. Riconoscere che un gruppo di booleani esclusivi è un'enumerazione è la correzione più frequente nelle API dei design system.",
+              "Otto booleani sono 256 combinazioni nominali, quasi tutte prive di senso: isGhost e isDestructive insieme non significano niente. La (c) è la risposta sbagliata più convincente, perché i booleani spariscono davvero — ma il problema si sposta sulla scelta del componente giusto e la manutenzione si moltiplica per quattro. La (d) cambia la sintassi e non lo spazio degli stati: le combinazioni impossibili restano possibili. Riconoscere che un gruppo di booleani esclusivi è un'enumerazione è la correzione più frequente nelle API dei design system.",
           },
           {
             id: "q3",
@@ -145,7 +145,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Resta locale, entra nei pattern emergenti, promossa al terzo caso",
+                label: "Resta nel loro codice, ed entra nel sistema se servirà ad altri due",
               },
               {
                 id: "c",
@@ -153,12 +153,12 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Aggiungi a Card una proprietà 'layout' con il loro caso dentro",
+                label: "Aggiungi alla Card una nuova proprietà 'layout' con il loro caso dentro",
               },
             ],
             correctId: "b",
             explanation:
-              "Un caso singolo non è un pattern, è un requisito: astrarlo ora significa progettare per un solo utente e scoprire al secondo che l'astrazione era sbagliata. La (d) è il distrattore che assomiglia più a buona ingegneria — serve la richiesta dentro il componente condiviso, ed è esattamente così che i componenti accumulano proprietà che usa un team solo. La (c) è un no che spinge il team ad aggirare il sistema. Il registro dei pattern emergenti è ciò che rende la (b) un 'non ancora' con un criterio, non un rifiuto.",
+              "Un caso singolo non è un pattern, è un requisito: astrarlo ora significa progettare per un solo utente e scoprire al secondo che l'astrazione era sbagliata. La (d) è la risposta sbagliata che assomiglia di più a buona ingegneria — serve la richiesta dentro il componente condiviso, ed è esattamente così che i componenti accumulano proprietà che usa un team solo. La (c) è un no che spinge il team ad aggirare il sistema. Il registro dei pattern emergenti è ciò che rende la (b) un 'non ancora' con un criterio, non un rifiuto.",
           },
           {
             id: "q4",
@@ -193,7 +193,7 @@ export const avanzatoModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "Annunci, dai codemod e guida, marchi deprecato, fissi la data",
+                label: "Annunci, dai strumenti per migrare e fissi una data di rimozione",
               },
               {
                 id: "b",
@@ -201,7 +201,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "c",
-                label: "Mantieni entrambi a tempo indeterminato per non rompere nulla",
+                label: "Mantieni entrambi i componenti a tempo indeterminato, per non rompere nulla",
               },
               {
                 id: "d",
@@ -210,7 +210,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "a",
             explanation:
-              "Le due parti che vengono saltate più spesso sono il codemod e il rispetto della data. Senza automazione la migrazione compete con le priorità di prodotto di otto team e perde sempre; senza una data rispettata almeno una volta, ogni deprecazione successiva è trattabile. La (d) è il distrattore più subdolo perché sembra indolore: rinominare senza cambiare l'API lascia il vecchio comportamento sotto un nome nuovo, quindi paghi la migrazione e non incassi il beneficio. La (c) è la scelta gentile che uccide i sistemi per accumulo.",
+              "Le due parti che vengono saltate più spesso sono il codemod e il rispetto della data. Senza automazione la migrazione compete con le priorità di prodotto di otto team e perde sempre; senza una data rispettata almeno una volta, ogni deprecazione successiva è trattabile. La (d) è la trappola più subdola, perché sembra indolore: rinominare senza cambiare l'API lascia il vecchio comportamento sotto un nome nuovo, quindi paghi la migrazione e non incassi il beneficio. La (c) è la scelta gentile che uccide i sistemi per accumulo.",
           }
         ],
       },
@@ -265,11 +265,11 @@ export const avanzatoModules: Module[] = [
           {
             id: "i5",
             label:
-              "I prezzi sono mostrati con la valuta prima del numero invece che dopo",
+              "I prezzi hanno il simbolo della valuta davanti alla cifra, come nei siti in inglese, e non dopo come si usa in italiano",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore. La posizione della valuta è una convenzione di localizzazione (in italiano si usa dopo, in inglese prima) e va gestita dalla formattazione locale, non è un difetto di design system. Se il prodotto è in italiano vale la pena sistemarlo, ma non è un problema di coerenza sistemica.",
+              "Trappola. La posizione della valuta è una convenzione di localizzazione (in italiano si usa dopo, in inglese prima) e va gestita dalla formattazione locale, non è un difetto di design system. Se il prodotto è in italiano vale la pena sistemarlo, ma non è un problema di coerenza sistemica.",
           },
           {
             id: "i6",
@@ -287,7 +287,7 @@ export const avanzatoModules: Module[] = [
             isReal: true,
             severity: "bassa",
             explanation:
-              "Preso da solo è un dettaglio trascurabile — e infatti la severità è bassa. Ma nel contesto degli altri difetti conferma il quadro: questa pagina non usa i token del sistema, li reinventa. È il tipo di segnale che vale come diagnosi, non come problema in sé.",
+              "Preso da solo è un dettaglio trascurabile — e infatti la gravità è bassa. Ma nel contesto degli altri difetti conferma il quadro: questa pagina non usa i token del sistema, li reinventa. È il tipo di segnale che vale come diagnosi, non come problema in sé.",
           },
         ],
       },
@@ -534,7 +534,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Le dichiarazioni di intenzione futura sono il dato meno affidabile che la ricerca produca: la gente sopravvaluta il proprio interesse per ciò che non esiste. Il comportamento attuale è verificabile e già disponibile a costo zero — chi condivide con metodi macchinosi ha dimostrato il bisogno col proprio tempo. La (d) è metodologicamente valida ed è il secondo passo giusto: costa fiducia, quindi va dopo l'evidenza gratuita. La (a) e la (c) differiscono solo per numerosità e fanno entrambe la stessa domanda ipotetica.",
+              "Le dichiarazioni di intenzione futura sono il dato meno affidabile che la ricerca produca: la gente sopravvaluta il proprio interesse per ciò che non esiste. Il comportamento attuale è verificabile e già disponibile a costo zero — chi condivide con metodi macchinosi ha dimostrato il bisogno col proprio tempo. La (d) è metodologicamente valida ed è il secondo passo giusto: costa fiducia, quindi va dopo le prove che non costano niente. La (a) e la (c) differiscono solo per numerosità e fanno entrambe la stessa domanda ipotetica.",
           },
           {
             id: "q2",
@@ -573,11 +573,11 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "'6 su 8 l'hanno citata spontaneamente, 3 con un rimedio proprio'",
+                label: "'6 su 8 ne hanno parlato da soli, e 3 avevano già un loro rimedio'",
               },
               {
                 id: "c",
-                label: "'La performance è il problema principale segnalato in assoluto'",
+                label: "'La lentezza è il problema più segnalato in assoluto, da quasi tutti gli utenti'",
               },
               {
                 id: "d",
@@ -586,7 +586,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "La (b) riporta il conteggio esatto sul campione, specifica che il tema è emerso senza essere sollecitato — molto più forte di una risposta indotta — e aggiunge il comportamento compensatorio, che è la prova migliore perché mostra un costo già pagato. La (d) è l'errore grave: trasformare 6 su 8 in una percentuale suggerisce una generalizzabilità che un campione di otto non ha, e con chiunque conosca la statistica ti costa la credibilità. La (a) e la (c) perdono il numero, e senza numero non c'è niente su cui agire.",
+              "Con otto interviste non puoi dire niente su 'gli utenti' in generale: puoi dire cosa hanno detto quelle otto persone, e come lo hanno detto. La (b) fa esattamente questo. Dà il numero vero, 6 su 8. Dice che ne hanno parlato senza che glielo chiedessi, il che pesa molto più di una risposta suggerita. E aggiunge che 3 si erano già trovati un rimedio, la prova più forte che il problema costa davvero. La (d) è l'errore più grave: scrivere '75%' fa sembrare il dato valido per tutti, ma su otto persone non lo è, e chi conosce un po' di statistica smette di fidarsi del resto. La (a) e la (c) perdono il numero, e senza numero non sai quanto pesa il problema.",
           },
           {
             id: "q4",
@@ -599,7 +599,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Fermarsi al primo p buono gonfia i falsi positivi, e manca la settimana",
+                label: "4 giorni sono pochi, e fermarsi al primo p buono crea falsi positivi",
               },
               {
                 id: "c",
@@ -607,7 +607,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Un +12% è troppo alto per essere credibile su un onboarding",
+                label: "Un +12% è decisamente troppo alto per essere credibile su un onboarding",
               },
             ],
             correctId: "b",
@@ -625,7 +625,7 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Riformuli: non 'è buona', ma 'come può fallire e cosa cambiamo'",
+                label: "Cambi la domanda: non 'funziona?', ma 'dove può fallire?'",
               },
               {
                 id: "c",
@@ -731,7 +731,7 @@ export const avanzatoModules: Module[] = [
               },
             ],
             debrief:
-              "Quando qualcuno contesta il tuo campione, raramente sta parlando di statistica: sta dicendo che il costo di crederti è alto. La risposta efficace non difende il metodo, propone l'evidenza più economica che chiude la questione. Il fake door test costa giorni e produce dati comportamentali su traffico reale — il tipo di dato che nessuno contesta.",
+              "Quando qualcuno contesta il tuo campione, raramente sta parlando di statistica: sta dicendo che il costo di crederti è alto. La risposta efficace non difende il metodo, propone la prova più economica che chiude la questione. Il fake door test costa giorni e produce dati comportamentali su traffico reale — il tipo di dato che nessuno contesta.",
           },
           {
             id: "s3",
@@ -846,7 +846,7 @@ export const avanzatoModules: Module[] = [
           "**Giorno 5: sintesi e consegna.** Osservazioni atomiche, raggruppamento, conteggio dei partecipanti per tema. Incrocio con le coorti del giorno 1: se il qualitativo dice sostituzioni e il quantitativo mostra che chi non ha riordinato aveva il triplo di sostituzioni nel primo ordine, la convergenza tra due metodi indipendenti è l'argomento più forte che una settimana possa produrre.",
           "**Il criterio di decisione, dichiarato prima di guardare i dati.** Raccomando l'ipotesi che soddisfa entrambe le condizioni: differenza netta tra le coorti nei dati comportamentali, e menzione spontanea da parte di almeno metà dei partecipanti. Scriverlo prima è ciò che mi impedisce di scegliere dopo il tema che preferivo — ed è la protezione più economica contro il bias di conferma.",
           "**Se i risultati sono ambigui.** Il piano prevede l'ambiguità come esito possibile, non come fallimento. Se due ipotesi restano in gioco, la raccomandazione non è 'serve altra ricerca': è indicare quale delle due è più economica da testare in produzione nelle prime due settimane del trimestre, con la metrica e la soglia già definite. Il team ha bisogno di partire, non di aspettarmi.",
-          "**Formato.** Una pagina: raccomandazione in cima, tre evidenze che la sostengono, l'evidenza più forte contraria (sempre, esplicitamente), e cosa cambierebbe la raccomandazione. Le clip video sono allegate ma non sono la consegna — servono a chi vorrà verificare, e servono soprattutto quando qualcuno contesterà la conclusione tra due mesi.",
+          "**Formato.** Una pagina: raccomandazione in cima, le tre prove che la sostengono, la prova contraria più forte (sempre, esplicitamente), e cosa cambierebbe la raccomandazione. Le clip video sono allegate ma non sono la consegna — servono a chi vorrà verificare, e servono soprattutto quando qualcuno contesterà la conclusione tra due mesi.",
           "**Nota sull'ipotesi 3.** Se vince, la soluzione probabilmente non è 'migliorare l'interfaccia di sostituzione'. La sostituzione fallisce perché avviene quando l'utente non c'è e non può decidere. Il problema è di sistema — preferenze dichiarate in anticipo, sostituzioni proposte prima dell'acquisto, rimborso automatico senza chiedere — e il quarto di sviluppo va speso lì, non sull'interfaccia.",
         ],
       },
@@ -896,7 +896,7 @@ export const avanzatoModules: Module[] = [
           "— Contrasto del testo (1.4.3, AA): 4,5:1 per il testo normale, 3:1 per il testo grande (≥24px, o ≥18,66px in grassetto). Il testo disabilitato è escluso dal requisito, il che non lo rende leggibile.",
           "— Contrasto dei componenti non testuali (1.4.11, AA): 3:1 per bordi di campi, icone informative, indicatori di stato. È il criterio più violato dai design 'puliti': un campo con bordo grigio chiarissimo su bianco non è conforme.",
           "— Il colore non è l'unico mezzo (1.4.1, A): un errore segnalato solo col bordo rosso è invisibile a chi ha una discromatopsia. Serve icona, testo o entrambi.",
-          "— Focus visibile (2.4.7, AA) e, novità della 2.2, aspetto del focus (2.4.11, AAA) e focus non oscurato (2.4.12, AA): l'elemento con il focus non deve finire nascosto sotto una barra fissa. È il difetto tipico delle intestazioni sticky.",
+          "— Focus visibile (2.4.7, AA) e, novità della 2.2, focus non coperto (2.4.11, AA) e aspetto del focus (2.4.13, AAA): l'elemento con il focus non deve finire nascosto sotto una barra fissa. È il difetto tipico delle intestazioni sticky.",
           "— Dimensione del bersaglio (2.5.8, AA in WCAG 2.2): minimo 24×24 CSS px, con eccezioni per la spaziatura. Non è la vecchia raccomandazione di 44px, ma è un minimo legale.",
           "— Aiuto coerente (3.2.6) e Autenticazione accessibile (3.3.8): due criteri nuovi della 2.2. Il secondo vieta di richiedere un test cognitivo (come ricopiare un codice o risolvere un puzzle) come unico modo per autenticarsi, se non esiste un'alternativa.",
         ],
@@ -937,6 +937,7 @@ export const avanzatoModules: Module[] = [
             id: "q1",
             prompt:
               "Il tuo campo di testo ha bordo #E5E7EB su bianco. Il designer dice che è conforme perché il testo interno ha contrasto 12:1. Chi ha ragione?",
+            mockId: "campo-bordo",
             options: [
               {
                 id: "a",
@@ -944,11 +945,11 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "No: 1.4.11 chiede 3:1 anche ai bordi dei componenti attivi",
+                label: "Non il designer: anche il bordo del campo deve avere contrasto 3:1",
               },
               {
                 id: "c",
-                label: "Dipende dalla dimensione del campo e dallo spessore del bordo",
+                label: "Dipende dalla dimensione del campo e dallo spessore del suo bordo grigio",
               },
               {
                 id: "d",
@@ -957,7 +958,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Il criterio 1.4.11 copre le informazioni non testuali necessarie a identificare i componenti e i loro stati, e il bordo di un campo è ciò che comunica dove si può scrivere: a 1,2:1 è invisibile a chi ha ipovisione o guarda lo schermo in pieno sole. La (d) è il distrattore migliore perché confonde due cose diverse: l'etichetta dice a cosa serve il campo, non dove si trova l'area in cui digitare. La (c) inventa una soglia che nella norma non esiste.",
+              "Il criterio 1.4.11 copre le informazioni non testuali necessarie a identificare i componenti e i loro stati, e il bordo di un campo è ciò che comunica dove si può scrivere: a 1,2:1 è invisibile a chi ha ipovisione o guarda lo schermo in pieno sole. La (d) è la risposta sbagliata più convincente, perché confonde due cose diverse: l'etichetta dice a cosa serve il campo, non dove si trova l'area in cui digitare. La (c) inventa una soglia che nella norma non esiste.",
           },
           {
             id: "q2",
@@ -966,11 +967,11 @@ export const avanzatoModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "Fastidioso, ma non viola nessun criterio delle linee guida",
+                label: "Fastidioso, ma non viola nessun criterio delle linee guida WCAG 2.2",
               },
               {
                 id: "b",
-                label: "Viola 2.4.12 Focus Not Obscured, livello AA nella WCAG 2.2",
+                label: "Viola un criterio AA della WCAG 2.2: il focus non va coperto",
               },
               {
                 id: "c",
@@ -983,7 +984,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "È uno dei criteri introdotti dalla 2.2 proprio perché le barre fisse avevano reso il problema endemico. La (d) inverte esattamente chi colpisce: riguarda chi naviga da tastiera e vede lo schermo — una popolazione ampia, che include disabilità motorie e utenti esperti. La (c) inventa un'esenzione che non esiste. Si risolve con scroll-margin-top sugli elementi focusabili: poche righe, e quasi nessuno le mette nella specifica di design.",
+              "Chi naviga con la tastiera vede dove si trova grazie al focus, il contorno sull'elemento attivo. Se una barra fissa lo copre, quella persona non sa più dov'è nella pagina. La WCAG 2.2 ha aggiunto proprio per questo un criterio di livello AA, il 2.4.11 (Focus Not Obscured, Minimum): il focus non deve finire nascosto. Quindi è la (b). La (d) sbaglia persone: il problema colpisce chi usa la tastiera e vede lo schermo, per esempio chi ha disabilità motorie o chi lavora veloce senza mouse. La (c) inventa un'eccezione che non esiste. Si risolve con poche righe di CSS (scroll-margin-top sugli elementi che ricevono il focus), che però quasi nessuno mette nella specifica di design.",
           },
           {
             id: "q3",
@@ -1009,7 +1010,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Chi usa uno screen reader spesso naviga per elenco di elementi interattivi, fuori dal contesto della tabella: dodici voci 'Modifica' identiche sono indistinguibili e il pannello si usa a tentativi. La (a) è il distrattore che conta: passa qualunque controllo automatico e fallisce con l'utente, perché il nome c'è ma non discrimina. La (c) è peggio dell'assenza: title non appare su touch e ha supporto incoerente fra screen reader. Il nome accessibile deve essere autosufficiente.",
+              "Chi usa uno screen reader spesso naviga per elenco di elementi interattivi, fuori dal contesto della tabella: dodici voci 'Modifica' identiche sono indistinguibili e il pannello si usa a tentativi. La (a) è la trappola che conta: passa qualunque controllo automatico e fallisce con l'utente, perché il nome c'è ma non discrimina. La (c) è peggio dell'assenza: title non appare su touch e ha supporto incoerente fra screen reader. Il nome accessibile deve essere autosufficiente.",
           },
           {
             id: "q4",
@@ -1022,11 +1023,11 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "3.3.8 vieta il test cognitivo obbligatorio, e il trascinamento esclude",
+                label: "Un puzzle è un test cognitivo (3.3.8) e trascinare esclude molti",
               },
               {
                 id: "c",
-                label: "Va bene se resta disponibile un'alternativa audio per chi non vede",
+                label: "Va bene, purché resti disponibile un'alternativa audio per chi non vede",
               },
               {
                 id: "d",
@@ -1048,11 +1049,11 @@ export const avanzatoModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Gli automatismi coprono una parte: servono tastiera e screen reader",
+                label: "I test automatici ne trovano solo una parte: servono prove manuali",
               },
               {
                 id: "c",
-                label: "Serve affiancare un secondo strumento, per esempio axe DevTools",
+                label: "Serve affiancare un secondo strumento automatico, per esempio axe DevTools",
               },
               {
                 id: "d",
@@ -1061,7 +1062,7 @@ export const avanzatoModules: Module[] = [
             ],
             correctId: "b",
             explanation:
-              "Un punteggio automatico perfetto è compatibile con un prodotto inutilizzabile: un modulo può avere tutte le etichette corrette e un ordine di focus che lo rende incompilabile. La (c) è il distrattore per chi conosce gli strumenti, e sbaglia sulla natura del limite: aggiungere un secondo scanner amplia la copertura di ciò che è automatizzabile, non la sposta. Nessun controllo automatico può dire se un testo alternativo descrive l'immagine o se un flusso si completa senza mouse. La (d) è vera e irrilevante.",
+              "Un punteggio automatico perfetto è compatibile con un prodotto inutilizzabile: un modulo può avere tutte le etichette corrette e un ordine di focus che lo rende incompilabile. La (c) è la trappola per chi conosce gli strumenti, e sbaglia sulla natura del limite: aggiungere un secondo scanner amplia la copertura di ciò che è automatizzabile, non la sposta. Nessun controllo automatico può dire se un testo alternativo descrive l'immagine o se un flusso si completa senza mouse. La (d) è vera e irrilevante.",
           }
         ],
       },
@@ -1116,11 +1117,11 @@ export const avanzatoModules: Module[] = [
           {
             id: "i5",
             label:
-              "Il pulsante 'Paga ora' non ha un attributo aria-live per annunciare l'elaborazione",
+              "Il pulsante 'Paga ora' non ha un attributo aria-live, quindi lo screen reader non annuncia che il pagamento è in corso",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore tecnicamente sbagliato: `aria-live` non va sul pulsante. Il modo corretto di comunicare l'elaborazione è cambiare il nome accessibile e lo stato del pulsante (`aria-busy`, testo 'Elaborazione in corso') o annunciare in una regione live separata. Mettere aria-live su un elemento interattivo produce annunci imprevedibili.",
+              "Trappola, ed è tecnicamente sbagliata: `aria-live` non va sul pulsante. Il modo corretto di comunicare l'elaborazione è cambiare il nome accessibile e lo stato del pulsante (`aria-busy`, testo 'Elaborazione in corso') o annunciare in una regione live separata. Mettere aria-live su un elemento interattivo produce annunci imprevedibili.",
           },
           {
             id: "i6",
@@ -1156,7 +1157,7 @@ export const avanzatoModules: Module[] = [
           "Nessuno in azienda ha mai usato uno screen reader",
         ],
         deliverables: [
-          "Il criterio con cui prioritizzi i 340 problemi",
+          "Il criterio con cui decidi l'ordine dei 340 problemi",
           "Cosa entra nelle 8 settimane e cosa no",
           "Cosa rispondi al CEO sulla domanda 'quando saremo conformi'",
           "Come impedisci che la nuova sezione 'Esperienze' aggiunga altri 100 problemi",
@@ -1165,9 +1166,9 @@ export const avanzatoModules: Module[] = [
         rubric: [
           {
             id: "r1",
-            criterion: "Criterio di prioritizzazione",
+            criterion: "Criterio per l'ordine di lavoro",
             description:
-              "Prioritizzi per gravità dell'audit o per impatto sui percorsi critici dell'utente?",
+              "Ordini per gravità dell'audit o per impatto sui percorsi critici dell'utente?",
             excellent:
               "Due punti se ordini per percorso utente critico (ricerca → prenotazione → pagamento) incrociato con la gravità, spiegando perché un problema critico su una pagina secondaria conta meno di uno grave sul flusso di acquisto. Un punto se segui solo la gravità dell'audit.",
           },
@@ -1205,8 +1206,8 @@ export const avanzatoModules: Module[] = [
           },
         ],
         expertAnswer: [
-          "**Primo: 340 problemi non sono 340 correzioni.** Prima di qualsiasi prioritizzazione, raggruppo per causa. In un prodotto con componenti condivisi, un audit produce una lista di occorrenze, non di difetti: l'outline del focus rimosso su un componente pulsante genera 40 righe nel report ed è una correzione sola. Nella mia esperienza questo passaggio riduce il lavoro reale del 50-70%. È la prima cosa da fare, e trasforma '30% dei problemi in 8 settimane' in una stima completamente diversa.",
-          "**Prioritizzazione: percorso critico × gravità, in quest'ordine.** Un problema critico nella pagina 'Chi siamo' è meno urgente di un problema grave nel selettore di date della ricerca. Definisco il percorso critico — cerca → seleziona → prenota → paga → gestisci la prenotazione — e lo tratto come un flusso unico che deve essere completabile al 100% da tastiera e con screen reader. Un flusso di acquisto completabile al 90% è completabile allo 0%: se il quinto passo è bloccato, i primi quattro non servono a niente. Questa è la logica che giustifica tutto il piano.",
+          "**Primo: 340 problemi non sono 340 correzioni.** Prima di decidere l'ordine, raggruppo per causa. In un prodotto con componenti condivisi, un audit produce una lista di occorrenze, non di difetti: l'outline del focus rimosso su un componente pulsante genera 40 righe nel report ed è una correzione sola. Nella mia esperienza questo passaggio riduce il lavoro reale del 50-70%. È la prima cosa da fare, e trasforma '30% dei problemi in 8 settimane' in una stima completamente diversa.",
+          "**Ordine di lavoro: percorso critico × gravità, in quest'ordine.** Un problema critico nella pagina 'Chi siamo' è meno urgente di un problema grave nel selettore di date della ricerca. Definisco il percorso critico — cerca → seleziona → prenota → paga → gestisci la prenotazione — e lo tratto come un flusso unico che deve essere completabile al 100% da tastiera e con screen reader. Un flusso di acquisto completabile al 90% è completabile allo 0%: se il quinto passo è bloccato, i primi quattro non servono a niente. Questa è la logica che giustifica tutto il piano.",
           "**Cosa entra nelle 8 settimane.** Settimane 1-2: correzioni alla radice sui componenti condivisi (focus visibile, contrasti dei bordi, nomi accessibili, dimensione dei bersagli). Massimo effetto per unità di lavoro, e ripulisce trasversalmente centinaia di occorrenze. Settimane 3-6: i 45 critici che restano sul percorso di prenotazione, uno per uno, verificati manualmente da tastiera e con NVDA. Settimane 7-8: verifica end-to-end dell'intero percorso critico, correzione di ciò che emerge, e — deliberatamente riservato — un margine per gli imprevisti, che ci saranno.",
           "**Cosa non entra, dichiarato apertamente.** I 175 minori, i problemi delle pagine di supporto e del centro assistenza, e il pannello di amministrazione interno. Non è una rinuncia: è un piano datato che dice quando verranno affrontati. La differenza tra 'non lo faremo' e 'lo faremo nel Q3, ecco perché dopo' è tutto ciò che serve sia al CEO sia a un'eventuale interlocuzione con l'associazione.",
           "**Risposta al CEO, in due parti.** Prima: 'conforme' non è un interruttore, è uno stato che si mantiene. Chiedere quando saremo conformi è come chiedere quando saremo sicuri. Seconda, e più utile: entro 8 settimane il percorso di prenotazione sarà completabile con tecnologie assistive e avremo una dichiarazione di accessibilità pubblica con lo stato reale e il piano datato per il resto. Nel contesto EAA, un piano credibile documentato e in esecuzione è la posizione difendibile; una dichiarazione di piena conformità falsa è molto peggio del silenzio. La conformità sostanziale su tutto il prodotto è realistica in tre trimestri con questo livello di risorse — e se la vuole prima, la leva è il numero di sviluppatori, non la data.",

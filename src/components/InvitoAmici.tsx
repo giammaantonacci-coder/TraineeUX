@@ -105,8 +105,8 @@ export function CampoCodice() {
       setEsito({
         ok: true,
         testo: r.eraGiaAmico
-          ? `${r.nome} era già nel tuo giro.`
-          : `${r.nome} è entrato nel tuo giro.`,
+          ? `${r.nome} era già tra i tuoi amici.`
+          : `${r.nome} ora è tra i tuoi amici.`,
       });
     });
   }
@@ -184,13 +184,13 @@ export function ConfermaInvito({
             ? "Questo invito non porta a nessuno"
             : chi.sonoIo
               ? "Questo è il tuo codice"
-              : `${chi.nome} è già nel tuo giro`}
+              : `${chi.nome} è già tra i tuoi amici`}
         </p>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
           {!chi
             ? "Il codice è scaduto o copiato male. Fattelo rimandare da chi ti ha invitato."
             : chi.sonoIo
-              ? "È quello che mandi tu agli altri. Per entrare in un giro ti serve il codice di qualcun altro."
+              ? "È quello che mandi tu agli altri. Per aggiungere un amico ti serve il suo codice."
               : "Lo trovi qui sotto in classifica."}
         </p>
         <button
@@ -240,8 +240,8 @@ export function ConfermaInvito({
                     ok: r.ok,
                     testo: r.ok
                       ? r.eraGiaAmico
-                        ? `${chi.nome} era già nel tuo giro.`
-                        : `Fatto: ${chi.nome} è nel tuo giro.`
+                        ? `${chi.nome} era già tra i tuoi amici.`
+                        : `Fatto: ${chi.nome} è tra i tuoi amici.`
                       : (r.errore ?? "Non ha funzionato."),
                   });
                   // Il codice esce dall'indirizzo: restando lì, ricaricare la

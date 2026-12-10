@@ -89,7 +89,7 @@ export const expertModules: Module[] = [
             options: [
               {
                 id: "a",
-                label: "Va bene se il numero è plausibile e non è verificabile da fuori",
+                label: "Va bene, se il numero è plausibile e nessuno può verificarlo da fuori",
               },
               {
                 id: "b",
@@ -119,7 +119,7 @@ export const expertModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Rendere la verifica più economica della lettura integrale",
+                label: "Fare in modo che controllare costi meno che leggere tutto",
               },
               {
                 id: "c",
@@ -153,7 +153,7 @@ export const expertModules: Module[] = [
               },
               {
                 id: "d",
-                label: "Che serve un umano a validare ogni suggerimento prima dell'invio",
+                label: "Che serve una persona a validare ogni suggerimento prima dell'invio",
               },
             ],
             correctId: "b",
@@ -197,11 +197,11 @@ export const expertModules: Module[] = [
               },
               {
                 id: "b",
-                label: "Sfruttare la vulnerabilità è manipolativo anche con buone intenzioni",
+                label: "Sfruttare la vulnerabilità è manipolativo, anche a fin di bene",
               },
               {
                 id: "c",
-                label: "Proponi di verificare l'efficacia su un campione più ampio",
+                label: "Proponi di verificare l'efficacia su un campione di utenti più ampio",
               },
               {
                 id: "d",
@@ -265,11 +265,11 @@ export const expertModules: Module[] = [
           {
             id: "i5",
             label:
-              "L'assistente usa un tono conversazionale e amichevole",
+              "L'assistente parla in modo colloquiale e amichevole, poco adatto a un prodotto che tratta di tasse e fatture",
             isReal: false,
             severity: "bassa",
             explanation:
-              "Distrattore. Il tono in sé non è un difetto e può ridurre l'intimidazione per utenti senza formazione contabile. Il problema, semmai, è la sicurezza espressa a prescindere dalla confidenza reale — che è una questione di calibrazione del linguaggio, non di registro amichevole.",
+              "Trappola. Il tono in sé non è un difetto e può ridurre l'intimidazione per utenti senza formazione contabile. Il problema, semmai, è la sicurezza espressa a prescindere dalla confidenza reale — che è una questione di calibrazione del linguaggio, non di registro amichevole.",
           },
           {
             id: "i6",

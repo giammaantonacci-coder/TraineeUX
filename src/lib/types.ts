@@ -4,12 +4,27 @@ export type ExerciseType = "quiz" | "critique" | "scenario" | "brief";
 
 export type Severity = "alta" | "media" | "bassa";
 
+/**
+ * Da dove viene una risposta: lo studio, il principio o l'articolo su cui
+ * poggia. Si mostra solo dopo la consegna, sotto la spiegazione, così chi non
+ * è d'accordo può andare a leggere e farsi un'idea sua.
+ */
+export interface Fonte {
+  /** autore e titolo, come si citerebbero a voce */
+  titolo: string;
+  /** dove leggerla; senza indirizzo resta un riferimento da cercare (un libro) */
+  url?: string;
+}
+
 export interface QuizQuestion {
   id: string;
   prompt: string;
   options: { id: string; label: string }[];
   correctId: string;
   explanation: string;
+  /** schermata disegnata accanto alla domanda, per le domande che chiedono di
+   *  immaginare un'interfaccia: id di un mock in src/components/mocks */
+  mockId?: string;
 }
 
 export interface QuizExercise {

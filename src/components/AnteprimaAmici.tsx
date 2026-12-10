@@ -43,7 +43,7 @@ function Arrivata({ dati }: { dati: Dati }) {
 
   return (
     <section>
-      <SectionTitle>Il tuo giro</SectionTitle>
+      <SectionTitle>I tuoi amici</SectionTitle>
       <Link
         href="/amici"
         className={`tappable block rounded-[28px] p-5 text-ink hover:-translate-y-0.5 ${FONDO[c.tint] ?? "bg-mint"}`}
@@ -101,7 +101,7 @@ function MiniClassifica({ righe }: { righe: RigaClassifica[] }) {
 
   return (
     <section>
-      <SectionTitle action={{ href: "/amici", label: "Il giro" }}>
+      <SectionTitle action={{ href: "/amici", label: "Amici" }}>
         Classifica della settimana
       </SectionTitle>
       <Link
@@ -149,7 +149,7 @@ function MiniClassifica({ righe }: { righe: RigaClassifica[] }) {
  */
 function frase(io: RigaClassifica, righe: RigaClassifica[]): string {
   const i = righe.indexOf(io);
-  if (righe.length < 2) return "Sei da solo nel giro per ora.";
+  if (righe.length < 2) return "Per ora in classifica ci sei solo tu.";
 
   if (i === 0) {
     const secondo = righe[1];
@@ -212,7 +212,7 @@ function Riga({ riga }: { riga: RigaClassifica }) {
 function Invito() {
   return (
     <section>
-      <SectionTitle>Il tuo giro</SectionTitle>
+      <SectionTitle>I tuoi amici</SectionTitle>
       <Link
         href="/amici"
         className="card-light tappable flex items-center gap-4 p-5 hover:-translate-y-0.5 active:bg-black/[0.02]"
