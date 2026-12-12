@@ -74,7 +74,9 @@ export function CardDomanda({
             <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
               {esitoIniziale.explanation}
             </p>
-            {esitoIniziale.fonti?.length ? <Approfondisci fonti={esitoIniziale.fonti} /> : null}
+            {esitoIniziale.fonti?.length || esitoIniziale.video?.length ? (
+              <Approfondisci fonti={esitoIniziale.fonti} video={esitoIniziale.video} />
+            ) : null}
           </div>
         </details>
       </section>
@@ -116,7 +118,9 @@ export function CardDomanda({
           <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
             {esito.explanation}
           </p>
-          {esito.fonti?.length ? <Approfondisci fonti={esito.fonti} /> : null}
+          {esito.fonti?.length || esito.video?.length ? (
+            <Approfondisci fonti={esito.fonti} video={esito.video} />
+          ) : null}
           {risposta?.salvataggiUsati ? (
             <p className="mt-3 text-[13px] font-semibold text-ink-muted">
               Un salvataggio ha coperto il giorno saltato: la serie è salva.

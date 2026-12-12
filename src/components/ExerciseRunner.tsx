@@ -13,7 +13,7 @@ import { Bity, moodForScore } from "@/components/Bity";
 import { CheckIcon, CircleIcon, FlameIcon, TrophyIcon } from "@/components/icons";
 import { PremioIcon } from "@/components/icone-premi";
 import { Mock } from "@/components/mocks";
-import { Approfondisci, ElencoFonti, OpzioniCorrette } from "@/components/correzione";
+import { Approfondisci, ElencoFonti, ElencoVideo, OpzioniCorrette } from "@/components/correzione";
 
 type Phase = "intro" | "run" | "done";
 
@@ -372,7 +372,9 @@ export function ExerciseRunner({
                 <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
                   {line.explanation}
                 </p>
-                {line.fonti?.length ? <Approfondisci fonti={line.fonti} /> : null}
+                {line.fonti?.length || line.video?.length ? (
+                  <Approfondisci fonti={line.fonti} video={line.video} />
+                ) : null}
               </li>
             ))}
           </ul>
@@ -399,15 +401,16 @@ export function ExerciseRunner({
           </section>
         ) : null}
 
-        {grade.fonti?.length ? (
+        {grade.fonti?.length || grade.video?.length ? (
           <section className="mt-6">
             <h2 className="mb-1 text-lg font-bold tracking-tight">Per approfondire</h2>
             <p className="mb-3 text-sm text-ink-muted">
               Da qui vengono le risposte di questo esercizio. Se su qualcosa non
-              sei d&apos;accordo, parti da queste letture.
+              sei d&apos;accordo, parti da qui.
             </p>
-            <div className="card-light p-5">
-              <ElencoFonti fonti={grade.fonti} />
+            <div className="card-light space-y-4 p-5">
+              {grade.video?.length ? <ElencoVideo video={grade.video} /> : null}
+              {grade.fonti?.length ? <ElencoFonti fonti={grade.fonti} /> : null}
             </div>
           </section>
         ) : null}

@@ -1,4 +1,5 @@
 import type { Fonte } from "@/lib/types";
+import type { Video } from "@/content/video";
 
 /*
  * I pezzi della correzione di una domanda, usati dagli esercizi e dalle
@@ -47,17 +48,78 @@ export function OpzioniCorrette({
   );
 }
 
-/** Le fonti di una riga di correzione, in coda alla spiegazione. */
-export function Approfondisci({ fonti }: { fonti: Fonte[] }) {
+/** Fonti e video di una riga di correzione, in coda alla spiegazione. */
+export function Approfondisci({ fonti, video }: { fonti?: Fonte[]; video?: Video[] }) {
   return (
     <div className="mt-3 rounded-2xl bg-surface-muted px-3.5 py-3">
       <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted">
         Per approfondire
       </p>
-      <div className="mt-1.5">
-        <ElencoFonti fonti={fonti} />
-      </div>
+      {video?.length ? (
+        <div className="mt-2">
+          <ElencoVideo video={video} />
+        </div>
+      ) : null}
+      {fonti?.length ? (
+        <div className={video?.length ? "mt-3" : "mt-1.5"}>
+          <ElencoFonti fonti={fonti} />
+        </div>
+      ) : null}
     </div>
+  );
+}
+
+/**
+ * I video, come anteprime che si aprono su YouTube.
+ *
+ * L'anteprima è una copia nostra (public/video): finché non si tocca, il
+ * browser non chiede niente a YouTube. Il video si apre fuori, in un'altra
+ * scheda o nell'app di YouTube, così la correzione resta dov'era.
+ */
+export function ElencoVideo({ video }: { video: Video[] }) {
+  return (
+    <ul className="space-y-2">
+      {video.map((v) => (
+        <li key={v.id}>
+          <a
+            href={`https://www.youtube.com/watch?v=${v.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tappable flex items-center gap-3 rounded-2xl bg-white/70 p-2 pr-3 hover:bg-white"
+          >
+            <span className="relative block h-[63px] w-[112px] shrink-0 overflow-hidden rounded-xl bg-black/10">
+              {/* eslint-disable-next-line @next/next/no-img-element -- anteprima statica già della misura giusta */}
+              <img
+                src={`/video/${v.id}.jpg`}
+                alt=""
+                width={112}
+                height={63}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 m-auto flex h-8 w-8 items-center justify-center rounded-full bg-ink/80"
+              >
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5 fill-white">
+                  <path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8Z" />
+                </svg>
+              </span>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-2 text-[14px] font-semibold leading-snug">
+                {v.titolo}
+              </span>
+              <span className="mt-0.5 block text-[12px] text-ink-muted">
+                Video NN/g{v.minuti ? ` · ${v.minuti} min` : ""}
+                <span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> (si apre su YouTube, fuori dall&apos;app)</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { MODULES } from "@/content";
 import { fontiDi } from "@/content/fonti";
+import { videoDi, type Video } from "@/content/video";
 import type { Fonte, LevelId, QuizQuestion } from "./types";
 
 /**
@@ -42,6 +43,7 @@ export interface EsitoDomanda {
    *  le chiama per lettera */
   opzioni: { lettera: string; label: string; scelta: boolean; giusta: boolean }[];
   fonti?: Fonte[];
+  video?: Video[];
 }
 
 const TUTTE: DomandaCompleta[] = MODULES.flatMap((m) =>
@@ -137,6 +139,7 @@ export function correggi(d: DomandaCompleta, sceltaId: string): EsitoDomanda {
       giusta: o.id === q.correctId,
     })),
     fonti: fontiDi(`${d.exerciseId}/${q.id}`),
+    video: videoDi(`${d.exerciseId}/${q.id}`),
   };
 }
 

@@ -1,6 +1,7 @@
 import type { Exercise, ExerciseType, Fonte, Severity } from "./types";
 import { maxScoreFor } from "./labels";
 import { fontiDi } from "@/content/fonti";
+import { videoDi, type Video } from "@/content/video";
 
 /* ------------------------------------------------------------------ */
 /* Proiezione pubblica: quello che il client può vedere PRIMA di        */
@@ -197,6 +198,8 @@ export interface FeedbackLine {
   opzioni?: { lettera: string; label: string; scelta: boolean; giusta: boolean }[];
   /** da dove viene la risposta, per chi vuole approfondire */
   fonti?: Fonte[];
+  /** video che spiegano la risposta, da guardare fuori dall'app */
+  video?: Video[];
 }
 
 export interface GradeResult {
@@ -209,6 +212,7 @@ export interface GradeResult {
   reveal?: string[];
   /** fonti dell'esercizio nel suo insieme (critique, scenari, brief) */
   fonti?: Fonte[];
+  video?: Video[];
 }
 
 export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): GradeResult {
@@ -238,6 +242,7 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
           giusta: o.id === q.correctId,
         })),
         fonti: fontiDi(`${exercise.id}/${q.id}`),
+        video: videoDi(`${exercise.id}/${q.id}`),
       });
     }
   }
@@ -308,7 +313,8 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
 
   const scorePct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
   const fonti = fontiDi(exercise.id);
-  return { score, maxScore, scorePct, type: exercise.type, lines, reveal, fonti };
+  const video = videoDi(exercise.id);
+  return { score, maxScore, scorePct, type: exercise.type, lines, reveal, fonti, video };
 }
 
 export { verdict } from "./labels";

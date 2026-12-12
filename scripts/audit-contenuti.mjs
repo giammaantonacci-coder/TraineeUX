@@ -22,6 +22,7 @@ import { seniorModules } from "../src/content/modules/senior.ts";
 import { leadModules } from "../src/content/modules/lead.ts";
 import { expertModules } from "../src/content/modules/expert.ts";
 import { CHIAVI_FONTI, fontiDi } from "../src/content/fonti.ts";
+import { CHIAVI_VIDEO, TUTTI_I_VIDEO } from "../src/content/video.ts";
 
 const MODULES = [
   ...intermedioModules,
@@ -75,9 +76,20 @@ for (const chiave of CHIAVI_FONTI) {
   if (!chiaviValide.has(chiave)) errori.push(`fonti: la chiave "${chiave}" non corrisponde a niente`);
 }
 
+// I video: ogni chiave deve esistere, ogni id avere la forma di YouTube e la
+// sua anteprima stare nel repository (il browser non la chiede a YouTube).
+for (const chiave of CHIAVI_VIDEO) {
+  if (!chiaviValide.has(chiave)) errori.push(`video: la chiave "${chiave}" non corrisponde a niente`);
+}
+for (const v of TUTTI_I_VIDEO) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.id)) errori.push(`video: id "${v.id}" non valido`);
+  if (!fs.existsSync(new URL(`../public/video/${v.id}.jpg`, import.meta.url)))
+    errori.push(`video: manca l'anteprima public/video/${v.id}.jpg`);
+}
+
 const domande = [...chiaviValide].filter((c) => c.includes("/")).length;
 console.log(`${MODULES.length} moduli · ${idEsercizi.size} esercizi · ${domande} domande di quiz`);
-console.log(`${CHIAVI_FONTI.length} voci di fonti · ${MOCK.size} schermi disegnati`);
+console.log(`${CHIAVI_FONTI.length} voci di fonti · ${CHIAVI_VIDEO.length} con video (${TUTTI_I_VIDEO.length} video) · ${MOCK.size} schermi disegnati`);
 
 if (errori.length > 0) {
   console.error(`\nFALLITO, ${errori.length} errori:`);
