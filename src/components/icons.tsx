@@ -201,3 +201,24 @@ export function BellIcon({ className }: Props) {
     </svg>
   );
 }
+
+/** Il salvataggio della serie: uno scudo, perché para un giorno saltato. */
+export function ShieldIcon({ className }: Props) {
+  return (
+    <svg {...comune} className={className}>
+      <path d="M12 3.5 5 6v5.6c0 4.3 2.9 7.6 7 8.9 4.1-1.3 7-4.6 7-8.9V6z" />
+      <path d="m9 12 2.1 2.1L15.2 10" />
+    </svg>
+  );
+}
+
+/** Il ripasso: una freccia che torna su se stessa. */
+export function RipassoIcon({ className }: Props) {
+  return (
+    <svg {...comune} className={className}>
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" />
+      <path d="M4.5 4.5v3.8h3.8" />
+      <path d="M12 8.5V12l2.4 1.6" />
+    </svg>
+  );
+}

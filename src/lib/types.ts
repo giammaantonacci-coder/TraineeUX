@@ -170,6 +170,11 @@ export interface ProfileRow {
   created_at: string;
   /** Il codice da dare a un amico perché ti aggiunga. Otto caratteri. */
   friend_code: string | null;
+  /** giorni saltati che la serie può assorbire, da 0 a 2 */
+  salvataggi: number;
+  obiettivo: "basi" | "senior" | "lead" | "colloquio" | "etica" | null;
+  /** false = non partecipa alle leghe settimanali */
+  in_lega: boolean;
 }
 
 export interface ModuleProgressRow {

@@ -26,7 +26,13 @@ import {
   unGradinoSopra,
   type BityMood,
 } from "@/components/Bity";
-import { ExerciseIcon, FlameIcon } from "@/components/icons";
+import { ExerciseIcon, FlameIcon, RipassoIcon, ShieldIcon } from "@/components/icons";
+import { CardDomanda } from "@/components/CardDomanda";
+import { LegaAnteprima } from "@/components/Lega";
+import { ScegliObiettivo } from "@/components/ScegliObiettivo";
+import { getLega, getStatoDomande } from "@/lib/ritorno";
+import { oggiInItalia } from "@/lib/domande";
+import { obiettivo as trovaObiettivo, type Obiettivo } from "@/lib/obiettivi";
 import { LivelliBity } from "@/components/LivelliBity";
 import { AnteprimaAmici } from "@/components/AnteprimaAmici";
 import { ModuloIcon } from "@/components/icone-moduli";
@@ -36,12 +42,19 @@ import type { Exercise, LevelId, Module } from "@/lib/types";
 export async function SchermataOggi() {
   // In parallelo: il giro di amici e' una sezione in fondo, e messa in fila
   // avrebbe aggiunto la sua andata e ritorno all'attesa di tutto il resto.
-  const [data, giro] = await Promise.all([getProgressData(), getAnteprimaAmici()]);
+  const [data, giro, domande, lega] = await Promise.all([
+    getProgressData(),
+    getAnteprimaAmici(),
+    getStatoDomande(),
+    getLega(),
+  ]);
   if (!data) redirect("/benvenuto");
 
   const { profile, best } = data;
   const xp = profile?.xp ?? 0;
   const streak = profile?.streak_count ?? 0;
+  const salvataggi = profile?.salvataggi ?? 0;
+  const goal = trovaObiettivo(profile?.obiettivo);
   const name = nomeDiBattesimo(
     profile?.display_name ?? data.email?.split("@")[0] ?? "designer",
   );
@@ -52,7 +65,8 @@ export async function SchermataOggi() {
   const livelloInCorso = levelInProgress(best, MASTERY_THRESHOLD);
   const progressoInCorso = levelProgress(best, livelloInCorso, MASTERY_THRESHOLD);
 
-  const suggestions = buildSuggestions(bestPct, best.length === 0);
+  const primiPassi = doneCount < PRIMI_PASSI;
+  const suggestions = buildSuggestions(bestPct, primiPassi, goal);
   const [primary, ...rest] = suggestions;
 
   return (
@@ -95,8 +109,18 @@ export async function SchermataOggi() {
             <span aria-hidden="true">
               {streak} {streak === 1 ? "giorno" : "giorni"}
             </span>
+            {salvataggi > 0 ? (
+              <span aria-hidden="true" className="ml-1 inline-flex items-center gap-1 border-l border-black/10 pl-2">
+                <ShieldIcon className="h-[15px] w-[15px]" />
+                {salvataggi}
+              </span>
+            ) : null}
             <span className="sr-only">
-              Serie di {streak} {streak === 1 ? "giorno" : "giorni"}. Vai al profilo.
+              Serie di {streak} {streak === 1 ? "giorno" : "giorni"}
+              {salvataggi > 0
+                ? `, ${salvataggi} ${salvataggi === 1 ? "salvataggio" : "salvataggi"} per i giorni saltati`
+                : ""}
+              . Vai al profilo.
             </span>
           </Link>
         ) : null}
@@ -160,9 +184,73 @@ export async function SchermataOggi() {
               accesso non c'è, e l'invito suonava come il riferimento a un
               passato che non esiste. */}
           <SectionTitle>
-            {doneCount === 0 ? "Comincia da qui" : "Riprendi da qui"}
+            {primiPassi
+              ? `Primi passi · ${doneCount}/${PRIMI_PASSI}`
+              : "Riprendi da qui"}
           </SectionTitle>
+          {/* I primi cinque esercizi sono quelli che decidono se si torna:
+              chi ne fa qualcuno nei primi giorni resta, chi si ferma al
+              primo no. Per questo all'inizio si propongono i più brevi, e il
+              conto è in vista invece che nascosto nel profilo. */}
+          {primiPassi ? (
+            <div className="mb-3">
+              <ProgressSegments total={PRIMI_PASSI} done={doneCount} />
+              <p className="mt-2 text-[13px] leading-snug text-ink-muted">
+                {doneCount === 0
+                  ? "Cinque esercizi brevi per partire. Il primo dura pochi minuti."
+                  : `Ne mancano ${PRIMI_PASSI - doneCount}. Abbiamo messo davanti i più brevi.`}
+              </p>
+            </div>
+          ) : null}
           <SuggestionCard suggestion={primary} featured />
+        </section>
+      ) : null}
+
+      {/* La domanda del giorno sta subito sotto l'esercizio, non sopra: chi
+          apre l'app per allenarsi trova prima l'allenamento vero, e chi ha
+          solo un minuto la trova a un pollice di distanza. */}
+      {domande ? (
+        <section className="mb-8">
+          <SectionTitle>Domanda del giorno</SectionTitle>
+          <CardDomanda
+            domanda={domande.oggi.domanda}
+            esitoIniziale={domande.oggi.esito}
+            fonte="giorno"
+            eyebrow="30 secondi"
+          />
+        </section>
+      ) : null}
+
+      {(domande && domande.ripasso.length > 0) || (lega && lega.tipo !== "esclusa") ? (
+        <section className="mb-8 space-y-3">
+          <SectionTitle>Questa settimana</SectionTitle>
+          {domande && domande.ripasso.length > 0 ? (
+            <Link
+              href="/ripasso"
+              className="card-light tappable flex items-center gap-4 p-4 hover:-translate-y-0.5 active:bg-black/[0.02]"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-plum"
+              >
+                <RipassoIcon className="h-[22px] w-[22px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-bold">
+                  {domande.ripasso.length === 1
+                    ? "1 domanda da rivedere"
+                    : `${domande.ripasso.length} domande da rivedere`}
+                </span>
+                <span className="block truncate text-[13px] text-ink-muted">
+                  Quelle sbagliate nei quiz · 2 minuti
+                </span>
+              </span>
+              <span aria-hidden="true" className="shrink-0 text-ink-muted">
+                ›
+              </span>
+            </Link>
+          ) : null}
+          {lega ? <LegaAnteprima lega={lega} oggi={oggiInItalia()} /> : null}
         </section>
       ) : null}
 
@@ -171,6 +259,25 @@ export async function SchermataOggi() {
           <SectionTitle action={{ href: "/percorso", label: "Tutto il percorso" }}>
             {doneCount === 0 ? "Poi questi" : "Consigliati per te"}
           </SectionTitle>
+          {/* L'obiettivo si chiede qui, accanto alla cosa che cambia: sono
+              questi consigli a mettersi in un altro ordine. */}
+          {goal ? (
+            <p className="mb-3 text-[13px] text-ink-muted">
+              In base al tuo obiettivo: <strong className="font-semibold text-ink">{goal.nome}</strong>
+              {" · "}
+              <Link href="/profilo#preferenze" className="font-semibold underline underline-offset-2">
+                cambia
+              </Link>
+            </p>
+          ) : (
+            <div className="card-light mb-3 p-4">
+              <p className="text-[15px] font-bold">Per cosa ti alleni?</p>
+              <p className="mt-0.5 mb-3 text-[13px] leading-snug text-ink-muted">
+                Mettiamo davanti i moduli che ti servono. Si cambia quando vuoi.
+              </p>
+              <ScegliObiettivo attuale={null} compatto />
+            </div>
+          )}
           <ul className="space-y-3">
             {rest.map((s) => (
               <li key={`${s.module.id}/${s.exercise.id}`}>
@@ -269,9 +376,12 @@ interface Suggestion {
  * Ordine dei consigli: prima ciò che è stato iniziato e non finito, poi ciò che
  * è andato male e va ripreso, poi il prossimo passo nuovo del percorso.
  */
+const PRIMI_PASSI = 5;
+
 function buildSuggestions(
   bestPct: Map<string, number>,
-  isNewUser: boolean,
+  primiPassi: boolean,
+  goal: Obiettivo | null,
 ): Suggestion[] {
   const untouched: Suggestion[] = [];
   const inProgress: Suggestion[] = [];
@@ -304,8 +414,27 @@ function buildSuggestions(
     }
   }
 
-  if (isNewUser) return untouched.slice(0, 4);
-  return [...inProgress, ...toRedo, ...untouched].slice(0, 4);
+  // Dentro ogni gruppo vengono prima i moduli dell'obiettivo, nel suo ordine;
+  // il resto mantiene l'ordine del percorso (sort è stabile).
+  const peso = (s: Suggestion) => {
+    const i = goal ? goal.moduli.indexOf(s.module.id) : -1;
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  const perObiettivo = (a: Suggestion, b: Suggestion) => peso(a) - peso(b);
+
+  if (primiPassi) {
+    // All'inizio conta finire, non scegliere bene: i più brevi prima, e fra
+    // quelli di pari durata i moduli dell'obiettivo. Quelli già cominciati
+    // restano davanti, perché chiudere un modulo è il traguardo più vicino.
+    const brevi = (a: Suggestion, b: Suggestion) =>
+      a.exercise.minutes - b.exercise.minutes || perObiettivo(a, b);
+    return [...inProgress.sort(brevi), ...untouched.sort(brevi)].slice(0, 4);
+  }
+  return [
+    ...inProgress.sort(perObiettivo),
+    ...toRedo.sort(perObiettivo),
+    ...untouched.sort(perObiettivo),
+  ].slice(0, 4);
 }
 
 function SuggestionCard({

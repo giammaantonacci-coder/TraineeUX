@@ -12,6 +12,9 @@ import { CartolinaCard, CartolinaChiusa } from "@/components/Cartolina";
 import { GiroAmici } from "@/components/GiroAmici";
 import { CampoCodice, ConfermaInvito, IlTuoCodice } from "@/components/InvitoAmici";
 import { SegnaCartolineViste } from "@/components/SegnaCartolineViste";
+import { LegaCompleta } from "@/components/Lega";
+import { getLega } from "@/lib/ritorno";
+import { oggiInItalia } from "@/lib/domande";
 
 export const metadata: Metadata = { title: "Amici" };
 
@@ -20,10 +23,11 @@ export default async function AmiciPage({
 }: {
   searchParams: Promise<{ codice?: string }>;
 }) {
-  const [dati, params, barattolo] = await Promise.all([
+  const [dati, params, barattolo, lega] = await Promise.all([
     getDatiAmici(),
     searchParams,
     cookies(),
+    getLega(),
   ]);
   if (!dati) redirect("/benvenuto");
 
@@ -92,6 +96,13 @@ export default async function AmiciPage({
           </p>
         </section>
       )}
+
+      {lega ? (
+        <section id="lega" className="mt-8 scroll-mt-6">
+          <SectionTitle>Lega della settimana</SectionTitle>
+          <LegaCompleta lega={lega} oggi={oggiInItalia()} />
+        </section>
+      ) : null}
 
       {dati.ricevute.length > 0 ? (
         <section className="mt-8">
@@ -164,7 +175,8 @@ export default async function AmiciPage({
 
       <p className="mt-8 text-[13px] leading-relaxed text-ink-muted">
         Di te un amico vede il nome, il livello, gli XP e la serie. Nient&apos;altro:
-        non le risposte, non i punteggi dei singoli esercizi.{" "}
+        non le risposte, non i punteggi dei singoli esercizi. Nella lega gli altri
+        vedono solo il nome con l&apos;iniziale del cognome e gli XP della settimana.{" "}
         <Link href="/privacy" className="font-semibold underline">
           Informativa privacy
         </Link>

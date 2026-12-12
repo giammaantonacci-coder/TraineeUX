@@ -17,6 +17,10 @@ export interface SubmitResult {
   xpAwarded?: number;
   totalXp?: number;
   streak?: number;
+  /** giorni saltati coperti da un salvataggio con questa consegna */
+  salvataggiUsati?: number;
+  /** salvataggi rimasti dopo questa consegna */
+  salvataggi?: number;
   newBadgeIds?: string[];
   /** tutti gli esercizi del modulo sono stati svolti almeno una volta */
   moduleCompleted?: boolean;
@@ -68,6 +72,9 @@ export async function submitExercise(
   const stats = (data ?? {}) as {
     total_xp?: number;
     streak?: number;
+    xp_awarded?: number;
+    salvataggi?: number;
+    salvataggi_usati?: number;
     module_completed?: boolean;
     module_just_completed?: boolean;
   };
@@ -81,13 +88,19 @@ export async function submitExercise(
   revalidatePath(`/percorso/${moduleId}`);
   revalidatePath(`/percorso/${moduleId}/completato`);
   revalidatePath("/profilo");
+  revalidatePath("/amici");
+  revalidatePath("/ripasso");
 
   return {
     ok: true,
     grade,
-    xpAwarded: xp,
+    // Quelli assegnati davvero: il database li azzera dalla quarta ripetizione
+    // dello stesso esercizio nella stessa giornata.
+    xpAwarded: stats.xp_awarded ?? xp,
     totalXp: stats.total_xp,
     streak: stats.streak,
+    salvataggiUsati: stats.salvataggi_usati ?? 0,
+    salvataggi: stats.salvataggi,
     newBadgeIds,
     moduleCompleted: stats.module_completed ?? false,
     moduleJustCompleted: stats.module_just_completed ?? false,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/actions";
-import { EXERCISE_TYPE_LABEL, MODULES, TOTAL_EXERCISES } from "@/content";
+import { EXERCISE_TYPE_LABEL, MODULES, TOTAL_EXERCISES, getModule } from "@/content";
 import { BADGES } from "@/content/badges";
 import {
   getProfileData,
@@ -15,18 +15,22 @@ import { MASTERY_THRESHOLD, levelMeta, rankForXp } from "@/lib/progression";
 import { nomeDiBattesimo } from "@/lib/labels";
 import { PageHeader, Pill, ProgressBar, ScoreRing } from "@/components/ui";
 import { Bity } from "@/components/Bity";
-import { BellIcon } from "@/components/icons";
 import { PremioIcon } from "@/components/icone-premi";
 import { ImpostazioniNotifiche } from "@/components/ImpostazioniNotifiche";
 import { contaNonLette, leggiPreferenze } from "@/app/notifiche/actions";
+import { getCertificati } from "@/lib/ritorno";
+import { ScegliObiettivo } from "@/components/ScegliObiettivo";
+import { InterruttoreLega } from "@/components/InterruttoreLega";
+import { BellIcon, ShieldIcon } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Profilo" };
 
 export default async function ProfiloPage() {
-  const [data, prefNotifiche, nonLette] = await Promise.all([
+  const [data, prefNotifiche, nonLette, certificati] = await Promise.all([
     getProfileData(),
     leggiPreferenze(),
     contaNonLette(),
+    getCertificati(),
   ]);
   if (!data) redirect("/benvenuto");
 
@@ -273,6 +277,66 @@ export default async function ProfiloPage() {
           </ul>
         </section>
       ) : null}
+
+      {certificati.length > 0 ? (
+        <section className="mt-8">
+          <h2 className="mb-1 text-lg font-bold tracking-tight">Certificati</h2>
+          <p className="mb-3 text-sm text-ink-muted">
+            Ogni certificato ha una pagina pubblica: il link si può mettere su LinkedIn o
+            nel portfolio.
+          </p>
+          <ul className="space-y-2">
+            {certificati.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/certificato/${c.id}`}
+                  className="card-light tappable flex items-center gap-4 p-4 active:bg-black/[0.02]"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-bold">
+                      {getModule(c.moduleId)?.title ?? c.moduleId}
+                    </span>
+                    <span className="block text-[13px] text-ink-muted">
+                      {new Date(c.rilasciatoAt).toLocaleDateString("it-IT", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "Europe/Rome",
+                      })}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 text-ink-muted">
+                    ›
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section id="preferenze" className="mt-8 scroll-mt-6">
+        <h2 className="mb-1 text-lg font-bold tracking-tight">Il tuo obiettivo</h2>
+        <p className="mb-3 text-sm text-ink-muted">
+          Cambia l&apos;ordine dei consigli in Home. Il percorso resta tutto aperto.
+        </p>
+        <ScegliObiettivo attuale={profile?.obiettivo ?? null} />
+        <div className="card-light mt-4 space-y-4 p-5">
+          <InterruttoreLega dentro={profile?.in_lega ?? true} />
+          <div className="flex items-start gap-3 border-t border-black/[0.07] pt-4">
+            <ShieldIcon className="mt-0.5 h-5 w-5 shrink-0" />
+            <p className="text-[13px] leading-snug text-ink-muted">
+              <span className="block text-[15px] font-bold text-ink">
+                {(profile?.salvataggi ?? 0) === 1
+                  ? "1 salvataggio della serie"
+                  : `${profile?.salvataggi ?? 0} salvataggi della serie`}
+              </span>
+              Se salti un giorno, un salvataggio tiene in piedi la serie. Ne guadagni uno
+              ogni sette giorni di fila, fino a due.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-bold tracking-tight">Notifiche</h2>

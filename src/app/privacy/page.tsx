@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 /** Va cambiata quando cambia il testo, non a ogni rilascio dell'app. */
-const AGGIORNATA = "12 agosto 2026";
+const AGGIORNATA = "12 dicembre 2026";
 
 const TITOLARE = "Giamma Antonacci";
 const CONTATTO = "giamma.antonacci@gmail.com";
@@ -73,6 +73,12 @@ export default function PrivacyPage() {
             niente di te. Un&apos;amicizia la crei tu e la sciogli tu, e
             sciogliendola sparisce da tutte e due le parti.
           </Voce>
+          <Voce cosa="Domande, lega e certificati">
+            Le risposte alla domanda del giorno e al ripasso (quale domanda, se
+            era giusta, quando), la lega settimanale in cui sei e la tua
+            divisione, l&apos;obiettivo che hai scelto e i certificati dei
+            moduli che hai superato.
+          </Voce>
           <Voce cosa="Dispositivi per le notifiche">
             Quando accendi i promemoria, il browser genera un indirizzo di
             recapito e due chiavi. Non identificano te né il dispositivo: sono la
@@ -120,8 +126,28 @@ export default function PrivacyPage() {
           e basta.
         </p>
         <p className="mt-3">
-          Non esiste una classifica pubblica e non esiste un modo di cercarti:
-          senza il tuo codice, nessuno può aggiungerti.
+          Non esiste un modo di cercarti: senza il tuo codice, nessuno può
+          aggiungerti.
+        </p>
+      </Sezione>
+
+      <Sezione titolo="Le leghe settimanali e i certificati">
+        <p>
+          Ogni settimana chi si allena entra in una lega di al massimo venti
+          persone. Gli altri della lega vedono di te solo il{" "}
+          <strong className="font-bold text-ink">nome con l&apos;iniziale del cognome</strong>{" "}
+          e gli <strong className="font-bold text-ink">XP della settimana</strong>.
+          Puoi uscire dalle leghe quando vuoi dal Profilo, e da quel momento non
+          compari più in nessuna classifica di sconosciuti. La base giuridica è il
+          nostro interesse legittimo a rendere l&apos;allenamento costante (articolo
+          6.1.f del GDPR), bilanciato dal fatto che i dati mostrati sono minimi e
+          che l&apos;uscita è un tocco.
+        </p>
+        <p className="mt-3">
+          Un certificato, invece, è pubblico per scelta: ha una pagina con il nome
+          che hai dato all&apos;iscrizione, il modulo e la data, raggiungibile da chi
+          ha il link. Il link è casuale e non si indovina. Se elimini
+          l&apos;account, la pagina sparisce con lui.
         </p>
       </Sezione>
 

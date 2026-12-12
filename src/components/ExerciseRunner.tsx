@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { submitExercise, type SubmitResult } from "@/app/actions";
 import type { ExerciseAnswer, PublicExercise } from "@/lib/grading";
-import type { Capability, Fonte, LevelId } from "@/lib/types";
+import type { Capability, LevelId } from "@/lib/types";
 import { MASTERY_THRESHOLD } from "@/lib/progression";
 import { badgeById } from "@/content/badges";
 import { EXERCISE_TYPE_LABEL, verdict } from "@/lib/labels";
@@ -13,6 +13,7 @@ import { Bity, moodForScore } from "@/components/Bity";
 import { CheckIcon, CircleIcon, FlameIcon, TrophyIcon } from "@/components/icons";
 import { PremioIcon } from "@/components/icone-premi";
 import { Mock } from "@/components/mocks";
+import { Approfondisci, ElencoFonti, OpzioniCorrette } from "@/components/correzione";
 
 type Phase = "intro" | "run" | "done";
 
@@ -232,6 +233,13 @@ export function ExerciseRunner({
               serie di {result.streak}
             </Pill>
           </div>
+          {result.salvataggiUsati ? (
+            <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-white/70">
+              {result.salvataggiUsati === 1
+                ? "Ieri non ti sei allenato: un salvataggio ha tenuto in piedi la serie."
+                : `Hai saltato ${result.salvataggiUsati} giorni: i salvataggi hanno tenuto in piedi la serie.`}
+            </p>
+          ) : null}
         </div>
 
         {/* L'esercizio è finito, ma se con questa consegna si è chiuso anche
@@ -857,89 +865,3 @@ const INSTRUCTIONS: Record<PublicExercise["type"], string> = {
   brief:
     "Un problema aperto da risolvere per iscritto, nel tempo indicato. Poi ti dai un voto con una rubrica, e confronti la tua risposta con quella di un esperto.",
 };
-
-/**
- * Le opzioni di una domanda, a correzione: tutte, in ordine e con la lettera.
- *
- * La spiegazione ragiona per lettere — "la (a) ripete l'errore", "la (c)
- * sbaglia su Hick" — ma durante il quiz le opzioni arrivano mescolate e senza
- * lettere. Qui tornano nell'ordine in cui sono scritte, così ogni lettera
- * della spiegazione ha davanti la sua risposta. La giusta e la propria sono
- * segnate anche a parole, non solo col colore.
- */
-function OpzioniCorrette({
-  opzioni,
-}: {
-  opzioni: { lettera: string; label: string; scelta: boolean; giusta: boolean }[];
-}) {
-  return (
-    <ol className="space-y-1.5">
-      {opzioni.map((o) => (
-        <li
-          key={o.lettera}
-          className={`flex gap-2.5 rounded-2xl px-3 py-2 text-[14px] leading-snug ${
-            o.giusta ? "bg-mint/45" : o.scelta ? "bg-blush/35" : "text-ink-muted"
-          }`}
-        >
-          <span className="w-4 shrink-0 font-bold text-ink">{o.lettera}</span>
-          <span className="min-w-0 flex-1">
-            <span className={o.giusta || o.scelta ? "text-ink" : undefined}>{o.label}</span>
-            {o.giusta || o.scelta ? (
-              <span className="mt-0.5 block text-[12px] font-bold text-ink/70">
-                {o.giusta && o.scelta
-                  ? "La tua risposta: giusta"
-                  : o.giusta
-                    ? "Risposta giusta"
-                    : "La tua risposta"}
-              </span>
-            ) : null}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** Le fonti di una riga di correzione, in coda alla spiegazione. */
-function Approfondisci({ fonti }: { fonti: Fonte[] }) {
-  return (
-    <div className="mt-3 rounded-2xl bg-surface-muted px-3.5 py-3">
-      <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-        Per approfondire
-      </p>
-      <div className="mt-1.5">
-        <ElencoFonti fonti={fonti} />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Un elenco di fonti. Con l'indirizzo è un link che apre in un'altra scheda —
- * chi sta leggendo una correzione non deve perderla per guardare la fonte;
- * senza, è un libro: titolo e autore bastano per trovarlo.
- */
-function ElencoFonti({ fonti }: { fonti: Fonte[] }) {
-  return (
-    <ul className="space-y-1.5 text-[14px] leading-snug">
-      {fonti.map((f) => (
-        <li key={f.titolo}>
-          {f.url ? (
-            <a
-              href={f.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline decoration-black/25 underline-offset-2 hover:decoration-ink"
-            >
-              {f.titolo}
-              <span aria-hidden="true"> ↗</span>
-              <span className="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
-          ) : (
-            <span>{f.titolo}</span>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}

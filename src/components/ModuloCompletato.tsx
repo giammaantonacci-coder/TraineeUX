@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Bity } from "@/components/Bity";
-import { CheckIcon, CircleIcon } from "@/components/icons";
+import { CheckIcon, CircleIcon, ExternalIcon } from "@/components/icons";
 import { PremioIcon } from "@/components/icone-premi";
 import { Pill, ScoreRing } from "@/components/ui";
 import { MASTERY_THRESHOLD } from "@/lib/progression";
@@ -35,6 +35,8 @@ export function ModuloCompletato({
   premi,
   capacita,
   prossimo,
+  certificato,
+  sottoSoglia,
 }: {
   titolo: string;
   livello: LevelId;
@@ -47,6 +49,10 @@ export function ModuloCompletato({
   premi: Badge[];
   capacita: Capability[];
   prossimo: { id: string; title: string } | null;
+  /** rilasciato: la pagina pubblica e i due collegamenti a LinkedIn */
+  certificato: { pagina: string; aggiungi: string; condividi: string } | null;
+  /** esercizi del modulo ancora sotto la soglia: per dire cosa manca */
+  sottoSoglia: number;
 }) {
   const padroneggiato = punteggio >= MASTERY_THRESHOLD;
 
@@ -90,6 +96,56 @@ export function ModuloCompletato({
           )}
           <Pill className="bg-white/10 text-white">Miglior punteggio {punteggio}%</Pill>
         </div>
+      </section>
+
+      {/* Il certificato chiede ogni esercizio sopra la soglia, non solo il
+          migliore: è una cosa che si mostra ad altri, e deve dire il vero
+          su tutto il modulo. */}
+      <section className="card-light mt-6 p-5">
+        <h2 className="text-lg font-bold tracking-tight">Certificato</h2>
+        {certificato ? (
+          <>
+            <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+              Hai superato il {MASTERY_THRESHOLD}% in ogni esercizio. Il certificato ha una
+              pagina pubblica che chiunque può aprire per verificarlo.
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              <a
+                href={certificato.aggiungi}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-[#0a66c2] px-5 py-3 text-sm font-bold text-white"
+              >
+                Aggiungi al profilo LinkedIn
+                <ExternalIcon className="h-4 w-4" />
+                <span className="sr-only">(si apre in una nuova scheda)</span>
+              </a>
+              <a
+                href={certificato.condividi}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-black/5 px-5 py-3 text-sm font-bold"
+              >
+                Condividi in un post
+                <ExternalIcon className="h-4 w-4" />
+                <span className="sr-only">(si apre in una nuova scheda)</span>
+              </a>
+              <Link
+                href={certificato.pagina}
+                className="tappable mx-auto mt-1 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted underline underline-offset-2"
+              >
+                Vedi la pagina del certificato
+              </Link>
+            </div>
+          </>
+        ) : (
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+            Arriva quando ogni esercizio del modulo è sopra il {MASTERY_THRESHOLD}%.{" "}
+            {sottoSoglia === 1
+              ? "Te ne manca uno: rifallo e torna qui."
+              : `Te ne mancano ${sottoSoglia}: rifalli e torna qui.`}
+          </p>
+        )}
       </section>
 
       {premi.length > 0 ? (

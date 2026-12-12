@@ -39,6 +39,7 @@ const PUBLIC_PATHS = [
   "/privacy",
   "/termini",
   "/immagine",
+  "/certificato",
   "/manifest.webmanifest",
   "/sw.js",
 ];
