@@ -79,7 +79,7 @@ export function ListaNews({
           <li>
             <Link
               href="/aziende"
-              className="inline-block whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink active:bg-black/5"
+              className="inline-block whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-2 text-[13px] font-semibold text-ink-muted transition-colors hover:text-ink active:bg-black/5"
             >
               Aziende ›
             </Link>
@@ -97,7 +97,7 @@ export function ListaNews({
       {filtrati.length === 0 ? (
         <div className="card-light p-8 text-center">
           <p className="font-bold">Nessun articolo per questo argomento</p>
-          <p className="mt-2 text-sm text-ink-muted">
+          <p className="mt-2 text-[13px] text-ink-muted">
             Le fonti di questa categoria non hanno pubblicato di recente, oppure non
             hanno risposto.
           </p>
@@ -106,7 +106,7 @@ export function ListaNews({
           <button
             type="button"
             onClick={() => scegli(null)}
-            className="tappable mt-4 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+            className="tappable mt-4 rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
           >
             Mostra tutti gli argomenti
           </button>
@@ -166,9 +166,9 @@ function ArticoloInEvidenza({ a }: { a: Articolo }) {
             <span className="text-xs font-semibold text-ink-muted">{a.data}</span>
           ) : null}
         </div>
-        <h2 className="text-[21px] font-extrabold leading-tight">{a.title}</h2>
+        <h2 className="text-[19px] font-extrabold leading-tight">{a.title}</h2>
         {a.summary ? (
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">{a.summary}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">{a.summary}</p>
         ) : null}
         <p className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-ink-muted">
           Apri su {a.host}
@@ -196,7 +196,7 @@ function RigaArticolo({ a }: { a: Articolo }) {
       className="card-light tappable flex items-center gap-3 p-3.5 hover:-translate-y-0.5 active:bg-black/[0.02]"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-bold leading-snug">{a.title}</span>
+        <span className="block text-[14px] font-bold leading-snug">{a.title}</span>
         <span className="mt-1 block text-[12px] font-semibold text-ink-muted">
           {a.sourceName}
           {a.data ? ` · ${a.data}` : ""}
@@ -267,7 +267,7 @@ function Filtro({
       type="button"
       onClick={onClick}
       aria-pressed={attivo}
-      className={`tappable inline-block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+      className={`tappable inline-block whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
         attivo
           ? "bg-ink text-white"
           : "border border-black/10 bg-white text-ink-muted hover:text-ink active:bg-black/5"

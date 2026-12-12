@@ -29,7 +29,7 @@ export function InterruttoreLega({ dentro }: { dentro: boolean }) {
       className="tappable flex w-full items-center justify-between gap-4 text-left"
     >
       <span className="min-w-0">
-        <span className="block text-[15px] font-bold">Partecipa alle leghe settimanali</span>
+        <span className="block text-[14px] font-bold">Partecipa alle leghe settimanali</span>
         <span className="block text-[13px] leading-snug text-ink-muted">
           Gli altri della lega vedono il tuo nome con l&apos;iniziale del cognome e gli XP
           della settimana. Nient&apos;altro.

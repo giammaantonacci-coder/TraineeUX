@@ -54,7 +54,7 @@ export default async function ModulePage({
     <div className="animate-rise">
       <Link
         href="/percorso"
-        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink-muted hover:text-ink active:bg-black/5"
+        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-semibold text-ink-muted hover:text-ink active:bg-black/5"
       >
         ‹ Percorso
       </Link>
@@ -86,10 +86,10 @@ export default async function ModulePage({
             {mastered ? <Pill tone="dark">Padroneggiato</Pill> : null}
           </div>
         </div>
-        <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight md:text-4xl">
+        <h1 className="mt-4 text-[23px] font-extrabold leading-tight tracking-tight md:text-[32px]">
           {mod.title}
         </h1>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/80">
+        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink/80">
           {mod.tagline}
         </p>
       </header>
@@ -111,7 +111,7 @@ export default async function ModulePage({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-bold">Modulo completato</span>
-            <span className="block text-[14px] leading-snug text-ink-muted">
+            <span className="block text-[13px] leading-snug text-ink-muted">
               Hai svolto tutti gli esercizi. Rivedi il riepilogo e i premi.
             </span>
           </span>
@@ -123,12 +123,12 @@ export default async function ModulePage({
 
       <section className="mt-6 grid gap-3 md:grid-cols-2">
         <div className="card-light p-5">
-          <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
+          <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
             Cosa saprai fare
           </h2>
           <ul className="mt-3 space-y-2">
             {mod.outcomes.map((o) => (
-              <li key={o} className="flex gap-2.5 text-[15px] leading-relaxed">
+              <li key={o} className="flex gap-2.5 text-[14px] leading-relaxed">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint-deep" />
                 {o}
               </li>
@@ -136,20 +136,20 @@ export default async function ModulePage({
           </ul>
         </div>
         <div className="card-dark p-5">
-          <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-white/50">
+          <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-white/50">
             Cosa costa non saperlo
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/85">
+          <p className="mt-3 text-[14px] leading-relaxed text-white/85">
             {mod.gapCost}
           </p>
         </div>
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold tracking-tight">
+        <h2 className="mb-3 text-[17px] font-bold tracking-tight">
           Cosa sblocchi padroneggiando questo modulo
         </h2>
-        <p className="mb-4 text-sm text-ink-muted">
+        <p className="mb-4 text-[13px] text-ink-muted">
           {mastered
             ? `Hai chiuso questo modulo al ${moduleBest}%: queste capacità sono attive nel tuo profilo.`
             : `Queste capacità si attivano nel profilo superando il ${MASTERY_THRESHOLD}% (sei al ${moduleBest}%).`}
@@ -170,8 +170,8 @@ export default async function ModulePage({
                   {mastered ? <CheckIcon className="h-3.5 w-3.5" /> : i + 1}
                 </span>
                 <div>
-                  <p className="text-[15px] font-semibold leading-relaxed">{c.claim}</p>
-                  <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+                  <p className="text-[14px] font-semibold leading-relaxed">{c.claim}</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
                     <span className="font-semibold text-ink">Perché conta: </span>
                     {c.signal}
                   </p>
@@ -183,7 +183,7 @@ export default async function ModulePage({
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold tracking-tight">Lezioni</h2>
+        <h2 className="mb-3 text-[17px] font-bold tracking-tight">Lezioni</h2>
         <div className="space-y-3">
           {mod.lessons.map((lesson) => (
             <details key={lesson.id} className="card-light group p-5">
@@ -210,7 +210,7 @@ export default async function ModulePage({
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold tracking-tight">Esercizi</h2>
+        <h2 className="mb-3 text-[17px] font-bold tracking-tight">Esercizi</h2>
         <ul className="space-y-3">
           {mod.exercises.map((exercise) => {
             const pct = bestPct.get(`${mod.id}/${exercise.id}`) ?? null;
@@ -227,10 +227,10 @@ export default async function ModulePage({
                       <Pill>{exercise.minutes} min</Pill>
                       <Pill>fino a {xpMax} XP</Pill>
                     </div>
-                    <h3 className="mt-3 text-[17px] font-bold leading-tight">
+                    <h3 className="mt-3 text-[16px] font-bold leading-tight">
                       {exercise.title}
                     </h3>
-                    <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                       {exercise.description}
                     </p>
                     <p className="mt-1 text-[13px] text-ink-muted">

@@ -74,7 +74,7 @@ function RigaCorpo({ riga }: { riga: RigaClassifica }) {
       {/* La posizione è a larghezza fissa e in cifre tabellari: senza, la
           colonna dei nomi si sposta di qualche pixel passando da 9 a 10. */}
       <span
-        className={`w-6 shrink-0 text-center text-[15px] font-extrabold tabular-nums ${
+        className={`w-6 shrink-0 text-center text-[14px] font-extrabold tabular-nums ${
           scuro ? "text-white/60" : "text-ink-muted"
         }`}
       >
@@ -112,7 +112,7 @@ function RigaCorpo({ riga }: { riga: RigaClassifica }) {
       </span>
       <span className="shrink-0 text-right">
         <span
-          className={`block text-[17px] font-extrabold leading-none tabular-nums ${
+          className={`block text-[16px] font-extrabold leading-none tabular-nums ${
             scuro ? "text-white" : ""
           }`}
         >
@@ -184,7 +184,7 @@ function PannelloAmico({
           <div className="flex items-start gap-3">
             <Bity level={amico.livello} size={52} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-lg font-extrabold leading-tight">{amico.nome}</p>
+              <p className="truncate text-[17px] font-extrabold leading-tight">{amico.nome}</p>
               <p className="text-[13px] text-ink-muted">
                 {levelMeta(amico.livello).name}
                 <span aria-hidden="true"> · </span>
@@ -215,7 +215,7 @@ function PannelloAmico({
             <Numero valore={amico.serie} etichetta="giorni di serie" />
           </dl>
 
-          <h3 className="mt-5 text-[15px] font-bold">Mandagli una cartolina</h3>
+          <h3 className="mt-5 text-[14px] font-bold">Mandagli una cartolina</h3>
           <p className="mt-0.5 text-[13px] text-ink-muted">
             {restano === 0
               ? "Per oggi le hai finite. Ne torni ad avere cinque domani."
@@ -265,7 +265,7 @@ function PannelloAmico({
 function Numero({ valore, etichetta }: { valore: number; etichetta: string }) {
   return (
     <div>
-      <dd className="text-xl font-extrabold leading-none tabular-nums">{valore}</dd>
+      <dd className="text-lg font-extrabold leading-none tabular-nums">{valore}</dd>
       <dt className="mt-1 text-[11px] font-semibold leading-tight text-ink-muted">
         {etichetta}
       </dt>

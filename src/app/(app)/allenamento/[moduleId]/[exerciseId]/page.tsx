@@ -38,7 +38,7 @@ export default async function AllenamentoPage({
     <div className="animate-rise">
       <Link
         href={`/percorso/${mod.id}`}
-        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink-muted hover:text-ink active:bg-black/5"
+        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-semibold text-ink-muted hover:text-ink active:bg-black/5"
       >
         ‹ {mod.title}
       </Link>

@@ -176,28 +176,28 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
 
   return (
     <div className="card-light p-5">
-      <h3 className="text-[15px] font-bold">Promemoria di allenamento</h3>
-      <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+      <h3 className="text-[14px] font-bold">Promemoria di allenamento</h3>
+      <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
         Un solo avviso al giorno, all&apos;ora che scegli, e solo se non ti sei
         ancora allenato. Se ti sei già allenato, quel giorno non arriva niente.
       </p>
 
       {stato === "servePwa" ? (
-        <p className="mt-4 rounded-2xl bg-butter/40 px-4 py-3 text-[14px] leading-relaxed">
+        <p className="mt-4 rounded-2xl bg-butter/40 px-4 py-3 text-[13px] leading-relaxed">
           Su iPhone le notifiche funzionano solo con l&apos;app aggiunta alla
           schermata home. Aprila dall&apos;icona invece che da Safari e torna qui.
         </p>
       ) : null}
 
       {stato === "nonSupportato" ? (
-        <p className="mt-4 rounded-2xl bg-black/5 px-4 py-3 text-[14px] leading-relaxed">
+        <p className="mt-4 rounded-2xl bg-black/5 px-4 py-3 text-[13px] leading-relaxed">
           Questo browser non supporta le notifiche push. I promemoria restano
           comunque nel centro notifiche dentro l&apos;app.
         </p>
       ) : null}
 
       {stato === "permessoNegato" ? (
-        <p className="mt-4 rounded-2xl bg-blush/30 px-4 py-3 text-[14px] leading-relaxed">
+        <p className="mt-4 rounded-2xl bg-blush/30 px-4 py-3 text-[13px] leading-relaxed">
           Hai negato il permesso alle notifiche. Da qui non è più richiedibile:
           va riattivato nelle impostazioni del telefono, alla voce di questa app.
         </p>
@@ -205,10 +205,10 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
 
       {stato === "pronto" && pref.enabled && scollegato ? (
         <div className="mt-4 rounded-2xl bg-butter/40 px-4 py-3">
-          <p className="text-[14px] font-semibold leading-relaxed">
+          <p className="text-[13px] font-semibold leading-relaxed">
             Questo dispositivo non è collegato.
           </p>
-          <p className="mt-1 text-[14px] leading-relaxed">
+          <p className="mt-1 text-[13px] leading-relaxed">
             I promemoria risultano accesi, ma qui non arrivano: succede dopo aver
             reinstallato l&apos;app, perché il telefono azzera il permesso.
             Bastano due tocchi.
@@ -216,7 +216,7 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
           <button
             type="button"
             onClick={accendi}
-            className="tappable mt-3 rounded-full bg-ink px-4 py-2.5 text-[14px] font-bold text-white"
+            className="tappable mt-3 rounded-full bg-ink px-4 py-2.5 text-[13px] font-bold text-white"
           >
             Ricollega questo dispositivo
           </button>
@@ -226,7 +226,7 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
       {stato === "pronto" ? (
         <div className="mt-4 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-[15px] font-semibold" id="etichetta-promemoria">
+            <span className="text-[14px] font-semibold" id="etichetta-promemoria">
               {pref.enabled ? (scollegato ? "Accesi, ma non qui" : "Attivi") : "Disattivati"}
             </span>
             <button
@@ -256,7 +256,7 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
             <div className="border-t border-black/5 pt-4">
               <label
                 htmlFor="ora-promemoria"
-                className="block text-[14px] font-semibold"
+                className="block text-[13px] font-semibold"
               >
                 A che ora
               </label>
@@ -267,7 +267,7 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
                 onChange={(e) =>
                   scriviPreferenze({ ...pref, hour: Number(e.target.value) })
                 }
-                className="mt-2 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-[15px] font-semibold focus:border-ink focus:outline-none"
+                className="mt-2 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-[14px] font-semibold focus:border-ink focus:outline-none"
               >
                 {Array.from({ length: 24 }, (_, h) => (
                   <option key={h} value={h}>
@@ -284,7 +284,7 @@ export function ImpostazioniNotifiche({ iniziali }: { iniziali: PrefNotifiche })
       ) : null}
 
       {errore ? (
-        <p role="alert" className="mt-4 text-[14px] font-medium text-blush-deep">
+        <p role="alert" className="mt-4 text-[13px] font-medium text-blush-deep">
           {errore}
         </p>
       ) : null}

@@ -25,7 +25,7 @@ export function OpzioniCorrette({
       {opzioni.map((o) => (
         <li
           key={o.lettera}
-          className={`flex gap-2.5 rounded-2xl px-3 py-2 text-[14px] leading-snug ${
+          className={`flex gap-2.5 rounded-2xl px-3 py-2 text-[13px] leading-snug ${
             o.giusta ? "bg-mint/45" : o.scelta ? "bg-blush/35" : "text-ink-muted"
           }`}
         >
@@ -107,7 +107,7 @@ export function ElencoVideo({ video }: { video: Video[] }) {
               </span>
             </span>
             <span className="min-w-0 flex-1">
-              <span className="line-clamp-2 text-[14px] font-semibold leading-snug">
+              <span className="line-clamp-2 text-[13px] font-semibold leading-snug">
                 {v.titolo}
               </span>
               <span className="mt-0.5 block text-[12px] text-ink-muted">
@@ -130,7 +130,7 @@ export function ElencoVideo({ video }: { video: Video[] }) {
  */
 export function ElencoFonti({ fonti }: { fonti: Fonte[] }) {
   return (
-    <ul className="space-y-1.5 text-[14px] leading-snug">
+    <ul className="space-y-1.5 text-[13px] leading-snug">
       {fonti.map((f) => (
         <li key={f.titolo}>
           {f.url ? (

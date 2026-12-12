@@ -68,7 +68,7 @@ export default async function PercorsoPage() {
                   className="-mt-1 shrink-0"
                 />
                 <div className="min-w-0">
-                  <h2 className="text-xl font-extrabold tracking-tight">{level.name}</h2>
+                  <h2 className="text-lg font-extrabold tracking-tight">{level.name}</h2>
                   {/* Le pillole su una riga propria: accanto al titolo, su
                       telefono, andavano a capo una per volta e la colonna
                       diventava una scala irregolare. */}
@@ -78,7 +78,7 @@ export default async function PercorsoPage() {
                       {mastered}/{modules.length} padroneggiati
                     </Pill>
                   </div>
-                  <p className="mt-2 text-sm text-ink-muted">{level.subtitle}</p>
+                  <p className="mt-2 text-[13px] text-ink-muted">{level.subtitle}</p>
                 </div>
               </div>
 
@@ -119,11 +119,11 @@ export default async function PercorsoPage() {
                           ) : null}
                         </div>
 
-                        <h3 className="mt-3 text-lg font-bold leading-tight">
+                        <h3 className="mt-3 text-[17px] font-bold leading-tight">
                           {module.title}
                         </h3>
 
-                        <p className="mt-2 flex-1 text-[14px] leading-relaxed text-ink-muted">
+                        <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-muted">
                           {module.tagline}
                         </p>
 

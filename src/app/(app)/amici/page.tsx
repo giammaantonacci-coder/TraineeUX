@@ -68,12 +68,12 @@ export default async function AmiciPage({
       {/* Senza amici l'invito è la schermata; con amici è una card fra le
           altre, sotto la cosa per cui si è tornati. */}
       {amici.length === 0 ? (
-        <section className="card-dark p-6">
+        <section className="py-2">
           <Bity mood="curioso" size={72} float className="mx-auto" />
-          <h2 className="mt-3 text-center text-xl font-extrabold">
+          <h2 className="mt-3 text-center text-lg font-extrabold">
             Qui non c&apos;è ancora nessuno
           </h2>
-          <p className="mx-auto mt-2 max-w-sm text-center text-[15px] leading-relaxed text-white/70">
+          <p className="mx-auto mt-2 max-w-sm text-center text-[14px] leading-relaxed text-ink-muted">
             Manda il tuo codice a chi vuoi invitare. Appena lo usa, comparite
             tutti e due in classifica.
           </p>
@@ -82,7 +82,7 @@ export default async function AmiciPage({
               <IlTuoCodice
                 codice={dati.codice}
                 nome={nomeDiBattesimo(io?.nome ?? "Un amico")}
-              />
+             />
             ) : null}
           </div>
         </section>
@@ -125,7 +125,7 @@ export default async function AmiciPage({
 
       <section className="mt-8">
         <SectionTitle>Le tue cartoline</SectionTitle>
-        <p className="mb-3 text-sm leading-relaxed text-ink-muted">
+        <p className="mb-3 text-[13px] leading-relaxed text-ink-muted">
           Si aprono con gli XP e non si consumano: quando una è tua, resta tua.
           {prossima ? (
             <>
@@ -159,11 +159,11 @@ export default async function AmiciPage({
         <CampoCodice />
         {amici.length > 0 && dati.codice ? (
           <div className="mt-5 border-t border-black/[0.07] pt-5">
-            <p className="text-sm font-semibold">Invita qualcun altro</p>
+            <p className="text-[13px] font-semibold">Invita qualcun altro</p>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
               Manda il tuo codice: vi ritrovate in classifica insieme.
             </p>
-            <div className="mt-3 rounded-[22px] bg-ink p-4">
+            <div className="mt-3">
               <IlTuoCodice
                 codice={dati.codice}
                 nome={nomeDiBattesimo(io?.nome ?? "Un amico")}

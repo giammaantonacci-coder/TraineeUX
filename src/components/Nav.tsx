@@ -292,7 +292,7 @@ export function SideNav() {
                   prefetch
                   aria-current={i === reale ? "page" : undefined}
                   onClick={() => prevedi(i)}
-                  className={`tappable flex items-center gap-3 rounded-full px-4 py-3 text-sm font-semibold transition-colors duration-200 ${
+                  className={`tappable flex items-center gap-3 rounded-full px-4 py-3 text-[13px] font-semibold transition-colors duration-200 ${
                     i === attivo
                       ? "bg-ink text-white"
                       : "text-ink-muted hover:bg-black/[0.04] hover:text-ink"

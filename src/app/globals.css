@@ -95,6 +95,9 @@ body::before {
 
 body {
   min-height: 100dvh;
+  /* Il corpo base un gradino sotto i 16px del browser: a 16 il testo
+     corrente su telefono pesava quanto i titoli delle card. */
+  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

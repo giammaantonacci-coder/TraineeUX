@@ -18,7 +18,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           pagina. Visibile solo quando riceve il focus. */}
       <a
         href="#contenuto"
-        className="skip-link rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white"
+        className="skip-link rounded-full bg-ink px-4 py-2.5 text-[13px] font-bold text-white"
       >
         Salta al contenuto
       </a>

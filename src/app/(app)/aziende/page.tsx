@@ -12,7 +12,7 @@ export default function AziendePage() {
     <div className="animate-rise">
       <Link
         href="/news"
-        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink-muted hover:text-ink active:bg-black/5"
+        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-semibold text-ink-muted hover:text-ink active:bg-black/5"
       >
         ‹ News
       </Link>
@@ -32,28 +32,28 @@ export default function AziendePage() {
             <div className="flex items-center gap-3">
               <MarchioAzienda id={company.id} name={company.name} />
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <h2 className="text-xl font-extrabold tracking-tight">{company.name}</h2>
+                <h2 className="text-lg font-extrabold tracking-tight">{company.name}</h2>
                 <Pill>{company.category}</Pill>
               </div>
             </div>
 
-            <p className="mt-2 text-[15px] leading-relaxed">{company.what}</p>
+            <p className="mt-2 text-[14px] leading-relaxed">{company.what}</p>
 
             <div className="mt-4 rounded-2xl bg-mint/25 p-4">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
                 Cosa si impara
               </p>
-              <p className="mt-1.5 text-[14px] leading-relaxed">{company.designSignal}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed">{company.designSignal}</p>
             </div>
 
             <div className="mt-3 rounded-2xl bg-black/[0.03] p-4">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
                 Come ci si entra
               </p>
-              <p className="mt-1.5 text-[14px] leading-relaxed">{company.howToEnter}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed">{company.howToEnter}</p>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+            <div className="mt-4 flex flex-wrap gap-3 text-[13px] font-semibold">
               <a
                 href={company.site}
                 target="_blank"

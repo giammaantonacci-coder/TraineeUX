@@ -57,7 +57,7 @@ export default async function LivelloPage() {
     <div className="animate-rise">
       <Link
         href="/"
-        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold text-ink-muted hover:text-ink active:bg-black/5"
+        className="tappable -ml-2 mb-3 inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-semibold text-ink-muted hover:text-ink active:bg-black/5"
       >
         ‹ Home
       </Link>
@@ -71,29 +71,29 @@ export default async function LivelloPage() {
       {/* Dove sei, in una card sola: la mascotte del livello, il conteggio e
           le tacche. È lo stesso blocco che si vede in home, qui a corpo
           pieno — chi arriva da lì ritrova la cosa che ha toccato. */}
-      <section className="card-dark p-5 md:p-6">
+      <section className="">
         <div className="flex items-center gap-4">
           <Bity
             mood={BITY_MOOD_BY_LEVEL[livello]}
             level={livello}
             size={64}
             className="shrink-0"
-          />
+         />
           <div className="min-w-0">
-            <p className="text-2xl font-extrabold leading-none">
-              {mastered} <span className="text-white/50">di {total}</span>
+            <p className="text-[21px] font-extrabold leading-none">
+              {mastered} <span className="text-ink-muted">di {total}</span>
             </p>
-            <p className="mt-1.5 text-sm text-white/60">
+            <p className="mt-1.5 text-[13px] text-ink-muted">
               {total === 1 ? "modulo padroneggiato" : "moduli padroneggiati"}
             </p>
           </div>
         </div>
-        <ProgressSegments className="mt-5" total={total} done={mastered} tone="light" />
+        <ProgressSegments className="mt-5" total={total} done={mastered} />
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-1 text-lg font-bold tracking-tight">A che punto sei</h2>
-        <p className="mb-4 text-sm text-ink-muted">
+        <h2 className="mb-1 text-[17px] font-bold tracking-tight">A che punto sei</h2>
+        <p className="mb-4 text-[13px] text-ink-muted">
           Un modulo è padroneggiato quando il tuo miglior punteggio arriva al{" "}
           {MASTERY_THRESHOLD}%. Sotto, resta provato.
         </p>
@@ -145,13 +145,13 @@ export default async function LivelloPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold tracking-tight">
+        <h2 className="mb-3 text-[17px] font-bold tracking-tight">
           {mancanti.length === 0 ? "Livello chiuso" : "Cosa manca per chiuderlo"}
         </h2>
 
         {mancanti.length === 0 ? (
           <div className="card-light p-5">
-            <p className="text-[15px] leading-relaxed">
+            <p className="text-[14px] leading-relaxed">
               Hai padroneggiato tutti i moduli di {meta.name}.{" "}
               {prossimo
                 ? `Il passo dopo è ${levelMeta(prossimo).name}, dove gli esercizi valgono ×${levelMeta(prossimo).xpMultiplier.toLocaleString("it-IT")} XP.`
@@ -160,7 +160,7 @@ export default async function LivelloPage() {
             {prossimo ? (
               <Link
                 href={`/percorso#${prossimo}`}
-                className="tappable mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+                className="tappable mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
               >
                 Vai a {levelMeta(prossimo).name}
               </Link>
@@ -170,7 +170,7 @@ export default async function LivelloPage() {
           <div className="card-light p-5">
             {/* La frase concreta, non il conteggio un'altra volta: qui si viene
                 a sapere cosa fare adesso, e "1 modulo" da solo non lo dice. */}
-            <p className="text-[15px] leading-relaxed">
+            <p className="text-[14px] leading-relaxed">
               {mancanti.length === 1
                 ? `Ti resta un modulo: porta ${mancanti[0].modulo.title} sopra il ${MASTERY_THRESHOLD}% e ${meta.name} è chiuso.`
                 : `Ti restano ${mancanti.length} moduli da portare sopra il ${MASTERY_THRESHOLD}%.`}
@@ -182,7 +182,7 @@ export default async function LivelloPage() {
                     aria-hidden="true"
                     className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blush-deep"
                   />
-                  <p className="text-[14px] leading-relaxed">
+                  <p className="text-[13px] leading-relaxed">
                     <span className="font-semibold">{modulo.title}</span>
                     {" — "}
                     {iniziato
@@ -193,7 +193,7 @@ export default async function LivelloPage() {
               ))}
             </ul>
             {prossimo ? (
-              <p className="mt-4 border-t border-black/5 pt-4 text-[14px] leading-relaxed text-ink-muted">
+              <p className="mt-4 border-t border-black/5 pt-4 text-[13px] leading-relaxed text-ink-muted">
                 Chiudendo {meta.name} il passo dopo è{" "}
                 <span className="font-semibold text-ink">{levelMeta(prossimo).name}</span>,
                 dove gli esercizi valgono ×
@@ -207,7 +207,7 @@ export default async function LivelloPage() {
       {/* Gli altri livelli non stanno qui, e vale la pena dirlo: senza, questa
           pagina sembra sostenere che il percorso finisca con quello che si sta
           facendo. */}
-      <p className="mt-8 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-8 text-[13px] leading-relaxed text-ink-muted">
         Gli altri livelli, con tutti i loro moduli, stanno nel{" "}
         <Link href="/percorso" className="font-semibold text-ink underline">
           percorso

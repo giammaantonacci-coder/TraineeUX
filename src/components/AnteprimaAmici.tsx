@@ -59,7 +59,7 @@ function Arrivata({ dati }: { dati: Dati }) {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink/50">
               {dati.nuove === 1 ? "Ti è arrivata" : `Te ne sono arrivate ${dati.nuove}`}
             </p>
-            <p className="mt-1 text-[17px] font-extrabold leading-snug">
+            <p className="mt-1 text-[16px] font-extrabold leading-snug">
               «{c.nome}» da {dati.ultima!.daNome}
             </p>
             <p className="mt-1 text-[13px] font-semibold text-ink/60">
@@ -174,7 +174,7 @@ function Riga({ riga }: { riga: RigaClassifica }) {
       }`}
     >
       <span
-        className={`w-5 shrink-0 text-center text-[14px] font-extrabold tabular-nums ${
+        className={`w-5 shrink-0 text-center text-[13px] font-extrabold tabular-nums ${
           riga.sonoIo ? "text-white/60" : "text-ink-muted"
         }`}
       >
@@ -182,7 +182,7 @@ function Riga({ riga }: { riga: RigaClassifica }) {
       </span>
       <Bity level={riga.livello} size={32} alive={false} className="shrink-0" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-bold">
+        <span className="block truncate text-[14px] font-bold">
           {riga.sonoIo ? "Tu" : riga.nome}
         </span>
         <span
@@ -192,7 +192,7 @@ function Riga({ riga }: { riga: RigaClassifica }) {
         </span>
       </span>
       <span className="shrink-0 text-right">
-        <span className="block text-[15px] font-extrabold leading-none tabular-nums">
+        <span className="block text-[14px] font-extrabold leading-none tabular-nums">
           {riga.xpSettimana}
         </span>
         <span

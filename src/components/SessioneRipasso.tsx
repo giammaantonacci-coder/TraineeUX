@@ -26,14 +26,14 @@ export function SessioneRipasso({ domande: iniziali }: { domande: DomandaPubblic
     return (
       <div className="card-light p-6 text-center">
         <Bity mood={giuste === domande.length ? "fiero" : "felice"} size={96} className="mx-auto" />
-        <p className="mt-3 text-xl font-extrabold">Ripasso finito</p>
-        <p className="mx-auto mt-1 max-w-sm text-[15px] leading-relaxed text-ink-muted">
+        <p className="mt-3 text-lg font-extrabold">Ripasso finito</p>
+        <p className="mx-auto mt-1 max-w-sm text-[14px] leading-relaxed text-ink-muted">
           {giuste} su {domande.length} giuste. Quelle sbagliate tornano fra qualche giorno,
           quelle giuste escono dalla lista.
         </p>
         <Link
           href="/"
-          className="tappable mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+          className="tappable mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
         >
           Torna alla Home
         </Link>
@@ -44,7 +44,7 @@ export function SessioneRipasso({ domande: iniziali }: { domande: DomandaPubblic
   const d = domande[indice];
   return (
     <div>
-      <p className="mb-3 text-sm font-semibold text-ink-muted">
+      <p className="mb-3 text-[13px] font-semibold text-ink-muted">
         Domanda {indice + 1} di {domande.length}
       </p>
       <CardDomanda
@@ -65,7 +65,7 @@ export function SessioneRipasso({ domande: iniziali }: { domande: DomandaPubblic
               setRisposta(false);
               setIndice((i) => i + 1);
             }}
-            className="tappable rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+            className="tappable rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
           >
             {indice + 1 < domande.length ? "Prossima ›" : "Finisci"}
           </button>

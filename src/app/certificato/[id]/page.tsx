@@ -63,24 +63,24 @@ export default async function CertificatoPage({
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">TraineeUX</p>
       </div>
 
-      <section className="card-dark p-6 text-center md:p-10">
+      <section className="text-center">
         <Bity mood="trionfante" level={mod.level} size={112} className="mx-auto" />
-        <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-white/50">
+        <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
           Certificato di modulo
         </p>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight md:text-4xl">{c.nome}</h1>
-        <p className="mt-2 text-[15px] text-white/70">ha superato il modulo</p>
-        <p className="mt-2 text-xl font-extrabold leading-snug md:text-2xl">{mod.title}</p>
-        <p className="mt-1 text-sm text-white/60">Livello {levelMeta(mod.level).name}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-[13px] text-white/60">
+        <h1 className="mt-3 text-[24px] font-extrabold leading-tight md:text-[32px]">{c.nome}</h1>
+        <p className="mt-2 text-[14px] text-ink-muted">ha superato il modulo</p>
+        <p className="mt-2 text-lg font-extrabold leading-snug md:text-[21px]">{mod.title}</p>
+        <p className="mt-1 text-[13px] text-ink-muted">Livello {levelMeta(mod.level).name}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-black/[0.07] pt-5 text-[13px] text-ink-muted">
           <span>Rilasciato il {data}</span>
           <span>Codice {id}</span>
         </div>
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-bold tracking-tight">Cosa certifica</h2>
-        <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
+        <h2 className="text-[17px] font-bold tracking-tight">Cosa certifica</h2>
+        <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
           Chi lo riceve ha svolto tutti gli esercizi del modulo — quiz, critique di schermate
           reali, scenari decisionali e brief scritti — con almeno il {MASTERY_THRESHOLD}% in
           ognuno. In pratica, sa:
@@ -94,7 +94,7 @@ export default async function CertificatoPage({
               >
                 <CheckIcon className="h-3.5 w-3.5" />
               </span>
-              <p className="text-[15px] leading-relaxed">{cap.claim}</p>
+              <p className="text-[14px] leading-relaxed">{cap.claim}</p>
             </li>
           ))}
         </ul>
@@ -102,13 +102,13 @@ export default async function CertificatoPage({
 
       <section className="card-light mt-8 p-5">
         <p className="font-bold">Che cos&apos;è TraineeUX</p>
-        <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
           Un allenamento quotidiano per product designer, dal livello intermedio a quello
           expert: esercizi brevi corretti sul momento, con le fonti di ogni risposta.
         </p>
         <Link
           href="/benvenuto"
-          className="tappable mt-4 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+          className="tappable mt-4 inline-flex rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
         >
           Allenati anche tu
         </Link>

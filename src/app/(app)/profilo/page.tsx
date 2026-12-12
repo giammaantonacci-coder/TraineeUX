@@ -13,7 +13,7 @@ import {
 } from "@/lib/data";
 import { MASTERY_THRESHOLD, levelMeta, rankForXp } from "@/lib/progression";
 import { nomeDiBattesimo } from "@/lib/labels";
-import { PageHeader, Pill, ProgressBar, ScoreRing } from "@/components/ui";
+import { ACCENT_BG, PageHeader, ProgressBar, ScoreRing } from "@/components/ui";
 import { Bity } from "@/components/Bity";
 import { PremioIcon } from "@/components/icone-premi";
 import { ImpostazioniNotifiche } from "@/components/ImpostazioniNotifiche";
@@ -21,7 +21,8 @@ import { contaNonLette, leggiPreferenze } from "@/app/notifiche/actions";
 import { getCertificati } from "@/lib/ritorno";
 import { ScegliObiettivo } from "@/components/ScegliObiettivo";
 import { InterruttoreLega } from "@/components/InterruttoreLega";
-import { BellIcon, ShieldIcon } from "@/components/icons";
+import { BellIcon, CheckIcon, ShieldIcon } from "@/components/icons";
+import { ModuloIcon } from "@/components/icone-moduli";
 
 export const metadata: Metadata = { title: "Profilo" };
 
@@ -90,14 +91,14 @@ export default async function ProfiloPage() {
         }
       />
 
-      <section className="card-dark p-6 md:p-7">
+      <section className="">
         <div className="flex items-start justify-between gap-5">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
               Grado
             </p>
-            <p className="mt-1 text-3xl font-extrabold">{rank.current.name}</p>
-            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/70">
+            <p className="mt-1 text-[26px] font-extrabold">{rank.current.name}</p>
+            <p className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-muted">
               {rank.current.description}
             </p>
           </div>
@@ -106,17 +107,17 @@ export default async function ProfiloPage() {
               di due pixel e mezzo — misurati sull'inchiostro, non sulla riga —
               per mettersi alla stessa altezza dell'occhiello accanto. */}
           <div className="shrink-0 text-right">
-            <span className="mt-[2.5px] block text-3xl font-extrabold leading-none">
+            <span className="mt-[2.5px] block text-[26px] font-extrabold leading-none">
               {xp}
             </span>
-            <span className="mt-1.5 block text-xs font-semibold leading-none text-white/50">
+            <span className="mt-1.5 block text-xs font-semibold leading-none text-ink-muted">
               XP
             </span>
           </div>
         </div>
         <div className="mt-5">
-          <ProgressBar value={rank.progress} tone="light" />
-          <p className="mt-2 text-xs font-medium text-white/60">
+          <ProgressBar value={rank.progress} />
+          <p className="mt-2 text-xs font-medium text-ink-muted">
             {rank.next
               ? `${rank.next.minXp - xp} XP a ${rank.next.name}`
               : "Grado massimo raggiunto."}
@@ -133,7 +134,7 @@ export default async function ProfiloPage() {
             letta da sola, "serie" non direbbe se e' quella in corso o il
             record, ed e' esattamente il motivo per cui il testo esteso non
             sparisce ma cambia solo canale. */}
-        <dl className="mt-5 flex justify-between border-t border-white/10 pt-4">
+        <dl className="mt-5 flex justify-between border-t border-black/[0.07] pt-4">
           <MiniStat value={`${doneCount}/${TOTAL_EXERCISES}`} label="esercizi" full="esercizi svolti" />
           <MiniStat value={`${mastered.length}/${MODULES.length}`} label="moduli" full="moduli padroneggiati" />
           <MiniStat value={`${totalAttempts(best)}`} label="tentativi" full="tentativi totali" />
@@ -143,10 +144,10 @@ export default async function ProfiloPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-1 text-lg font-bold tracking-tight">
+        <h2 className="mb-1 text-[17px] font-bold tracking-tight">
           Cosa sai fare, in concreto
         </h2>
-        <p className="mb-4 text-sm text-ink-muted">
+        <p className="mb-4 text-[13px] text-ink-muted">
           Le capacità si attivano quando chiudi un modulo sopra il {MASTERY_THRESHOLD}%.
           Sono scritte come le diresti a un colloquio: cose che sai fare, non cose
           che hai studiato.
@@ -155,52 +156,74 @@ export default async function ProfiloPage() {
           <div className="card-light p-6 text-center">
             <Bity mood="curioso" size={64} className="mx-auto mb-2" float />
             <p className="font-bold">Nessuna capacità sbloccata per ora</p>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+            <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-ink-muted">
               Chiudi il tuo primo modulo sopra il {MASTERY_THRESHOLD}% e qui comparirà
               cosa quel modulo ti mette in condizione di fare.
             </p>
             <Link
               href="/percorso"
-              className="mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+              className="mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
             >
               Vai al percorso
             </Link>
           </div>
         ) : (
-          /* Un gruppo per modulo: l'etichetta in cima, e sotto le sue voci
-             senza riquadro. Trentasei card bianche una sull'altra erano
-             trentasei bordi da guardare per leggere trentasei frasi: il
-             raggruppamento lo fa gia' l'intestazione, e la scatola non
-             aggiungeva niente se non rumore. */
-          <div className="space-y-7">
+          /* Una card compatta per modulo: icona e titolo in testa, le
+             capacità come spunte brevi. Il "perché conta" di ogni voce sta
+             dietro un tocco: letto tutto insieme era un muro di testo, e
+             serve a chi prepara un colloquio, non a chi scorre il profilo. */
+          <ul className="space-y-3">
             {perModulo.map((g) => (
-              <div key={g.modulo.id}>
-                <Pill tone={g.modulo.accent}>{g.modulo.title}</Pill>
-                <ul className="mt-3 space-y-4">
+              <li key={g.modulo.id} className="card-light p-4">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${ACCENT_BG[g.modulo.accent]}`}
+                  >
+                    <ModuloIcon moduleId={g.modulo.id} className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-bold">{g.modulo.title}</p>
+                    <p className="text-[12px] text-ink-muted">
+                      {levelMeta(g.modulo.level).name} · {g.voci.length} capacità
+                    </p>
+                  </div>
+                </div>
+                <ul className="mt-3 space-y-2 border-t border-black/[0.06] pt-3">
                   {g.voci.map((c, i) => (
-                    <li key={i}>
-                      <p className="text-[15px] font-semibold leading-relaxed">
-                        {c.claim}
-                      </p>
-                      {/* "Perché conta" non è più in grassetto scuro: ripetuto
-                          a ogni voce era un richiamo che chiedeva attenzione
-                          trentasei volte per dire sempre la stessa cosa. */}
-                      <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
-                        <span className="font-semibold">Perché conta: </span>
-                        {c.signal}
-                      </p>
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-mint"
+                      >
+                        <CheckIcon className="h-2.5 w-2.5" />
+                      </span>
+                      <p className="text-[13px] leading-snug">{c.claim}</p>
                     </li>
                   ))}
                 </ul>
-              </div>
+                <details className="group mt-3">
+                  <summary className="tappable -ml-1 inline-flex cursor-pointer list-none rounded-full px-1 py-1 text-[12px] font-semibold text-ink-muted hover:text-ink">
+                    <span className="group-open:hidden">Perché contano a un colloquio ›</span>
+                    <span className="hidden group-open:inline">Nascondi</span>
+                  </summary>
+                  <ul className="mt-2 space-y-2">
+                    {g.voci.map((c, i) => (
+                      <li key={i} className="rounded-xl bg-surface-muted px-3 py-2 text-[12px] leading-snug text-ink-muted">
+                        {c.signal}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
 
       {byType.length > 0 ? (
         <section className="mt-8">
-          <h2 className="mb-3 text-lg font-bold tracking-tight">
+          <h2 className="mb-3 text-[17px] font-bold tracking-tight">
             Dove sei forte, dove no
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -226,8 +249,8 @@ export default async function ProfiloPage() {
       ) : null}
 
       <section className="mt-8">
-        <h2 className="mb-1 text-lg font-bold tracking-tight">Premi</h2>
-        <p className="mb-4 text-sm text-ink-muted">
+        <h2 className="mb-1 text-[17px] font-bold tracking-tight">Premi</h2>
+        <p className="mb-4 text-[13px] text-ink-muted">
           {earned.size} di {BADGES.length} sbloccati.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -253,7 +276,7 @@ export default async function ProfiloPage() {
 
       {mastered.length > 0 ? (
         <section className="mt-8">
-          <h2 className="mb-3 text-lg font-bold tracking-tight">Moduli padroneggiati</h2>
+          <h2 className="mb-3 text-[17px] font-bold tracking-tight">Moduli padroneggiati</h2>
           <ul className="space-y-2">
             {mastered.map((m) => {
               const pct = moduleBestPct(best, m.id);
@@ -280,8 +303,8 @@ export default async function ProfiloPage() {
 
       {certificati.length > 0 ? (
         <section className="mt-8">
-          <h2 className="mb-1 text-lg font-bold tracking-tight">Certificati</h2>
-          <p className="mb-3 text-sm text-ink-muted">
+          <h2 className="mb-1 text-[17px] font-bold tracking-tight">Certificati</h2>
+          <p className="mb-3 text-[13px] text-ink-muted">
             Ogni certificato ha una pagina pubblica: il link si può mettere su LinkedIn o
             nel portfolio.
           </p>
@@ -316,8 +339,8 @@ export default async function ProfiloPage() {
       ) : null}
 
       <section id="preferenze" className="mt-8 scroll-mt-6">
-        <h2 className="mb-1 text-lg font-bold tracking-tight">Il tuo obiettivo</h2>
-        <p className="mb-3 text-sm text-ink-muted">
+        <h2 className="mb-1 text-[17px] font-bold tracking-tight">Il tuo obiettivo</h2>
+        <p className="mb-3 text-[13px] text-ink-muted">
           Cambia l&apos;ordine dei consigli in Home. Il percorso resta tutto aperto.
         </p>
         <ScegliObiettivo attuale={profile?.obiettivo ?? null} />
@@ -326,7 +349,7 @@ export default async function ProfiloPage() {
           <div className="flex items-start gap-3 border-t border-black/[0.07] pt-4">
             <ShieldIcon className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="text-[13px] leading-snug text-ink-muted">
-              <span className="block text-[15px] font-bold text-ink">
+              <span className="block text-[14px] font-bold text-ink">
                 {(profile?.salvataggi ?? 0) === 1
                   ? "1 salvataggio della serie"
                   : `${profile?.salvataggi ?? 0} salvataggi della serie`}
@@ -339,7 +362,7 @@ export default async function ProfiloPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-lg font-bold tracking-tight">Notifiche</h2>
+        <h2 className="mb-3 text-[17px] font-bold tracking-tight">Notifiche</h2>
         <ImpostazioniNotifiche
           iniziali={
             prefNotifiche ?? { enabled: false, hour: 19, timezone: "Europe/Rome" }
@@ -351,7 +374,7 @@ export default async function ProfiloPage() {
         <form action={signOut}>
           <button
             type="submit"
-            className="rounded-full bg-black/5 px-5 py-3 text-sm font-bold text-ink-muted hover:text-ink"
+            className="rounded-full bg-black/5 px-5 py-3 text-[13px] font-bold text-ink-muted hover:text-ink"
           >
             Esci dall&apos;account
           </button>
@@ -406,11 +429,11 @@ function MiniStat({
        diviso in parti uguali. Con cinque colonne di uguale larghezza, invece,
        l'ultima arrivava al bordo ma il suo numero — corto — restava indietro
        di mezza colonna. */
-    <div className="border-l border-white/10 pl-3.5 first:border-l-0 first:pl-0">
+    <div className="border-l border-black/10 pl-3.5 first:border-l-0 first:pl-0">
       <dt className="sr-only">{full}</dt>
       <dd>
-        <span className="block text-[15px] font-extrabold leading-tight">{value}</span>
-        <span className="block text-[10px] font-semibold leading-tight text-white/50">
+        <span className="block text-[14px] font-extrabold leading-tight">{value}</span>
+        <span className="block text-[10px] font-semibold leading-tight text-ink-muted">
           {label}
         </span>
       </dd>

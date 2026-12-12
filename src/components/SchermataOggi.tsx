@@ -84,7 +84,7 @@ export async function SchermataOggi() {
           sull'inchiostro vero, non sulla riga di testo. */}
       <header className="mb-6">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="min-w-0 text-2xl font-extrabold tracking-tight md:text-3xl">
+          <h1 className="min-w-0 text-[21px] font-extrabold tracking-tight md:text-[26px]">
             Ciao, {name}
           </h1>
           <LivelliBity
@@ -95,7 +95,7 @@ export async function SchermataOggi() {
           />
         </div>
 
-        <p className="mt-1 text-sm leading-snug text-ink-muted">
+        <p className="mt-1 text-[13px] leading-snug text-ink-muted">
           {streak > 0
             ? "Non spezzare la serie oggi."
             : "Un esercizio oggi conta più di cinque la settimana prossima."}
@@ -132,7 +132,7 @@ export async function SchermataOggi() {
           Qui resta quello che serve ad aprire l'app e decidere se allenarsi
           oggi — a che punto sei e quanto manca al passo dopo. Il resoconto sta
           nel profilo, che è la schermata dove si va apposta per guardarlo. */}
-      <section className="card-dark mb-6 p-5 md:p-6">
+      <section className="mb-7">
         {/* items-start e non items-baseline.
             Allineando le linee di base, "320" — grande tre volte l'occhiello
             accanto — svettava sopra di esso e apriva a sinistra una fascia
@@ -144,10 +144,10 @@ export async function SchermataOggi() {
             pixel più in basso dell'occhiello. */}
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
               Grado attuale
             </p>
-            <p className="mt-1 text-2xl font-extrabold">{rank.current.name}</p>
+            <p className="mt-1 text-[21px] font-extrabold">{rank.current.name}</p>
           </div>
           {/* Numero e unità sono due blocchi, non un blocco e un testo in
               linea: così si appoggiano allo stesso bordo destro invece che
@@ -158,18 +158,18 @@ export async function SchermataOggi() {
                 suo blocco, l'occhiello accanto no. Senza questo compenso il
                 numero resta appena più alto, cioè il difetto di prima in
                 piccolo. */}
-            <span className="mt-[2.5px] block text-3xl font-extrabold leading-none">
+            <span className="mt-[2.5px] block text-[26px] font-extrabold leading-none">
               {xp}
             </span>
-            <span className="mt-1.5 block text-xs font-semibold leading-none text-white/50">
+            <span className="mt-1.5 block text-xs font-semibold leading-none text-ink-muted">
               XP
             </span>
           </div>
         </div>
 
         <div className="mt-4">
-          <ProgressBar value={rank.progress} tone="light" />
-          <p className="mt-2 text-xs font-medium text-white/60">
+          <ProgressBar value={rank.progress} />
+          <p className="mt-2 text-xs font-medium text-ink-muted">
             {rank.next
               ? `${rank.next.minXp - xp} XP a ${rank.next.name}`
               : "Hai raggiunto il grado più alto."}
@@ -271,7 +271,7 @@ export async function SchermataOggi() {
             </p>
           ) : (
             <div className="card-light mb-3 p-4">
-              <p className="text-[15px] font-bold">Per cosa ti alleni?</p>
+              <p className="text-[14px] font-bold">Per cosa ti alleni?</p>
               <p className="mt-0.5 mb-3 text-[13px] leading-snug text-ink-muted">
                 Mettiamo davanti i moduli che ti servono. Si cambia quando vuoi.
               </p>
@@ -483,15 +483,15 @@ function SuggestionCard({
             </Pill>
           </div>
         </div>
-        <h3 className="mt-4 text-xl font-extrabold leading-tight md:text-2xl">
+        <h3 className="mt-4 text-lg font-extrabold leading-tight md:text-[21px]">
           {exercise.title}
         </h3>
-        <p className="mt-1 text-sm font-semibold text-ink/70">{mod.title}</p>
-        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/80">
+        <p className="mt-1 text-[13px] font-semibold text-ink/70">{mod.title}</p>
+        <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-ink/80">
           {exercise.description}
         </p>
         <div className="mt-4 flex justify-end">
-          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white">
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white">
             {reason.startsWith("Chiuso") ? "Riprova" : "Inizia"} ›
           </span>
         </div>

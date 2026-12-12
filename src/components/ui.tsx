@@ -178,13 +178,13 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-4">
-      <h2 className="text-lg font-bold tracking-tight">{children}</h2>
+      <h2 className="text-[17px] font-bold tracking-tight">{children}</h2>
       {action ? (
         /* -mr-2 recupera il padding: serve a portare il bersaglio tattile
            sopra i 24px richiesti da WCAG 2.5.8 senza spostare il testo. */
         <Link
           href={action.href}
-          className="-mr-2 shrink-0 rounded-full px-2 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink active:bg-black/5"
+          className="-mr-2 shrink-0 rounded-full px-2 py-2 text-[13px] font-semibold text-ink-muted transition-colors hover:text-ink active:bg-black/5"
         >
           {action.label} ›
         </Link>
@@ -229,7 +229,7 @@ export function PageHeader({
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight md:text-4xl">
+          <h1 className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[32px]">
             {title}
           </h1>
         </div>
@@ -237,7 +237,7 @@ export function PageHeader({
         {azione ? <div className="shrink-0">{azione}</div> : null}
       </div>
       {subtitle ? (
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-muted">
           {subtitle}
         </p>
       ) : null}
@@ -273,12 +273,12 @@ export function Prose({ paragraphs }: { paragraphs: string[] }) {
     <div className="space-y-3">
       {paragraphs.map((p, i) =>
         p.startsWith("— ") ? (
-          <p key={i} className="flex gap-2.5 pl-1 text-[15px] leading-relaxed">
+          <p key={i} className="flex gap-2.5 pl-1 text-[14px] leading-relaxed">
             <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40" />
             <span>{renderInline(p.slice(2))}</span>
           </p>
         ) : (
-          <p key={i} className="text-[15px] leading-relaxed">
+          <p key={i} className="text-[14px] leading-relaxed">
             {renderInline(p)}
           </p>
         ),

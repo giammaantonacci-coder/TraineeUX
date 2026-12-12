@@ -62,39 +62,39 @@ export function ModuloCompletato({
           la mascotte porta la notizia invece di accompagnarla. Trionfa se il
           modulo e' anche padroneggiato, e' fiera se il traguardo e' solo
           l'averlo finito — la differenza si vede prima di leggere. */}
-      <section className="card-dark p-6 text-center md:p-8">
+      <section className="pt-2 text-center">
         <Bity
           mood={padroneggiato ? "trionfante" : "fiero"}
           level={livello}
           size={128}
           pop
           className="mx-auto"
-        />
-        <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+       />
+        <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
           Modulo completato
         </p>
-        <h1 className="mt-1 text-2xl font-extrabold leading-tight md:text-3xl">
+        <h1 className="mt-1 text-[21px] font-extrabold leading-tight md:text-[26px]">
           {titolo}
         </h1>
-        <p className="mt-2 text-sm text-white/60">{nomeLivello}</p>
+        <p className="mt-2 text-[13px] text-ink-muted">{nomeLivello}</p>
 
         <div className="mt-5 flex items-center justify-center gap-4">
-          <ScoreRing value={punteggio} size={72} onDark />
+          <ScoreRing value={punteggio} size={72} />
           <div className="text-left">
-            <p className="text-sm font-bold">
+            <p className="text-[13px] font-bold">
               {svolti}/{totali} esercizi
             </p>
-            <p className="text-sm text-white/60">+{xp} XP dal modulo</p>
+            <p className="text-[13px] text-ink-muted">+{xp} XP dal modulo</p>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-black/[0.07] pt-5">
           {padroneggiato ? (
             <Pill tone="mint">Padroneggiato</Pill>
           ) : (
-            <Pill className="bg-white/10 text-white">Non ancora padroneggiato</Pill>
+            <Pill className="">Non ancora padroneggiato</Pill>
           )}
-          <Pill className="bg-white/10 text-white">Miglior punteggio {punteggio}%</Pill>
+          <Pill className="">Miglior punteggio {punteggio}%</Pill>
         </div>
       </section>
 
@@ -102,10 +102,10 @@ export function ModuloCompletato({
           migliore: è una cosa che si mostra ad altri, e deve dire il vero
           su tutto il modulo. */}
       <section className="card-light mt-6 p-5">
-        <h2 className="text-lg font-bold tracking-tight">Certificato</h2>
+        <h2 className="text-[17px] font-bold tracking-tight">Certificato</h2>
         {certificato ? (
           <>
-            <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
               Hai superato il {MASTERY_THRESHOLD}% in ogni esercizio. Il certificato ha una
               pagina pubblica che chiunque può aprire per verificarlo.
             </p>
@@ -114,7 +114,7 @@ export function ModuloCompletato({
                 href={certificato.aggiungi}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-[#0a66c2] px-5 py-3 text-sm font-bold text-white"
+                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-[#0a66c2] px-5 py-3 text-[13px] font-bold text-white"
               >
                 Aggiungi al profilo LinkedIn
                 <ExternalIcon className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function ModuloCompletato({
                 href={certificato.condividi}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-black/5 px-5 py-3 text-sm font-bold"
+                className="tappable inline-flex items-center justify-center gap-2 rounded-full bg-black/5 px-5 py-3 text-[13px] font-bold"
               >
                 Condividi in un post
                 <ExternalIcon className="h-4 w-4" />
@@ -132,14 +132,14 @@ export function ModuloCompletato({
               </a>
               <Link
                 href={certificato.pagina}
-                className="tappable mx-auto mt-1 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted underline underline-offset-2"
+                className="tappable mx-auto mt-1 rounded-full px-4 py-2 text-[13px] font-semibold text-ink-muted underline underline-offset-2"
               >
                 Vedi la pagina del certificato
               </Link>
             </div>
           </>
         ) : (
-          <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
             Arriva quando ogni esercizio del modulo è sopra il {MASTERY_THRESHOLD}%.{" "}
             {sottoSoglia === 1
               ? "Te ne manca uno: rifallo e torna qui."
@@ -150,7 +150,7 @@ export function ModuloCompletato({
 
       {premi.length > 0 ? (
         <section className="mt-6">
-          <h2 className="mb-3 text-lg font-bold tracking-tight">Premi conquistati</h2>
+          <h2 className="mb-3 text-[17px] font-bold tracking-tight">Premi conquistati</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {premi.map((b) => (
               <li key={b.id} className="card-light flex items-center gap-3 p-4">
@@ -168,10 +168,10 @@ export function ModuloCompletato({
       ) : null}
 
       <section className="mt-6">
-        <h2 className="mb-1 text-lg font-bold tracking-tight">
+        <h2 className="mb-1 text-[17px] font-bold tracking-tight">
           {padroneggiato ? "Cosa sai fare ora" : "Cosa ti stai giocando"}
         </h2>
-        <p className="mb-3 text-sm text-ink-muted">
+        <p className="mb-3 text-[13px] text-ink-muted">
           {padroneggiato
             ? "Queste sono attive nel tuo profilo. Sono scritte per essere dette in un colloquio, non per essere ripetute a memoria."
             : `Hai finito tutti gli esercizi, ma il miglior punteggio è ${punteggio}%. Queste capacità si attivano nel profilo sopra il ${MASTERY_THRESHOLD}%: rifai l'esercizio che ti è riuscito peggio e sono tue.`}
@@ -192,8 +192,8 @@ export function ModuloCompletato({
                 )}
               </span>
               <div className="min-w-0">
-                <p className="text-[15px] font-semibold leading-relaxed">{c.claim}</p>
-                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                <p className="text-[14px] font-semibold leading-relaxed">{c.claim}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                   <span className="font-semibold">Perché conta: </span>
                   {c.signal}
                 </p>
@@ -212,14 +212,14 @@ export function ModuloCompletato({
         {prossimo ? (
           <Link
             href={`/percorso/${prossimo.id}`}
-            className="tappable block rounded-full bg-ink px-6 py-3.5 text-center text-sm font-bold text-white"
+            className="tappable block rounded-full bg-ink px-6 py-3.5 text-center text-[13px] font-bold text-white"
           >
             Vai a {prossimo.title}
           </Link>
         ) : null}
         <Link
           href="/percorso"
-          className="tappable mx-auto mt-3 block w-fit rounded-full px-5 py-2.5 text-center text-sm font-bold text-ink-muted active:bg-black/5"
+          className="tappable mx-auto mt-3 block w-fit rounded-full px-5 py-2.5 text-center text-[13px] font-bold text-ink-muted active:bg-black/5"
         >
           Torna al percorso
         </Link>

@@ -32,7 +32,7 @@ export default async function NotifichePage() {
         <form action={segnaTutteLette} className="mb-4">
           <button
             type="submit"
-            className="tappable rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-bold active:bg-black/5"
+            className="tappable rounded-full border border-black/10 bg-white px-5 py-2.5 text-[13px] font-bold active:bg-black/5"
           >
             Segna tutte come lette
           </button>
@@ -43,13 +43,13 @@ export default async function NotifichePage() {
         <div className="card-light p-8 text-center">
           <Bity mood="assonnato" size={72} className="mx-auto mb-3" float />
           <p className="font-bold">Ancora nessuna notifica</p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-ink-muted">
             Quando attivi i promemoria nel profilo, quello che ti viene inviato
             compare anche qui.
           </p>
           <Link
             href="/profilo"
-            className="tappable mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+            className="tappable mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
           >
             Vai alle impostazioni
           </Link>
@@ -66,12 +66,12 @@ export default async function NotifichePage() {
               }`}
             >
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-[15px] font-bold leading-snug">{n.title}</p>
+                <p className="text-[14px] font-bold leading-snug">{n.title}</p>
                 <span className="shrink-0 text-xs font-semibold text-ink-muted">
                   {quando(n.created_at, fuso)}
                 </span>
               </div>
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                 {n.body}
               </p>
               {n.href ? (
@@ -79,7 +79,7 @@ export default async function NotifichePage() {
                    sopra i 24px di WCAG 2.5.8 senza rientrare il testo. */
                 <Link
                   href={n.href}
-                  className="tappable -ml-3 mt-2 inline-block rounded-full px-3 py-2 text-[14px] font-bold underline active:bg-black/5"
+                  className="tappable -ml-3 mt-2 inline-block rounded-full px-3 py-2 text-[13px] font-bold underline active:bg-black/5"
                 >
                   Apri
                 </Link>

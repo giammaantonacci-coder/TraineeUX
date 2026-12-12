@@ -160,7 +160,7 @@ export function Onboarding({
               type="button"
               onClick={() => setI(i - 1)}
               aria-label="Torna al passo precedente"
-              className="tappable pointer-events-auto flex h-14 items-center rounded-full border border-black/10 bg-white px-4 text-sm font-bold shadow-[0_8px_24px_rgba(15,17,23,0.16)] active:bg-black/5"
+              className="tappable pointer-events-auto flex h-14 items-center rounded-full border border-black/10 bg-white px-4 text-[13px] font-bold shadow-[0_8px_24px_rgba(15,17,23,0.16)] active:bg-black/5"
             >
               <ChevronLeftIcon className="h-6 w-6 shrink-0" />
               <Etichetta espansa={espanso} lato="destra">
@@ -178,7 +178,7 @@ export function Onboarding({
               type="button"
               onClick={() => setI(i + 1)}
               aria-label="Vai al passo successivo"
-              className="tappable pointer-events-auto flex h-14 items-center rounded-full bg-ink px-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(15,17,23,0.28)]"
+              className="tappable pointer-events-auto flex h-14 items-center rounded-full bg-ink px-4 text-[13px] font-bold text-white shadow-[0_10px_30px_rgba(15,17,23,0.28)]"
             >
               <Etichetta espansa={espanso} lato="sinistra">
                 Avanti

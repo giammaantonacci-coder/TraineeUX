@@ -51,15 +51,15 @@ export function IlTuoCodice({ codice, nome }: { codice: string; nome: string }) 
       <button
         type="button"
         onClick={() => copia(codice, "codice")}
-        className="tappable w-full rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-center active:bg-white/[0.12]"
+        className="tappable w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3.5 text-center active:bg-white"
       >
-        <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
           Il tuo codice
         </span>
-        <span className="mt-1 block font-mono text-2xl font-extrabold tracking-[0.18em] text-white">
+        <span className="mt-1 block font-mono text-[21px] font-extrabold tracking-[0.18em] text-ink">
           {codice}
         </span>
-        <span className="mt-1 block text-[11px] font-semibold text-white/50">
+        <span className="mt-1 block text-[11px] font-semibold text-ink-muted">
           {fatto === "codice" ? "Copiato" : "Tocca per copiarlo"}
         </span>
       </button>
@@ -67,7 +67,7 @@ export function IlTuoCodice({ codice, nome }: { codice: string; nome: string }) 
       <button
         type="button"
         onClick={condividi}
-        className="tappable mt-3 w-full rounded-full bg-white px-5 py-3.5 text-sm font-bold text-ink active:bg-white/90"
+        className="tappable mt-3 w-full rounded-full bg-ink px-5 py-3.5 text-[13px] font-bold text-white active:bg-ink/90"
       >
         {fatto === "link" ? "Link copiato" : "Invita un amico"}
       </button>
@@ -113,7 +113,7 @@ export function CampoCodice() {
 
   return (
     <form onSubmit={invia}>
-      <label htmlFor="codice-amico" className="block text-sm font-semibold">
+      <label htmlFor="codice-amico" className="block text-[13px] font-semibold">
         Hai il codice di un amico?
       </label>
       <div className="mt-2 flex gap-2">
@@ -125,12 +125,12 @@ export function CampoCodice() {
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-4 py-3 text-sm font-semibold placeholder:font-medium placeholder:text-ink-muted"
+          className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-4 py-3 text-[13px] font-semibold placeholder:font-medium placeholder:text-ink-muted"
         />
         <button
           type="submit"
           disabled={inCorso || valore.trim().length === 0}
-          className="tappable shrink-0 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white disabled:opacity-40"
+          className="tappable shrink-0 rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white disabled:opacity-40"
         >
           {inCorso ? "Attendi" : "Aggiungi"}
         </button>
@@ -179,7 +179,7 @@ export function ConfermaInvito({
   if (!chi || chi.sonoIo || chi.giaAmico) {
     return (
       <div className="mb-6 rounded-[28px] bg-black/[0.04] p-5">
-        <p className="text-[15px] font-bold leading-snug">
+        <p className="text-[14px] font-bold leading-snug">
           {!chi
             ? "Questo invito non porta a nessuno"
             : chi.sonoIo
@@ -214,7 +214,7 @@ export function ConfermaInvito({
   return (
     <div className="mb-6 rounded-[28px] bg-mint p-5">
       {esito ? (
-        <p role="status" className="text-[15px] font-bold leading-relaxed">
+        <p role="status" className="text-[14px] font-bold leading-relaxed">
           {esito.testo}
         </p>
       ) : (
@@ -222,8 +222,8 @@ export function ConfermaInvito({
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink/50">
             Ti ha invitato
           </p>
-          <p className="mt-1 text-[20px] font-extrabold leading-snug">{chi.nome}</p>
-          <p className="mt-0.5 text-[14px] leading-relaxed text-ink/70">
+          <p className="mt-1 text-[18px] font-extrabold leading-snug">{chi.nome}</p>
+          <p className="mt-0.5 text-[13px] leading-relaxed text-ink/70">
             Vi ritrovate in classifica insieme, e potete mandarvi cartoline.
           </p>
           <p className="mt-2.5 font-mono text-[13px] font-bold tracking-[0.18em] text-ink/50">
@@ -250,7 +250,7 @@ export function ConfermaInvito({
                   if (r.ok) router.replace("/amici");
                 })
               }
-              className="tappable rounded-full bg-ink px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
+              className="tappable rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white disabled:opacity-50"
             >
               {inCorso ? "Attendi" : "Accetta"}
             </button>
@@ -261,7 +261,7 @@ export function ConfermaInvito({
                 void scordaInvito();
                 router.replace("/amici");
               }}
-              className="tappable rounded-full px-4 py-3 text-sm font-bold text-ink/60"
+              className="tappable rounded-full px-4 py-3 text-[13px] font-bold text-ink/60"
             >
               No, grazie
             </button>

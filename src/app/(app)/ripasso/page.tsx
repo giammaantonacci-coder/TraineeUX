@@ -36,13 +36,13 @@ export default async function RipassoPage() {
         <SessioneRipasso domande={domande} />
       ) : (
         <div className="card-light p-6 text-center">
-          <p className="text-lg font-extrabold">Niente da rivedere</p>
-          <p className="mx-auto mt-1 max-w-sm text-[15px] leading-relaxed text-ink-muted">
+          <p className="text-[17px] font-extrabold">Niente da rivedere</p>
+          <p className="mx-auto mt-1 max-w-sm text-[14px] leading-relaxed text-ink-muted">
             Le domande sbagliate nei quiz arrivano qui il giorno dopo. Per ora sei in pari.
           </p>
           <Link
             href="/"
-            className="tappable mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white"
+            className="tappable mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
           >
             Torna alla Home
           </Link>

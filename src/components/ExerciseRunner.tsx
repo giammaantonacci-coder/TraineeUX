@@ -158,29 +158,29 @@ export function ExerciseRunner({
             <Pill className="bg-white/60">{exercise.minutes} min</Pill>
             <Pill className="bg-white/60">fino a {maxXp} XP</Pill>
           </div>
-          <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight md:text-3xl">
+          <h1 className="mt-4 text-[23px] font-extrabold leading-tight tracking-tight md:text-[26px]">
             {exercise.title}
           </h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/80">
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink/80">
             {exercise.description}
           </p>
         </header>
 
         <div className="card-light mt-4 p-5">
-          <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
+          <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
             Come funziona
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed">
+          <p className="mt-3 text-[14px] leading-relaxed">
             {INSTRUCTIONS[exercise.type]}
           </p>
-          <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
+          <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
             Le soluzioni non sono in pagina: la correzione arriva quando
             consegni. Non si può sbirciare, ed è voluto.
           </p>
           <button
             type="button"
             onClick={begin}
-            className="tappable mt-5 w-full rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white sm:w-auto"
+            className="tappable mt-5 w-full rounded-full bg-ink px-6 py-3.5 text-[13px] font-bold text-white sm:w-auto"
           >
             Inizia l&apos;esercizio
           </button>
@@ -200,7 +200,7 @@ export function ExerciseRunner({
 
     return (
       <div ref={resultRef} tabIndex={-1} className="outline-none">
-        <div className="card-dark p-6 text-center md:p-8">
+        <div className="pt-2 text-center">
           {/* La consegna è il momento in cui Bity ha più diritto di stare
               grande: la schermata è arrivata a destinazione e non c'è nulla in
               gara con lei. Nessun nome accessibile, perché l'espressione ripete
@@ -211,30 +211,30 @@ export function ExerciseRunner({
             size={128}
             pop
             className="mx-auto"
-          />
-          <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+         />
+          <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
             {v.title}
           </p>
           <div className="mt-3 flex items-center justify-center gap-4">
-            <p className="text-2xl font-extrabold">
+            <p className="text-[21px] font-extrabold">
               {grade.score} / {grade.maxScore} punti
             </p>
-            <ScoreRing value={grade.scorePct} size={64} onDark />
+            <ScoreRing value={grade.scorePct} size={64} />
           </div>
-          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/70">
+          <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-ink-muted">
             {v.body}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-5">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-black/[0.07] pt-5">
             <Pill tone="mint">+{result.xpAwarded} XP</Pill>
-            <Pill className="bg-white/10 text-white">{result.totalXp} XP totali</Pill>
-            <Pill className="inline-flex items-center gap-1.5 bg-white/10 text-white">
+            <Pill className="">{result.totalXp} XP totali</Pill>
+            <Pill className="inline-flex items-center gap-1.5 ">
               <FlameIcon className="h-[15px] w-[15px]" />
               serie di {result.streak}
             </Pill>
           </div>
           {result.salvataggiUsati ? (
-            <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-white/70">
+            <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-ink-muted">
               {result.salvataggiUsati === 1
                 ? "Ieri non ti sei allenato: un salvataggio ha tenuto in piedi la serie."
                 : `Hai saltato ${result.salvataggiUsati} giorni: i salvataggi hanno tenuto in piedi la serie.`}
@@ -259,7 +259,7 @@ export function ExerciseRunner({
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-bold">Hai completato {moduleTitle}</span>
-              <span className="block text-[14px] leading-snug text-ink-muted">
+              <span className="block text-[13px] leading-snug text-ink-muted">
                 Tutti gli esercizi del modulo sono fatti. Vedi cosa ti sei portato a
                 casa.
               </span>
@@ -272,7 +272,7 @@ export function ExerciseRunner({
 
         {newBadges.length > 0 ? (
           <section className="mt-4">
-            <h2 className="mb-2 text-lg font-bold tracking-tight">Nuovi premi</h2>
+            <h2 className="mb-2 text-[17px] font-bold tracking-tight">Nuovi premi</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {newBadges.map((b) => (
                 <li key={b.id} className="card-light flex items-center gap-3 p-4">
@@ -290,10 +290,10 @@ export function ExerciseRunner({
         ) : null}
 
         <section className="mt-6">
-          <h2 className="mb-1 text-lg font-bold tracking-tight">
+          <h2 className="mb-1 text-[17px] font-bold tracking-tight">
             Con queste nozioni, cosa potresti fare
           </h2>
-          <p className="mb-3 text-sm text-ink-muted">
+          <p className="mb-3 text-[13px] text-ink-muted">
             {mastered
               ? "Hai passato la soglia di padronanza: queste capacità ora sono attive nel profilo."
               : `Sei al ${grade.scorePct}%. Sopra il ${MASTERY_THRESHOLD}% queste capacità si attivano nel profilo: ecco cosa ti stai giocando.`}
@@ -315,8 +315,8 @@ export function ExerciseRunner({
                     )}
                   </span>
                   <div>
-                    <p className="text-[15px] font-semibold leading-relaxed">{c.claim}</p>
-                    <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+                    <p className="text-[14px] font-semibold leading-relaxed">{c.claim}</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
                       <span className="font-semibold text-ink">Perché conta: </span>
                       {c.signal}
                     </p>
@@ -328,7 +328,7 @@ export function ExerciseRunner({
         </section>
 
         <section className="mt-6">
-          <h2 className="mb-3 text-lg font-bold tracking-tight">
+          <h2 className="mb-3 text-[17px] font-bold tracking-tight">
             Correzione, riga per riga
           </h2>
           <ul className="space-y-3">
@@ -344,7 +344,7 @@ export function ExerciseRunner({
                 }`}
               >
                 <div className="mb-2 flex items-start justify-between gap-3">
-                  <p className="text-[15px] font-bold leading-snug">{line.heading}</p>
+                  <p className="text-[14px] font-bold leading-snug">{line.heading}</p>
                   <span className="shrink-0 rounded-full bg-black/5 px-2.5 py-1 text-xs font-bold">
                     {line.points}/{line.maxPoints}
                   </span>
@@ -354,13 +354,13 @@ export function ExerciseRunner({
                 ) : (
                   <>
                     {line.given ? (
-                      <p className="text-[14px] leading-relaxed text-ink-muted">
+                      <p className="text-[13px] leading-relaxed text-ink-muted">
                         <span className="font-semibold text-ink">La tua risposta: </span>
                         {line.given}
                       </p>
                     ) : null}
                     {line.expected ? (
-                      <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                      <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                         <span className="font-semibold text-ink">
                           {grade.type === "scenario" ? "Scelta migliore: " : "Corretto: "}
                         </span>
@@ -369,7 +369,7 @@ export function ExerciseRunner({
                     ) : null}
                   </>
                 )}
-                <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
+                <p className="mt-3 border-t border-black/5 pt-3 text-[13px] leading-relaxed">
                   {line.explanation}
                 </p>
                 {line.fonti?.length || line.video?.length ? (
@@ -382,8 +382,8 @@ export function ExerciseRunner({
 
         {grade.reveal ? (
           <section className="mt-6">
-            <h2 className="mb-1 text-lg font-bold tracking-tight">La risposta esperta</h2>
-            <p className="mb-3 text-sm text-ink-muted">
+            <h2 className="mb-1 text-[17px] font-bold tracking-tight">La risposta esperta</h2>
+            <p className="mb-3 text-[13px] text-ink-muted">
               Non è &ldquo;la&rdquo; risposta giusta: è una risposta forte. Confrontala con la
               tua e guarda cosa non avevi considerato.
             </p>
@@ -393,7 +393,7 @@ export function ExerciseRunner({
             {text.trim() ? (
               <details className="card-light mt-3 p-5">
                 <summary className="cursor-pointer font-bold">La tua risposta</summary>
-                <p className="mt-3 whitespace-pre-wrap border-t border-black/5 pt-3 text-[15px] leading-relaxed">
+                <p className="mt-3 whitespace-pre-wrap border-t border-black/5 pt-3 text-[14px] leading-relaxed">
                   {text}
                 </p>
               </details>
@@ -403,8 +403,8 @@ export function ExerciseRunner({
 
         {grade.fonti?.length || grade.video?.length ? (
           <section className="mt-6">
-            <h2 className="mb-1 text-lg font-bold tracking-tight">Per approfondire</h2>
-            <p className="mb-3 text-sm text-ink-muted">
+            <h2 className="mb-1 text-[17px] font-bold tracking-tight">Per approfondire</h2>
+            <p className="mb-3 text-[13px] text-ink-muted">
               Da qui vengono le risposte di questo esercizio. Se su qualcosa non
               sei d&apos;accordo, parti da qui.
             </p>
@@ -421,7 +421,7 @@ export function ExerciseRunner({
           {result.moduleJustCompleted ? (
             <Link
               href={`/percorso/${moduleId}/completato`}
-              className="tappable rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white"
+              className="tappable rounded-full bg-ink px-6 py-3.5 text-[13px] font-bold text-white"
             >
               Vedi il modulo completato
             </Link>
@@ -429,7 +429,7 @@ export function ExerciseRunner({
           <button
             type="button"
             onClick={retry}
-            className={`tappable rounded-full px-6 py-3.5 text-sm font-bold ${
+            className={`tappable rounded-full px-6 py-3.5 text-[13px] font-bold ${
               result.moduleJustCompleted
                 ? "border border-black/10 bg-white"
                 : "bg-ink text-white"
@@ -439,13 +439,13 @@ export function ExerciseRunner({
           </button>
           <Link
             href={`/percorso/${moduleId}`}
-            className="tappable rounded-full border border-black/10 bg-white px-6 py-3.5 text-sm font-bold"
+            className="tappable rounded-full border border-black/10 bg-white px-6 py-3.5 text-[13px] font-bold"
           >
             Torna a {moduleTitle}
           </Link>
           <Link
             href="/"
-            className="rounded-full px-6 py-3.5 text-sm font-bold text-ink-muted hover:text-ink"
+            className="rounded-full px-6 py-3.5 text-[13px] font-bold text-ink-muted hover:text-ink"
           >
             Cosa fare adesso
           </Link>
@@ -458,10 +458,10 @@ export function ExerciseRunner({
   return (
     <div>
       <div className="mb-5">
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">
+        <h1 className="text-lg font-extrabold tracking-tight md:text-[21px]">
           {exercise.title}
         </h1>
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-[13px] text-ink-muted">
           {moduleTitle} · {EXERCISE_TYPE_LABEL[exercise.type]}
         </p>
       </div>
@@ -471,7 +471,7 @@ export function ExerciseRunner({
           {exercise.questions.map((q, i) => (
             <li key={q.id} className="card-light p-5">
               <fieldset>
-                <legend className="mb-3 text-[15px] font-bold leading-snug">
+                <legend className="mb-3 text-[14px] font-bold leading-snug">
                   <span className="mr-2 text-ink-muted">{i + 1}.</span>
                   {q.prompt}
                 </legend>
@@ -504,20 +504,20 @@ export function ExerciseRunner({
       {exercise.type === "critique" ? (
         <div className="space-y-5">
           <div className="card-light p-5">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
               Lente: {exercise.lens}
             </p>
-            <p className="mt-2 text-[15px] leading-relaxed">{exercise.context}</p>
+            <p className="mt-2 text-[14px] leading-relaxed">{exercise.context}</p>
           </div>
 
           <Mock id={exercise.mockId} />
 
           <div className="card-light p-5">
             <fieldset>
-              <legend className="mb-1 text-[15px] font-bold">
+              <legend className="mb-1 text-[14px] font-bold">
                 Quali di queste sono difetti reali?
               </legend>
-              <p className="mb-4 text-[14px] text-ink-muted">
+              <p className="mb-4 text-[13px] text-ink-muted">
                 Seleziona solo ciò che è davvero un problema. Ogni trappola che
                 segnali costa un punto, come un difetto mancato.
               </p>
@@ -551,11 +551,11 @@ export function ExerciseRunner({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
               La situazione
             </p>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+            <p className="mt-2 text-[14px] leading-relaxed text-white/85">
               {exercise.setup}
             </p>
           </div>
-          <p className="text-[14px] text-ink-muted">
+          <p className="text-[13px] text-ink-muted">
             Le conseguenze le vedi solo alla consegna. Decidi come decideresti
             davvero, non come pensi voglia l&apos;esercizio.
           </p>
@@ -565,9 +565,9 @@ export function ExerciseRunner({
                 <p className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
                   Decisione {i + 1} di {exercise.steps.length}
                 </p>
-                <p className="mb-3 text-[15px] leading-relaxed">{step.situation}</p>
+                <p className="mb-3 text-[14px] leading-relaxed">{step.situation}</p>
                 <fieldset>
-                  <legend className="mb-3 text-[15px] font-bold leading-snug">
+                  <legend className="mb-3 text-[14px] font-bold leading-snug">
                     {step.question}
                   </legend>
                   <div className="space-y-2">
@@ -595,19 +595,19 @@ export function ExerciseRunner({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
               Il brief · {exercise.minutes} minuti
             </p>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+            <p className="mt-2 text-[14px] leading-relaxed text-white/85">
               {exercise.brief}
             </p>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="card-light p-5">
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
+              <h2 className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                 Vincoli
               </h2>
               <ul className="space-y-1.5">
                 {exercise.constraints.map((c) => (
-                  <li key={c} className="flex gap-2 text-[14px] leading-relaxed">
+                  <li key={c} className="flex gap-2 text-[13px] leading-relaxed">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blush-deep" />
                     {c}
                   </li>
@@ -615,12 +615,12 @@ export function ExerciseRunner({
               </ul>
             </div>
             <div className="card-light p-5">
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
+              <h2 className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                 Cosa consegnare
               </h2>
               <ul className="space-y-1.5">
                 {exercise.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2 text-[14px] leading-relaxed">
+                  <li key={d} className="flex gap-2 text-[13px] leading-relaxed">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint-deep" />
                     {d}
                   </li>
@@ -631,10 +631,10 @@ export function ExerciseRunner({
 
           {briefStage === "write" ? (
             <div className="card-light p-5">
-              <label htmlFor="brief-text" className="mb-2 block text-[15px] font-bold">
+              <label htmlFor="brief-text" className="mb-2 block text-[14px] font-bold">
                 La tua risposta
               </label>
-              <p className="mb-3 text-[14px] text-ink-muted">
+              <p className="mb-3 text-[13px] text-ink-muted">
                 Scrivi come scriveresti a un collega: punti, non prosa. Non la
                 legge nessuno tranne te. L&apos;autovalutazione arriva dopo, con la
                 rubrica davanti.
@@ -645,7 +645,7 @@ export function ExerciseRunner({
                 onChange={(e) => setText(e.target.value)}
                 rows={14}
                 placeholder="1. …"
-                className="w-full rounded-2xl border border-black/10 bg-white p-4 text-[15px] leading-relaxed focus:border-ink focus:outline-none"
+                className="w-full rounded-2xl border border-black/10 bg-white p-4 text-[14px] leading-relaxed focus:border-ink focus:outline-none"
               />
               <button
                 type="button"
@@ -654,7 +654,7 @@ export function ExerciseRunner({
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 disabled={text.trim().length < 20}
-                className="tappable mt-4 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white disabled:opacity-40"
+                className="tappable mt-4 rounded-full bg-ink px-6 py-3.5 text-[13px] font-bold text-white disabled:opacity-40"
               >
                 Ho finito, passa alla rubrica
               </button>
@@ -666,8 +666,8 @@ export function ExerciseRunner({
             </div>
           ) : (
             <div className="card-light p-5">
-              <h2 className="text-[15px] font-bold">Autovalutazione</h2>
-              <p className="mt-1 mb-4 text-[14px] leading-relaxed text-ink-muted">
+              <h2 className="text-[14px] font-bold">Autovalutazione</h2>
+              <p className="mt-1 mb-4 text-[13px] leading-relaxed text-ink-muted">
                 Rileggi quello che hai scritto e datti un voto per ogni criterio.
                 Sii severo: valutarti largo è l&apos;unico modo di rendere inutile
                 l&apos;esercizio.
@@ -675,11 +675,11 @@ export function ExerciseRunner({
               <ul className="space-y-4">
                 {exercise.rubric.map((r) => (
                   <li key={r.id} className="border-t border-black/5 pt-4 first:border-0 first:pt-0">
-                    <p className="text-[15px] font-bold">{r.criterion}</p>
-                    <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                    <p className="text-[14px] font-bold">{r.criterion}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                       {r.description}
                     </p>
-                    <p className="mt-2 text-[14px] leading-relaxed">
+                    <p className="mt-2 text-[13px] leading-relaxed">
                       {renderInline(r.excellent)}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -711,7 +711,7 @@ export function ExerciseRunner({
               <button
                 type="button"
                 onClick={() => setBriefStage("write")}
-                className="mt-4 text-sm font-semibold text-ink-muted underline"
+                className="mt-4 text-[13px] font-semibold text-ink-muted underline"
               >
                 Torna al testo
               </button>
@@ -721,7 +721,7 @@ export function ExerciseRunner({
       ) : null}
 
       {error ? (
-        <p role="alert" className="mt-5 rounded-2xl bg-blush/30 px-4 py-3 text-sm font-medium">
+        <p role="alert" className="mt-5 rounded-2xl bg-blush/30 px-4 py-3 text-[13px] font-medium">
           {error}
         </p>
       ) : null}
@@ -763,7 +763,7 @@ export function ExerciseRunner({
               onClick={send}
               disabled={!complete || pending}
               aria-busy={pending}
-              className="tappable shrink-0 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white disabled:opacity-40"
+              className="tappable shrink-0 rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white disabled:opacity-40"
             >
               {pending ? "Correggo…" : "Consegna"}
             </button>
@@ -841,7 +841,7 @@ function Choice({
 }) {
   return (
     <label
-      className={`tappable flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[15px] leading-relaxed ${
+      className={`tappable flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[14px] leading-relaxed ${
         checked ? "border-ink bg-ink/5" : "border-black/10 hover:border-black/25"
       }`}
     >

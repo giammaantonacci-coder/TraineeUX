@@ -78,7 +78,7 @@ export function MarchioAzienda({ id, name }: { id: string; name: string }) {
               ? "text-[10px]"
               : monogramma.length >= 3
                 ? "text-[13px]"
-                : "text-[17px]"
+                : "text-[16px]"
           }`}
         >
           {monogramma}

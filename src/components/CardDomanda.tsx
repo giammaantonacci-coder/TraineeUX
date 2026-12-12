@@ -62,16 +62,16 @@ export function CardDomanda({
             {esitoIniziale.giusta ? "Fatta, giusta" : "Fatta"}
           </Pill>
         </div>
-        <p className="mt-2 text-[15px] font-bold leading-snug">{domanda.prompt}</p>
+        <p className="mt-2 text-[14px] font-bold leading-snug">{domanda.prompt}</p>
         <p className="mt-1 text-[13px] text-ink-muted">Domani ne arriva un&apos;altra.</p>
         <details className="group mt-3">
-          <summary className="tappable -ml-2 inline-flex cursor-pointer list-none rounded-full px-2 py-1.5 text-sm font-semibold text-ink-muted hover:text-ink">
+          <summary className="tappable -ml-2 inline-flex cursor-pointer list-none rounded-full px-2 py-1.5 text-[13px] font-semibold text-ink-muted hover:text-ink">
             <span className="group-open:hidden">Rivedi la correzione ›</span>
             <span className="hidden group-open:inline">Nascondi la correzione</span>
           </summary>
           <div className="mt-2">
             <OpzioniCorrette opzioni={esitoIniziale.opzioni} />
-            <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
+            <p className="mt-3 border-t border-black/5 pt-3 text-[13px] leading-relaxed">
               {esitoIniziale.explanation}
             </p>
             {esitoIniziale.fonti?.length || esitoIniziale.video?.length ? (
@@ -100,7 +100,7 @@ export function CardDomanda({
         </p>
         <Pill size="sm">{levelMeta(domanda.level).name}</Pill>
       </div>
-      <p className="text-[16px] font-bold leading-snug">{domanda.prompt}</p>
+      <p className="text-[15px] font-bold leading-snug">{domanda.prompt}</p>
       <p className="mt-1 text-[13px] text-ink-muted">{domanda.moduleTitle}</p>
 
       {esito ? (
@@ -108,14 +108,14 @@ export function CardDomanda({
           <p
             ref={esitoRef}
             tabIndex={-1}
-            className={`mb-3 rounded-2xl px-3.5 py-2.5 text-[14px] font-bold outline-none ${
+            className={`mb-3 rounded-2xl px-3.5 py-2.5 text-[13px] font-bold outline-none ${
               esito.giusta ? "bg-mint/60" : "bg-blush/45"
             }`}
           >
             {titoloEsito(risposta, esito)}
           </p>
           <OpzioniCorrette opzioni={esito.opzioni} />
-          <p className="mt-3 border-t border-black/5 pt-3 text-[14px] leading-relaxed">
+          <p className="mt-3 border-t border-black/5 pt-3 text-[13px] leading-relaxed">
             {esito.explanation}
           </p>
           {esito.fonti?.length || esito.video?.length ? (
@@ -134,7 +134,7 @@ export function CardDomanda({
             {domanda.options.map((o) => (
               <label
                 key={o.id}
-                className={`tappable flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[15px] leading-relaxed ${
+                className={`tappable flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[14px] leading-relaxed ${
                   scelta === o.id ? "border-ink bg-ink/5" : "border-black/10 hover:border-black/25"
                 }`}
               >
@@ -151,7 +151,7 @@ export function CardDomanda({
             ))}
           </div>
           {risposta && !risposta.ok ? (
-            <p role="alert" className="mt-3 rounded-2xl bg-blush/45 px-3.5 py-2.5 text-[14px] font-semibold">
+            <p role="alert" className="mt-3 rounded-2xl bg-blush/45 px-3.5 py-2.5 text-[13px] font-semibold">
               {risposta.errore}
             </p>
           ) : null}
@@ -163,7 +163,7 @@ export function CardDomanda({
               type="button"
               onClick={invia}
               disabled={!scelta || pending}
-              className="tappable rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white disabled:opacity-40"
+              className="tappable rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white disabled:opacity-40"
             >
               {pending ? "Un attimo…" : "Rispondi"}
             </button>

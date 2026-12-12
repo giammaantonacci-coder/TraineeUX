@@ -57,7 +57,7 @@ export function CartolinaCard({
             {cartolina.nome}
           </p>
           {compatta ? null : (
-            <p className="mt-1 text-[14px] leading-relaxed text-ink/75">{cartolina.frase}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink/75">{cartolina.frase}</p>
           )}
           {mittente ? (
             <p className="mt-2.5 text-[12px] font-semibold text-ink/60">

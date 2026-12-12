@@ -91,10 +91,10 @@ export function LivelliBity({
         <div autoFocus tabIndex={-1} className="p-5 outline-none">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h2 className="text-xl font-extrabold tracking-tight">
+              <h2 className="text-lg font-extrabold tracking-tight">
                 I cinque livelli
               </h2>
-              <p className="mt-1 text-sm leading-snug text-ink-muted">
+              <p className="mt-1 text-[13px] leading-snug text-ink-muted">
                 Bity prende il colore del livello più alto in cui hai messo
                 piede. Basta averlo cominciato.
               </p>
@@ -170,7 +170,7 @@ export function LivelliBity({
             })}
           </ul>
 
-          <p className="mt-5 rounded-2xl bg-mint/30 p-4 text-[15px] leading-relaxed">
+          <p className="mt-5 rounded-2xl bg-mint/30 p-4 text-[14px] leading-relaxed">
             {incoraggiamento(livello, svolti)}
           </p>
         </div>

@@ -45,13 +45,13 @@ export function LegaCompleta({ lega, oggi }: { lega: StatoLega; oggi: string }) 
     return (
       <div className="card-light p-5">
         <p className="font-bold">Non partecipi alle leghe</p>
-        <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
           Puoi rientrare quando vuoi dal profilo: entri nella lega della settimana al primo
           esercizio.
         </p>
         <Link
           href="/profilo#preferenze"
-          className="tappable mt-3 inline-flex rounded-full bg-black/5 px-4 py-2 text-sm font-bold"
+          className="tappable mt-3 inline-flex rounded-full bg-black/5 px-4 py-2 text-[13px] font-bold"
         >
           Vai al profilo
         </Link>
@@ -63,7 +63,7 @@ export function LegaCompleta({ lega, oggi }: { lega: StatoLega; oggi: string }) 
     return (
       <div className="card-light p-5">
         <p className="font-bold">Divisione {nomeDivisione(lega.divisione)}</p>
-        <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
           Entri nella lega di questa settimana al primo esercizio, o rispondendo alla domanda
           del giorno. Ti mettiamo con altre persone della tua divisione, fino a venti.
         </p>
@@ -96,7 +96,7 @@ export function LegaCompleta({ lega, oggi }: { lega: StatoLega; oggi: string }) 
           return (
             <li
               key={`${r.nome}-${i}`}
-              className={`flex items-center gap-3 px-5 py-2.5 text-[15px] ${
+              className={`flex items-center gap-3 px-5 py-2.5 text-[14px] ${
                 r.sonoIo ? "bg-mint/40 font-bold" : ""
               } ${i > 0 ? "border-t border-black/[0.04]" : ""}`}
             >

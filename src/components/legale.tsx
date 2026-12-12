@@ -32,16 +32,16 @@ export function PaginaLegale({
         </p>
       </div>
 
-      <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-tight md:text-4xl">
+      <h1 className="text-[28px] font-extrabold leading-[1.08] tracking-tight md:text-[32px]">
         {titolo}
       </h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+      <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
         Aggiornati al {aggiornata}. {intro}
       </p>
 
       {children}
 
-      <div className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-6 text-sm">
+      <div className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-6 text-[13px]">
         <Link href="/" className="font-bold text-ink underline">
           Torna all&apos;app
         </Link>
@@ -65,8 +65,8 @@ export function Sezione({
 }) {
   return (
     <section className="mt-10">
-      <h2 className="text-xl font-extrabold tracking-tight">{titolo}</h2>
-      <div className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+      <h2 className="text-lg font-extrabold tracking-tight">{titolo}</h2>
+      <div className="mt-3 text-[14px] leading-relaxed text-ink-muted">
         {children}
       </div>
     </section>

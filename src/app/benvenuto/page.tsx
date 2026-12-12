@@ -100,12 +100,12 @@ export default async function BenvenutoPage({
             </p>
           </div>
 
-          <h1 className="text-[32px] font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+          <h1 className="text-[28px] font-extrabold leading-[1.05] tracking-tight md:text-5xl">
             Allenati sul giudizio,
             <br />
             non sulle schermate.
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-ink-muted">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
             Dodici moduli di UX e product design, dal livello intermedio
             all&apos;expert. Niente teoria da ripetere: casi reali, decisioni con
             conseguenze, e il confronto tra la tua risposta e quella di chi quel
@@ -128,8 +128,8 @@ export default async function BenvenutoPage({
               e' un elenco da scorrere con l'occhio, non dodici titoli da
               pesare uno per uno. */}
           <div className="mt-7 rounded-3xl bg-surface-muted p-5">
-            <h2 className="text-sm font-bold">I dodici moduli</h2>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-snug text-ink-muted marker:text-ink/25">
+            <h2 className="text-[13px] font-bold">I dodici moduli</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-snug text-ink-muted marker:text-ink/25">
               {MODULES.map((m) => (
                 <li key={m.id}>{m.title}</li>
               ))}
@@ -143,10 +143,10 @@ export default async function BenvenutoPage({
       titolo: "Fino a dove si arriva",
       contenuto: (
         <>
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight md:text-4xl">
+          <h1 className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[32px]">
             Cinque livelli, decisioni sempre più grandi
           </h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-ink-muted">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
             Salendo di livello non impari strumenti nuovi: impari a decidere su
             cose più grandi. Si parte da un singolo schermo e si arriva a scelte
             che pesano sul prodotto per anni. Puoi fare i moduli nell&apos;ordine
@@ -177,7 +177,7 @@ export default async function BenvenutoPage({
                   className="shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="text-[15px] font-bold">{level.name}</p>
+                  <p className="text-[14px] font-bold">{level.name}</p>
                   <p className="text-[13px] leading-snug text-ink-muted">
                     {level.subtitle}
                   </p>
@@ -193,10 +193,10 @@ export default async function BenvenutoPage({
       titolo: "Come ci si allena",
       contenuto: (
         <>
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight md:text-4xl">
+          <h1 className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[32px]">
             Quattro modi di allenarti
           </h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-ink-muted">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
             Nessuno dei quattro si supera ricordando una definizione: si supera
             scegliendo, e motivando la scelta.
           </p>
@@ -215,7 +215,7 @@ export default async function BenvenutoPage({
                   <ExerciseIcon type={m.tipo} className="h-[22px] w-[22px]" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold">{m.titolo}</p>
+                  <p className="text-[13px] font-bold">{m.titolo}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
                     {m.corpo}
                   </p>
@@ -229,7 +229,7 @@ export default async function BenvenutoPage({
               card spaiata si legge come un pezzo dimenticato, non come una
               categoria diversa. La distinzione la fa il titolo qui sopra e lo
               stacco, non l'assenza del disegno. */}
-          <h2 className="mt-9 text-lg font-extrabold tracking-tight">
+          <h2 className="mt-9 text-[17px] font-extrabold tracking-tight">
             E cosa ti resta
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -255,7 +255,7 @@ export default async function BenvenutoPage({
           {avviso ? (
             <p
               role="alert"
-              className="mb-4 rounded-3xl bg-blush/40 px-5 py-4 text-sm font-medium leading-relaxed text-ink"
+              className="mb-4 rounded-3xl bg-blush/40 px-5 py-4 text-[13px] font-medium leading-relaxed text-ink"
             >
               {avviso}
             </p>
@@ -299,7 +299,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="card-dark flex items-baseline justify-center gap-1.5 px-2 py-2.5">
       <dt className="order-2 text-[11px] font-semibold text-white/60">{label}</dt>
-      <dd className="order-1 text-xl font-extrabold">{value}</dd>
+      <dd className="order-1 text-lg font-extrabold">{value}</dd>
     </div>
   );
 }
@@ -323,7 +323,7 @@ function Vantaggio({
         {icona}
       </span>
       <div className="min-w-0">
-        <p className="text-sm font-bold">{titolo}</p>
+        <p className="text-[13px] font-bold">{titolo}</p>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{corpo}</p>
       </div>
     </div>
