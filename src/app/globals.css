@@ -351,16 +351,13 @@ body {
      circa ventotto pixel dal bordo, quindi trentasei lo coprono con otto pixel
      di margine. Sotto, le scritte tornano a toccarlo. */
   height: max(env(safe-area-inset-top), 2.25rem);
-  /* Vetro e non bianco pieno: sopra la luce pastello una fascia bianca
-     sembrava una toppa. Il contenuto che scorre sotto l'orologio resta
-     illeggibile grazie alla sfocatura, che è quello che serve. */
-  background: rgb(243 246 245 / 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  /* Sfuma in basso invece di finire con un taglio: sopra il fondo a tinta
-     unita non si vede, e quando sotto scorre il contenuto si dissolve. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  /* Piena, del colore del fondo: è il prolungamento della striscia che iOS
+     dipinge dietro l'orologio, dello stesso colore (theme-color). Era di
+     vetro, ma il contenuto che le scorreva sotto — la card scura del grado,
+     soprattutto — traspariva come una lastra grigia con l'ombra, attaccata
+     sotto una striscia di iOS che invece è opaca. Piena, il contenuto ci
+     sparisce dietro e basta. */
+  background: var(--color-fondo);
   pointer-events: none;
 }
 
