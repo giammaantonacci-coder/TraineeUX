@@ -91,50 +91,43 @@ export default async function ProfiloPage() {
         }
       />
 
-      <section className="">
-        <div className="flex items-start justify-between gap-5">
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
-              Grado
-            </p>
-            <p className="mt-1 text-[26px] font-extrabold">{rank.current.name}</p>
-            <p className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-muted">
-              {rank.current.description}
-            </p>
-          </div>
-          {/* Stesso trattamento della card sulla home: numero e unità sono due
-              blocchi appoggiati allo stesso bordo destro, e il numero scende
-              di due pixel e mezzo — misurati sull'inchiostro, non sulla riga —
-              per mettersi alla stessa altezza dell'occhiello accanto. */}
-          <div className="shrink-0 text-right">
-            <span className="mt-[2.5px] block text-[26px] font-extrabold leading-none">
-              {xp}
-            </span>
-            <span className="mt-1.5 block text-xs font-semibold leading-none text-ink-muted">
-              XP
-            </span>
-          </div>
-        </div>
-        <div className="mt-5">
-          <ProgressBar value={rank.progress} />
-          <p className="mt-2 text-xs font-medium text-ink-muted">
+      {/* La parte alta ricalca quella degli Amici: Bity grande al centro, il
+          grado come titolo e sotto due riquadri chiari — gli XP con la barra
+          verso il grado dopo, e i numeri del percorso. */}
+      <section className="py-2 text-center">
+        <Bity
+          mood={doneCount === 0 ? "curioso" : "felice"}
+          level={reachedLevel}
+          size={72}
+          float
+          className="mx-auto"
+        />
+        <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+          Grado
+        </p>
+        <h2 className="mt-1 text-lg font-extrabold">{rank.current.name}</h2>
+        <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-ink-muted">
+          {rank.current.description}
+        </p>
+
+        <div className="mx-auto mt-5 max-w-sm rounded-2xl border border-black/10 bg-white/70 px-4 py-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            I tuoi XP
+          </p>
+          <p className="mt-1 text-[21px] font-extrabold leading-tight">{xp}</p>
+          <ProgressBar value={rank.progress} className="mt-2.5" />
+          <p className="mt-2 text-[11px] font-semibold text-ink-muted">
             {rank.next
               ? `${rank.next.minXp - xp} XP a ${rank.next.name}`
               : "Grado massimo raggiunto."}
           </p>
         </div>
 
-        {/* I numeri stanno dentro la card, sotto una riga, come stavano in
-            quella della home.
-            Cinque colonne su un telefono lasciano una sessantina di pixel per
+        {/* Cinque colonne su un telefono lasciano una sessantina di pixel per
             voce, quindi le etichette sono al minimo — "moduli" invece di
             "moduli padroneggiati" — e la versione per esteso vive nel dt, che
-            si vede solo con uno screen reader. La forma abbreviata e' leggibile
-            perche' i cinque numeri si leggono insieme e si spiegano a vicenda;
-            letta da sola, "serie" non direbbe se e' quella in corso o il
-            record, ed e' esattamente il motivo per cui il testo esteso non
-            sparisce ma cambia solo canale. */}
-        <dl className="mt-5 flex justify-between border-t border-black/[0.07] pt-4">
+            si vede solo con uno screen reader. */}
+        <dl className="mx-auto mt-3 flex max-w-sm justify-between rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-left">
           <MiniStat value={`${doneCount}/${TOTAL_EXERCISES}`} label="esercizi" full="esercizi svolti" />
           <MiniStat value={`${mastered.length}/${MODULES.length}`} label="moduli" full="moduli padroneggiati" />
           <MiniStat value={`${totalAttempts(best)}`} label="tentativi" full="tentativi totali" />
