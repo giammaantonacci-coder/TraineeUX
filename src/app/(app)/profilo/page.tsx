@@ -13,7 +13,7 @@ import {
 } from "@/lib/data";
 import { MASTERY_THRESHOLD, levelMeta, rankForXp } from "@/lib/progression";
 import { nomeDiBattesimo } from "@/lib/labels";
-import { ACCENT_BG, PageHeader, ProgressBar, ScoreRing } from "@/components/ui";
+import { ACCENT_BG, ProgressBar, ScoreRing } from "@/components/ui";
 import { Bity } from "@/components/Bity";
 import { PremioIcon } from "@/components/icone-premi";
 import { ImpostazioniNotifiche } from "@/components/ImpostazioniNotifiche";
@@ -57,70 +57,75 @@ export default async function ProfiloPage() {
     .filter((g) => g.voci.length > 0);
   const quante = perModulo.reduce((n, g) => n + g.voci.length, 0);
 
+  // Due impaginazioni della riga XP in prova: "a" tutto su una riga, "b" con la
+  // barra intera e i numeri sotto. Resta quella scelta, l'altra si toglie.
+  const VARIANTE: string = "a";
   return (
     <div className="animate-rise">
-      <PageHeader
-        eyebrow="Profilo"
-        bity={{ mood: doneCount === 0 ? "curioso" : "felice", level: reachedLevel }}
-        bityLabel={`Bity nel colore del livello ${levelMeta(reachedLevel).name}`}
-        title={nomeDiBattesimo(profile?.display_name ?? data.email ?? "Il tuo profilo")}
-        subtitle={data.email ?? undefined}
-        /* La campanella vive qui e non più sulla home: il centro notifiche e
-           le sue impostazioni stanno nella stessa sezione, e la home resta
-           una schermata di sole cose da fare.
-           Il pallino è l'unico segnale che c'è qualcosa da leggere, quindi il
-           conteggio va anche nel nome accessibile. */
-        azione={
-          <Link
-            href="/notifiche"
-            aria-label={
-              nonLette > 0
-                ? `Notifiche, ${nonLette} da leggere`
-                : "Notifiche, nessuna da leggere"
-            }
-            className="tappable relative flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white active:bg-black/5"
-          >
-            <BellIcon className="h-5 w-5 text-ink-muted" />
-            {nonLette > 0 ? (
-              <span
-                aria-hidden="true"
-                className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-blush-deep"
-              />
-            ) : null}
-          </Link>
-        }
-      />
-
-      {/* La parte alta ricalca quella degli Amici: Bity grande al centro, il
-          grado come titolo e sotto due riquadri chiari — gli XP con la barra
-          verso il grado dopo, e i numeri del percorso. */}
-      <section className="py-2 text-center">
+      {/* Niente intestazione: la pagina si apre con Bity e il nome, come
+          una scheda personale. La campanella resta in alto a destra, perché
+          il centro notifiche si raggiunge solo da qui. */}
+      <section className="relative pt-2 text-center">
+        <Link
+          href="/notifiche"
+          aria-label={
+            nonLette > 0 ? `Notifiche, ${nonLette} da leggere` : "Notifiche, nessuna da leggere"
+          }
+          className="tappable absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white active:bg-black/5"
+        >
+          <BellIcon className="h-5 w-5 text-ink-muted" />
+          {nonLette > 0 ? (
+            <span
+              aria-hidden="true"
+              className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-blush-deep"
+            />
+          ) : null}
+        </Link>
         <Bity
           mood={doneCount === 0 ? "curioso" : "felice"}
           level={reachedLevel}
+          label={`Bity nel colore del livello ${levelMeta(reachedLevel).name}`}
           size={72}
           float
           className="mx-auto"
         />
-        <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
-          Grado
-        </p>
-        <h2 className="mt-1 text-lg font-extrabold">{rank.current.name}</h2>
-        <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-ink-muted">
-          {rank.current.description}
-        </p>
+        <h1 className="mt-3 text-lg font-extrabold">
+          {nomeDiBattesimo(profile?.display_name ?? data.email ?? "Il tuo profilo")}
+        </h1>
 
-        <div className="mx-auto mt-5 max-w-sm rounded-2xl border border-black/10 bg-white/70 px-4 py-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-            I tuoi XP
+        <div className="mx-auto mt-5 max-w-sm rounded-2xl border border-black/10 bg-white/70 px-4 py-3.5 text-left">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+              Grado
+            </p>
+            <p className="text-[17px] font-extrabold">{rank.current.name}</p>
+          </div>
+          <p className="mt-1 text-[12px] leading-snug text-ink-muted">
+            {rank.current.description}
           </p>
-          <p className="mt-1 text-[21px] font-extrabold leading-tight">{xp}</p>
-          <ProgressBar value={rank.progress} className="mt-2.5" />
-          <p className="mt-2 text-[11px] font-semibold text-ink-muted">
-            {rank.next
-              ? `${rank.next.minXp - xp} XP a ${rank.next.name}`
-              : "Grado massimo raggiunto."}
-          </p>
+          {VARIANTE === "a" ? (
+            <div className="mt-3 flex items-center gap-3">
+              <p className="shrink-0 text-[15px] font-extrabold tabular-nums">
+                {xp} <span className="text-[11px] font-semibold text-ink-muted">XP</span>
+              </p>
+              <ProgressBar value={rank.progress} className="flex-1" />
+              <p className="shrink-0 text-[11px] font-semibold text-ink-muted">
+                {rank.next ? `${rank.next.minXp - xp} XP a ${rank.next.name}` : "Grado massimo"}
+              </p>
+            </div>
+          ) : (
+            <div className="mt-3">
+              <ProgressBar value={rank.progress} />
+              <div className="mt-2 flex items-baseline justify-between gap-3">
+                <p className="text-[15px] font-extrabold tabular-nums">
+                  {xp} <span className="text-[11px] font-semibold text-ink-muted">XP</span>
+                </p>
+                <p className="text-[11px] font-semibold text-ink-muted">
+                  {rank.next ? `${rank.next.minXp - xp} XP a ${rank.next.name}` : "Grado massimo"}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Cinque colonne su un telefono lasciano una sessantina di pixel per
