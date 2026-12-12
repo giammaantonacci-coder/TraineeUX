@@ -57,9 +57,6 @@ export default async function ProfiloPage() {
     .filter((g) => g.voci.length > 0);
   const quante = perModulo.reduce((n, g) => n + g.voci.length, 0);
 
-  // Due impaginazioni della riga XP in prova: "a" tutto su una riga, "b" con la
-  // barra intera e i numeri sotto. Resta quella scelta, l'altra si toglie.
-  const VARIANTE: string = "a";
   return (
     <div className="animate-rise">
       {/* Niente intestazione: la pagina si apre con Bity e il nome, come
@@ -103,29 +100,16 @@ export default async function ProfiloPage() {
           <p className="mt-1 text-[12px] leading-snug text-ink-muted">
             {rank.current.description}
           </p>
-          {VARIANTE === "a" ? (
-            <div className="mt-3 flex items-center gap-3">
-              <p className="shrink-0 text-[15px] font-extrabold tabular-nums">
-                {xp} <span className="text-[11px] font-semibold text-ink-muted">XP</span>
-              </p>
-              <ProgressBar value={rank.progress} className="flex-1" />
-              <p className="shrink-0 text-[11px] font-semibold text-ink-muted">
-                {rank.next ? `${rank.next.minXp - xp} XP a ${rank.next.name}` : "Grado massimo"}
-              </p>
-            </div>
-          ) : (
-            <div className="mt-3">
-              <ProgressBar value={rank.progress} />
-              <div className="mt-2 flex items-baseline justify-between gap-3">
-                <p className="text-[15px] font-extrabold tabular-nums">
-                  {xp} <span className="text-[11px] font-semibold text-ink-muted">XP</span>
-                </p>
-                <p className="text-[11px] font-semibold text-ink-muted">
-                  {rank.next ? `${rank.next.minXp - xp} XP a ${rank.next.name}` : "Grado massimo"}
-                </p>
-              </div>
-            </div>
-          )}
+          {/* XP, barra e quanto manca al grado dopo, sulla stessa riga. */}
+          <div className="mt-3 flex items-center gap-3">
+            <p className="shrink-0 text-[15px] font-extrabold tabular-nums">
+              {xp} <span className="text-[11px] font-semibold text-ink-muted">XP</span>
+            </p>
+            <ProgressBar value={rank.progress} className="flex-1" />
+            <p className="shrink-0 text-[11px] font-semibold text-ink-muted">
+              {rank.next ? `${rank.next.minXp - xp} XP a ${rank.next.name}` : "Grado massimo"}
+            </p>
+          </div>
         </div>
 
         {/* Cinque colonne su un telefono lasciano una sessantina di pixel per
