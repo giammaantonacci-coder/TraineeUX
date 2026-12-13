@@ -152,10 +152,10 @@ export function ProgressSegments({
 }: {
   total: number;
   done: number;
-  tone?: "mint" | "light";
+  tone?: "mint" | "light" | "dark";
   className?: string;
 }) {
-  const pieno = tone === "light" ? "bg-white" : "bg-mint-deep";
+  const pieno = tone === "light" ? "bg-white" : tone === "dark" ? "bg-ink" : "bg-mint-deep";
   const vuoto = tone === "light" ? "bg-white/25" : "bg-black/10";
   return (
     <div aria-hidden="true" className={`flex gap-1.5 ${className}`}>

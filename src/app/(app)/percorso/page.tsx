@@ -10,7 +10,7 @@ import {
 } from "@/lib/data";
 import { LEVELS, MASTERY_THRESHOLD } from "@/lib/progression";
 import { obiettivo as trovaObiettivo } from "@/lib/obiettivi";
-import { PageHeader, Pill, ProgressBar } from "@/components/ui";
+import { PageHeader, Pill, ProgressSegments } from "@/components/ui";
 import { ModuloIcon } from "@/components/icone-moduli";
 import { Bity, type BityMood } from "@/components/Bity";
 import type { LevelId, Module } from "@/lib/types";
@@ -188,17 +188,19 @@ function ElencoModuli({ moduli, best }: { moduli: Module[]; best: ExerciseBest[]
               </span>
 
               <div className="min-w-0 flex-1">
-                <h3 className="truncate text-[15px] font-bold leading-tight">{module.title}</h3>
+                <h3 className="line-clamp-2 text-[15px] font-bold leading-tight">{module.title}</h3>
                 <p className="mt-0.5 truncate text-[12px] text-ink-muted">{module.sintesi}</p>
                 <div className="mt-2 flex items-center gap-2 text-[11px] font-semibold text-ink-muted">
-                  <ProgressBar
-                    value={total > 0 ? (done / total) * 100 : 0}
+                  {/* Una tacca per esercizio: tre esercizi, tre tacche. Il
+                      conto si legge guardando, senza un «1/3» da decifrare. */}
+                  <ProgressSegments
+                    total={total}
+                    done={done}
                     tone={padroneggiato ? "mint" : "dark"}
-                    className="!h-1.5 flex-1"
+                    className="flex-1"
                   />
-                  <span className="shrink-0">
-                    {done}/{total}
-                    <span className="sr-only"> esercizi</span>
+                  <span className="sr-only">
+                    {done} esercizi su {total}
                   </span>
                   {/* Il miglior punteggio: su fondo verde sopra la soglia di
                       padronanza. */}
