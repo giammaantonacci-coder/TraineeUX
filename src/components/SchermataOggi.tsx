@@ -487,11 +487,14 @@ function SuggestionCard({
           {exercise.title}
         </h3>
         <p className="mt-1 text-[13px] font-semibold text-ink/70">{mod.title}</p>
-        <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-ink/80">
-          {exercise.description}
-        </p>
-        <div className="mt-4 flex justify-end">
-          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white">
+        {/* Descrizione e pulsante sulla stessa riga: il testo a sinistra, più
+            piccolo, e il pulsante appoggiato in fondo a destra. Una riga in
+            meno di card, senza togliere niente. */}
+        <div className="mt-3 flex items-end gap-3">
+          <p className="min-w-0 flex-1 text-[13px] leading-snug text-ink/75">
+            {exercise.description}
+          </p>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-white">
             {reason.startsWith("Chiuso") ? "Riprova" : "Inizia"} ›
           </span>
         </div>
