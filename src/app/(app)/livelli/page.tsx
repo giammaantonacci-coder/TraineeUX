@@ -116,7 +116,7 @@ export default async function LivelloPage() {
                   {padroneggiato ? (
                     <CheckIcon className="h-5 w-5" />
                   ) : (
-                    <ModuloIcon moduleId={modulo.id} className="h-[22px] w-[22px]" />
+                    <ModuloIcon moduleId={modulo.id} className="h-6 w-6" />
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -159,7 +159,7 @@ export default async function LivelloPage() {
             </p>
             {prossimo ? (
               <Link
-                href={`/percorso#${prossimo}`}
+                href={`/percorso?livello=${prossimo}`}
                 className="tappable mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white"
               >
                 Vai a {levelMeta(prossimo).name}

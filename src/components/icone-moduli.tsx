@@ -1,167 +1,165 @@
 import type { ReactNode } from "react";
 
 /**
- * Un'icona per modulo.
+ * Un'icona per modulo, illustrata.
  *
- * Serve a distinguere dodici card che, tolto il titolo, erano identiche. Il
- * colore da solo non poteva farlo: gli accenti sono quattro e i moduli dodici,
- * quindi fino a quattro card portavano la stessa tinta. Un disegno diverso per
- * ciascuno invece distingue davvero, e per di più dice di cosa parla il modulo
- * prima che si legga il titolo.
+ * Prima erano disegni al tratto su un riquadro del colore del modulo. Il
+ * colore portava un significato che a molti sfugge — quattro tinte per dodici
+ * moduli, e tinte pastello che chi distingue male i colori non separa — e
+ * il segno, nero e sottile, si leggeva poco sul pastello.
  *
- * Stessa griglia e stesso spessore delle icone dei tipi di esercizio e della
- * navigazione: dentro riquadri uguali il centro è geometrico e il tratto non
- * cambia peso passando da una all'altra.
+ * Adesso il colore sta nel disegno, non nel fondo: ogni icona è una piccola
+ * illustrazione con contorno scuro e due o tre campiture, appoggiata su un
+ * riquadro neutro. Si distinguono per forma prima che per colore, e il colore
+ * resta un aiuto, non l'unico indizio.
  *
- * I disegni evitano di ripetersi fra loro dove i temi sono vicini: la lente sta
- * solo sulle euristiche, la ricerca usa persona più fumetto, la critique due
- * fumetti, l'organizzazione tre persone. Due icone simili su temi diversi sono
- * peggio di nessuna icona.
+ * Griglia 32×32, contorno di 1,6: alla misura delle card il tratto pesa come
+ * quello delle icone della navigazione.
  */
 
-const comune = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
+const O = "#1b1e28";
+const BLU = "#5b8def";
+const AZZURRO = "#cfe1ff";
+const GIALLO = "#ffc94d";
+const CORALLO = "#f37a5e";
+const VIOLA = "#9b87f5";
+const VERDE = "#45c48e";
+const CREMA = "#fff4d6";
+const BIANCO = "#ffffff";
+
+const tratto = {
+  stroke: O,
+  strokeWidth: 1.6,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
-  "aria-hidden": true as const,
-  focusable: "false" as const,
 };
 
 const DISEGNI: Record<string, ReactNode> = {
-  /* Lente con un segno di spunta: le euristiche come strumento diagnostico,
-     non come citazione. */
+  /* La lente con la spunta: le euristiche come strumento diagnostico. */
   "euristiche-avanzate": (
     <>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M15.4 15.4 20.5 20.5" />
-      <path d="M7.8 10.6l2 2 3.6-4.2" />
+      <path d="M20.4 20.4 27 27" {...tratto} strokeWidth={3.4} />
+      <circle cx="13" cy="13" r="9" fill={AZZURRO} {...tratto} />
+      <path d="M8.8 13.3l3 3 5.6-6" fill="none" {...tratto} stroke={VERDE} strokeWidth={2.6} />
+      <path d="M26 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill={GIALLO} {...tratto} strokeWidth={1.2} />
     </>
   ),
 
-  /* Un nodo che si dirama in due: la struttura prima delle schermate. */
+  /* Un nodo che si dirama: la struttura prima delle schermate. */
   "architettura-informativa": (
     <>
-      <rect x="9" y="3" width="6" height="4.5" rx="1.3" />
-      <rect x="2.5" y="16.5" width="6" height="4.5" rx="1.3" />
-      <rect x="15.5" y="16.5" width="6" height="4.5" rx="1.3" />
-      <path d="M12 7.5v5M5.5 16.5v-4h13v4" />
+      <path d="M16 9.5v5.5M7 21v-6h18v6" fill="none" {...tratto} />
+      <rect x="11" y="3" width="10" height="6.5" rx="1.8" fill={BLU} {...tratto} />
+      <rect x="2.5" y="21" width="9" height="6.5" rx="1.8" fill={GIALLO} {...tratto} />
+      <rect x="20.5" y="21" width="9" height="6.5" rx="1.8" fill={CORALLO} {...tratto} />
     </>
   ),
 
-  /* Il triangolo dell'avviso: il modulo degli stati intermedi e degli errori. */
+  /* L'avviso: stati intermedi, errori, le parole che li spiegano. */
   "stati-e-microcopy": (
     <>
-      <path d="M12 4.2 21 19.5H3z" />
-      <path d="M12 10v4.2" />
-      <path d="M12 17.2h.01" />
+      <path d="M16 4.2 28.8 26.5H3.2z" fill={GIALLO} {...tratto} />
+      <path d="M16 12v7" fill="none" {...tratto} strokeWidth={2.6} />
+      <circle cx="16" cy="22.6" r="1.4" fill={O} />
     </>
   ),
 
-  /* Quattro tessere uguali: un sistema è fatto di parti che si ripetono. */
+  /* Quattro pezzi diversi che stanno insieme: i componenti del sistema. */
   "design-system": (
     <>
-      <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
-      <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
-      <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
-      <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+      <rect x="3.5" y="3.5" width="11" height="11" rx="2.5" fill={BLU} {...tratto} />
+      <circle cx="22.5" cy="9" r="5.5" fill={CORALLO} {...tratto} />
+      <rect x="3.5" y="17.5" width="11" height="11" rx="5.5" fill={GIALLO} {...tratto} />
+      <path d="M22.5 17.5 28.5 28.5h-12z" fill={VIOLA} {...tratto} />
     </>
   ),
 
-  /* Una persona e un fumetto: la ricerca è chiedere, non dedurre. */
+  /* Una persona e quello che dice: la ricerca con gli utenti. */
   "ricerca-utente": (
     <>
-      <circle cx="8" cy="8.5" r="3" />
-      <path d="M2.8 19c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2" />
-      <path d="M14.5 3.5h5.7a1.3 1.3 0 0 1 1.3 1.3v3.6a1.3 1.3 0 0 1-1.3 1.3h-1.9L15.5 12V9.7h-1a1.3 1.3 0 0 1-1.3-1.3V4.8a1.3 1.3 0 0 1 1.3-1.3z" />
+      <path d="M3 28c0-4.8 3.6-8.5 8-8.5s8 3.7 8 8.5z" fill={BLU} {...tratto} />
+      <circle cx="11" cy="12" r="4.6" fill={CORALLO} {...tratto} />
+      <path d="M19 3.5h7.5a3 3 0 0 1 3 3v3.5a3 3 0 0 1-3 3h-3.5l-3.2 2.6v-2.6a3 3 0 0 1-2.3-2.9V6.5a3 3 0 0 1 1.5-3" fill={CREMA} {...tratto} />
+      <circle cx="21" cy="8.3" r="0.95" fill={O} />
+      <circle cx="23.6" cy="8.3" r="0.95" fill={O} />
+      <circle cx="26.2" cy="8.3" r="0.95" fill={O} />
     </>
   ),
 
-  /* Il simbolo universale dell'accessibilità. */
+  /* La figura dell'accesso universale. */
   accessibilita: (
     <>
-      <circle cx="12" cy="4.3" r="1.9" />
-      <path d="M4.8 8.6c4.6 1.6 9.8 1.6 14.4 0" />
-      <path d="M12 8.6v5.2M12 13.8l-3.1 6.3M12 13.8l3.1 6.3" />
+      <circle cx="16" cy="16" r="12.5" fill={BLU} {...tratto} />
+      <circle cx="16" cy="9.4" r="2.2" fill={BIANCO} />
+      <path d="M9.5 13.4 16 14.8l6.5-1.4M16 14.8v4.6l-3.2 5.2M16 19.4l3.2 5.2" fill="none" stroke={BIANCO} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
 
-  /* Assi e tre colonne: quello che si misura e si confronta. */
+  /* Barre che crescono: metriche ed esperimenti. */
   "metriche-esperimenti": (
     <>
-      <path d="M4 3.5v17h16.5" />
-      <path d="M8.5 17.5v-4.5" />
-      <path d="M13.5 17.5v-9" />
-      <path d="M18.5 17.5v-6.5" />
+      <rect x="7" y="17" width="5" height="9" rx="1.2" fill={VIOLA} {...tratto} />
+      <rect x="14" y="11.5" width="5" height="14.5" rx="1.2" fill={BLU} {...tratto} />
+      <rect x="21" y="6" width="5" height="20" rx="1.2" fill={VERDE} {...tratto} />
+      <path d="M3.5 3.5v24h25" fill="none" {...tratto} />
     </>
   ),
 
-  /* Una bandiera piantata: la strategia è dichiarare dove si va, e restarci.
-     Era un bersaglio a cerchi concentrici, cioè quasi il disegno che l'app usa
-     già per le critique — e due icone identiche su significati diversi sono
-     peggio di nessuna icona. Il bersaglio, per di più, diceva "colpire": la
-     strategia non è la mira, è la scelta del posto. */
+  /* Il bersaglio colpito: una strategia è una scelta di dove mirare. */
   "strategia-prodotto": (
     <>
-      <path d="M6.4 21V3.2" />
-      <path d="M6.4 4.1h11.3l-2.9 3.5 2.9 3.5H6.4z" />
+      <circle cx="14" cy="18" r="11" fill={CORALLO} {...tratto} />
+      <circle cx="14" cy="18" r="7" fill={BIANCO} {...tratto} />
+      <circle cx="14" cy="18" r="3" fill={CORALLO} {...tratto} />
+      <path d="M14 18 26.5 5.5" fill="none" {...tratto} strokeWidth={2} />
+      <path d="M23.5 3.5v5h5l-2-3z" fill={GIALLO} {...tratto} />
     </>
   ),
 
-  /* Due fumetti che si accavallano: la critique è uno scambio, non un verdetto. */
+  /* Due fumetti che si rispondono: critique e confronto. */
   "influenza-e-critique": (
     <>
-      <path d="M2.8 5.6a1.6 1.6 0 0 1 1.6-1.6h9.2a1.6 1.6 0 0 1 1.6 1.6v4.6a1.6 1.6 0 0 1-1.6 1.6H6.9l-4.1 3z" />
-      <path d="M8.6 15.1a1.6 1.6 0 0 1 1.6-1.6h9a1.6 1.6 0 0 1 1.6 1.6v2.9a1.6 1.6 0 0 1-1.6 1.6h-6.5l-4.1 3z" />
+      <path d="M6.5 4h11a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1-3.5 3.5H10l-4 3.2V15a3.5 3.5 0 0 1-3-3.5v-4A3.5 3.5 0 0 1 6.5 4z" fill={VIOLA} {...tratto} />
+      <path d="M25.5 13h-11a3.5 3.5 0 0 0-3.5 3.5v4a3.5 3.5 0 0 0 3.5 3.5H22l4 3.2V24a3.5 3.5 0 0 0 3-3.5v-4a3.5 3.5 0 0 0-3.5-3.5z" fill={GIALLO} {...tratto} />
+      <path d="M15.5 18h9M15.5 21h6" fill="none" {...tratto} />
     </>
   ),
 
-  /* Tre persone: scalare vuol dire che il lavoro passa dagli altri. */
+  /* Tre persone: far crescere un'organizzazione di design. */
   "scalare-il-design": (
     <>
-      <circle cx="12" cy="7" r="2.7" />
-      <path d="M7.4 19.5c0-2.6 2.1-4.6 4.6-4.6s4.6 2 4.6 4.6" />
-      <circle cx="4.4" cy="10.2" r="2" />
-      <path d="M1.2 18.6c0-2 1.4-3.5 3.2-3.5" />
-      <circle cx="19.6" cy="10.2" r="2" />
-      <path d="M22.8 18.6c0-2-1.4-3.5-3.2-3.5" />
+      <path d="M1.8 26c0-3.6 2.4-6.2 5.2-6.2s5.2 2.6 5.2 6.2z" fill={CORALLO} {...tratto} />
+      <path d="M19.8 26c0-3.6 2.4-6.2 5.2-6.2s5.2 2.6 5.2 6.2z" fill={VERDE} {...tratto} />
+      <circle cx="7" cy="14.5" r="3.2" fill={CREMA} {...tratto} />
+      <circle cx="25" cy="14.5" r="3.2" fill={CREMA} {...tratto} />
+      <path d="M8.5 28c0-5 3.4-8.6 7.5-8.6s7.5 3.6 7.5 8.6z" fill={BLU} {...tratto} />
+      <circle cx="16" cy="11" r="4.3" fill={GIALLO} {...tratto} />
     </>
   ),
 
-  /* Strati sovrapposti: una piattaforma è ciò su cui poggiano gli altri. */
+  /* Strati uno sull'altro: la piattaforma e chi ci costruisce sopra. */
   "piattaforma-e-migrazioni": (
     <>
-      <path d="M12 2.8 21 7.4 12 12 3 7.4z" />
-      <path d="M3 12.2 12 16.8l9-4.6" />
-      <path d="M3 16.6 12 21.2l9-4.6" />
+      <path d="M16 18.5 29 24 16 29.5 3 24z" fill={AZZURRO} {...tratto} />
+      <path d="M16 11 29 16.5 16 22 3 16.5z" fill={VIOLA} {...tratto} />
+      <path d="M16 3.5 29 9 16 14.5 3 9z" fill={BLU} {...tratto} />
     </>
   ),
 
-  /* Una bilancia: l'etica è un peso da mettere sul piatto, non una regola. */
+  /* Uno scudo con la scintilla: l'AI progettata con delle garanzie. */
   "etica-e-ai": (
     <>
-      <path d="M12 4.5v15.5M7.5 20h9" />
-      <path d="M3.6 8h16.8" />
-      <path d="M3.6 8 1.2 13a2.6 2.6 0 0 0 4.8 0z" />
-      <path d="M20.4 8 18 13a2.6 2.6 0 0 0 4.8 0z" />
+      <path d="M16 3.2 27 7.3v7.9c0 6.3-4.5 10.9-11 13.4C9.5 26.1 5 21.5 5 15.2V7.3z" fill={VERDE} {...tratto} />
+      <path d="M16 9.5l1.7 4.1 4.1 1.7-4.1 1.7-1.7 4.1-1.7-4.1-4.1-1.7 4.1-1.7z" fill={GIALLO} {...tratto} strokeWidth={1.3} />
     </>
   ),
 };
 
-/**
- * Ripiego per un modulo senza disegno.
- *
- * Un modulo aggiunto in futuro non deve lasciare un riquadro colorato vuoto,
- * che si legge come un difetto di caricamento. Questo cerchio non dice niente
- * del tema, ma occupa il posto in modo dichiarato.
- */
 const PREDEFINITO: ReactNode = (
   <>
-    <circle cx="12" cy="12" r="8.2" />
-    <path d="M12 8.2v4.4" />
-    <path d="M12 15.6h.01" />
+    <circle cx="16" cy="16" r="11" fill={AZZURRO} {...tratto} />
+    <path d="M16 11v6" fill="none" {...tratto} strokeWidth={2.4} />
+    <circle cx="16" cy="21" r="1.3" fill={O} />
   </>
 );
 
@@ -173,7 +171,7 @@ export function ModuloIcon({
   className?: string;
 }) {
   return (
-    <svg {...comune} className={className}>
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" className={className}>
       {DISEGNI[moduleId] ?? PREDEFINITO}
     </svg>
   );

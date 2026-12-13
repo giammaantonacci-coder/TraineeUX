@@ -6,11 +6,14 @@ import {
   exercisesDoneInModule,
   getProgressData,
   moduleBestPct,
+  type ExerciseBest,
 } from "@/lib/data";
 import { LEVELS, MASTERY_THRESHOLD } from "@/lib/progression";
-import { ACCENT_BG, PageHeader, Pill, ProgressBar, ScoreRing } from "@/components/ui";
+import { obiettivo as trovaObiettivo } from "@/lib/obiettivi";
+import { PageHeader, Pill, ProgressBar } from "@/components/ui";
 import { ModuloIcon } from "@/components/icone-moduli";
 import { Bity, type BityMood } from "@/components/Bity";
+import type { LevelId, Module } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Percorso" };
 
@@ -20,140 +23,207 @@ function levelMood(mastered: number, total: number, touched: boolean): BityMood 
   return touched ? "curioso" : "assonnato";
 }
 
-export default async function PercorsoPage() {
-  const data = await getProgressData();
+/**
+ * Il percorso, una scheda alla volta.
+ *
+ * Prima i cinque livelli stavano tutti in fila: dodici card da scorrere per
+ * arrivare a quella che serviva. Adesso in cima ci sono le schede — «Per te»
+ * e poi un livello per scheda — e la pagina mostra solo i moduli di quella
+ * scelta. «Per te» è la scheda di partenza: prima i moduli iniziati, poi
+ * quelli dell'obiettivo scelto, poi il resto in ordine di percorso.
+ *
+ * La scheda sta nell'indirizzo (?livello=senior): il tasto indietro torna
+ * alla scheda di prima, e un link dalla pagina dei livelli apre quella giusta.
+ */
+export default async function PercorsoPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ livello?: string }>;
+}) {
+  const [data, params] = await Promise.all([getProgressData(), searchParams]);
   if (!data) redirect("/benvenuto");
-  const { best } = data;
+  const { best, profile } = data;
+
+  const scelto = LEVELS.find((l) => l.id === params.livello)?.id ?? null;
+  const goal = trovaObiettivo(profile?.obiettivo);
 
   return (
     <div className="animate-rise">
-      {/* Senza Bity: sotto, ogni livello ne ha gia' una che ne porta il colore
-          e lo stato. Quella in cima non aggiungeva nulla e faceva partire il
-          titolo rientrato rispetto a tutto il resto della schermata. */}
-      <PageHeader
-        eyebrow="Percorso"
-        title="Dal mestiere al giudizio"
-        subtitle="Cinque livelli, dodici moduli. Ogni livello non aggiunge strumenti: allarga le decisioni che prendi. Affrontali nell'ordine che vuoi; più sale il livello, più valgono gli XP."
-      />
+      <PageHeader eyebrow="Percorso" title="Dal mestiere al giudizio" />
 
-      <div className="space-y-10">
-        {LEVELS.map((level, i) => {
-          const modules = MODULES.filter((m) => m.level === level.id);
-          const mastered = modules.filter(
-            (m) => moduleBestPct(best, m.id) >= MASTERY_THRESHOLD,
-          ).length;
-          const touched = modules.some((m) => exercisesDoneInModule(best, m.id) > 0);
+      {/* Le schede scorrono di lato quando non ci stanno: su telefono
+          «Lead / Principal» ed «Expert» escono dal bordo, e il taglio dice
+          che ce n'è ancora. */}
+      <nav aria-label="Livelli del percorso" className="-mx-4 mb-5 overflow-x-auto px-4 [scrollbar-width:none]">
+        <ul className="flex w-max gap-1.5">
+          <Scheda href="/percorso" attiva={scelto === null}>
+            Per te
+          </Scheda>
+          {LEVELS.map((l) => (
+            <Scheda key={l.id} href={`/percorso?livello=${l.id}`} attiva={scelto === l.id}>
+              {l.name}
+            </Scheda>
+          ))}
+        </ul>
+      </nav>
 
-          return (
-            /* Il margine di scorrimento ripete l'altezza della fascia di stato,
-               come fa il padding del layout. Con scroll-mt-6 erano 24px contro
-               i 36 della fascia: arrivando qui da "I tuoi livelli" sulla home,
-               il titolo del livello finiva per un terzo dietro la fascia
-               bianca, e sembrava tagliato. */
-            <section
-              key={level.id}
-              id={level.id}
-              className="scroll-mt-[calc(max(env(safe-area-inset-top),2.25rem)+0.75rem)] md:scroll-mt-8"
-            >
-              {/* Bity porta il colore del livello: scorrendo la pagina i cinque
-                  livelli diventano cinque tinte, e lo stato di ciascuno si legge
-                  dall'espressione prima che dalle pillole. Decorativa: il conteggio
-                  "x/y padroneggiati" accanto dice già la stessa cosa a parole. */}
-              <div className="mb-4 flex items-start gap-3">
-                <Bity
-                  level={level.id}
-                  mood={levelMood(mastered, modules.length, touched)}
-                  size={46}
-                  seed={i + 1}
-                  className="-mt-1 shrink-0"
-                />
-                <div className="min-w-0">
-                  <h2 className="text-lg font-extrabold tracking-tight">{level.name}</h2>
-                  {/* Le pillole su una riga propria: accanto al titolo, su
-                      telefono, andavano a capo una per volta e la colonna
-                      diventava una scala irregolare. */}
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                    <Pill>×{level.xpMultiplier} XP</Pill>
-                    <Pill tone={mastered === modules.length ? "mint" : "neutral"}>
-                      {mastered}/{modules.length} padroneggiati
-                    </Pill>
-                  </div>
-                  <p className="mt-2 text-[13px] text-ink-muted">{level.subtitle}</p>
-                </div>
-              </div>
-
-              <ul className="grid gap-3 md:grid-cols-2">
-                {modules.map((module) => {
-                  const pct = moduleBestPct(best, module.id);
-                  const done = exercisesDoneInModule(best, module.id);
-                  const total = module.exercises.length;
-
-                  return (
-                    <li key={module.id}>
-                      <Link
-                        href={`/percorso/${module.id}`}
-                        className="card-light tappable flex h-full flex-col p-5 hover:-translate-y-0.5 active:bg-black/[0.02]"
-                      >
-                        {/* L'icona apre la card, il titolo viene sotto a tutta
-                            larghezza. Prima qui c'era un trattino colorato che
-                            non distingueva niente: gli accenti sono quattro e i
-                            moduli dodici. Il disegno invece è diverso per
-                            ciascuno e anticipa il tema.
-                            Il colore resta come fondo del riquadro — lo stesso
-                            trattamento delle card sulla home — e adesso può
-                            farlo senza ambiguità: non è più un segno da
-                            interpretare, è la scatola di un segno che parla. */}
-                        <div className="flex items-start justify-between gap-4">
-                          <span
-                            aria-hidden="true"
-                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${ACCENT_BG[module.accent]}`}
-                          >
-                            <ModuloIcon moduleId={module.id} className="h-[22px] w-[22px]" />
-                          </span>
-                          {done > 0 ? (
-                            <ScoreRing
-                              value={pct}
-                              size={52}
-                              label={`Miglior punteggio ${pct} per cento`}
-                            />
-                          ) : null}
-                        </div>
-
-                        <h3 className="mt-3 text-[17px] font-bold leading-tight">
-                          {module.title}
-                        </h3>
-
-                        <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-muted">
-                          {module.tagline}
-                        </p>
-
-                        <div className="mt-4">
-                          <div className="mb-2 flex items-center justify-between text-xs font-semibold text-ink-muted">
-                            <span>
-                              {done}/{total} esercizi · {module.minutes} min
-                            </span>
-                            {pct >= MASTERY_THRESHOLD ? (
-                              <span className="text-mint-deep">Padroneggiato</span>
-                            ) : done > 0 ? (
-                              <span>In corso</span>
-                            ) : (
-                              <span>Da iniziare</span>
-                            )}
-                          </div>
-                          <ProgressBar
-                            value={total > 0 ? (done / total) * 100 : 0}
-                            tone={pct >= MASTERY_THRESHOLD ? "mint" : "dark"}
-                          />
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      {scelto ? <Livello livello={scelto} best={best} /> : <PerTe best={best} goal={goal} />}
     </div>
+  );
+}
+
+function Scheda({
+  href,
+  attiva,
+  children,
+}: {
+  href: string;
+  attiva: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <li>
+      <Link
+        href={href}
+        scroll={false}
+        aria-current={attiva ? "page" : undefined}
+        className={`tappable block whitespace-nowrap rounded-full px-4 py-2 text-[13px] ${
+          attiva ? "bg-black/[0.07] font-bold text-ink" : "font-semibold text-ink-muted hover:text-ink"
+        }`}
+      >
+        {children}
+      </Link>
+    </li>
+  );
+}
+
+function PerTe({
+  best,
+  goal,
+}: {
+  best: ExerciseBest[];
+  goal: ReturnType<typeof trovaObiettivo>;
+}) {
+  const ordine = (m: Module) => {
+    const fatti = exercisesDoneInModule(best, m.id);
+    const chiuso =
+      fatti >= m.exercises.length && moduleBestPct(best, m.id) >= MASTERY_THRESHOLD;
+    const g = goal ? goal.moduli.indexOf(m.id) : -1;
+    // Iniziati e non chiusi, poi quelli dell'obiettivo, poi il resto; quelli
+    // finiti e padroneggiati in fondo, perché lì non c'è più niente da fare.
+    return [chiuso ? 1 : 0, fatti > 0 ? 0 : 1, g === -1 ? 99 : g];
+  };
+  const moduli = [...MODULES].sort((a, b) => {
+    const x = ordine(a);
+    const y = ordine(b);
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  });
+
+  return (
+    <section>
+      <p className="mb-4 text-[13px] leading-snug text-ink-muted">
+        {goal
+          ? `Prima quelli che hai iniziato, poi quelli per «${goal.nome}».`
+          : "Prima quelli che hai iniziato, poi il resto del percorso in ordine."}
+      </p>
+      <ElencoModuli moduli={moduli} best={best} />
+    </section>
+  );
+}
+
+function Livello({ livello, best }: { livello: LevelId; best: ExerciseBest[] }) {
+  const level = LEVELS.find((l) => l.id === livello)!;
+  const modules = MODULES.filter((m) => m.level === livello);
+  const mastered = modules.filter((m) => moduleBestPct(best, m.id) >= MASTERY_THRESHOLD).length;
+  const touched = modules.some((m) => exercisesDoneInModule(best, m.id) > 0);
+
+  return (
+    <section>
+      <div className="mb-4 flex items-start gap-3">
+        <Bity
+          level={level.id}
+          mood={levelMood(mastered, modules.length, touched)}
+          size={46}
+          className="-mt-1 shrink-0"
+        />
+        <div className="min-w-0">
+          <h2 className="text-lg font-extrabold tracking-tight">{level.name}</h2>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <Pill>×{level.xpMultiplier} XP</Pill>
+            <Pill tone={mastered === modules.length ? "mint" : "neutral"}>
+              {mastered}/{modules.length} padroneggiati
+            </Pill>
+          </div>
+          <p className="mt-2 text-[13px] text-ink-muted">{level.subtitle}</p>
+        </div>
+      </div>
+      <ElencoModuli moduli={modules} best={best} />
+    </section>
+  );
+}
+
+function ElencoModuli({ moduli, best }: { moduli: Module[]; best: ExerciseBest[] }) {
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {moduli.map((module) => {
+        const pct = moduleBestPct(best, module.id);
+        const done = exercisesDoneInModule(best, module.id);
+        const total = module.exercises.length;
+        const padroneggiato = pct >= MASTERY_THRESHOLD;
+
+        return (
+          <li key={module.id}>
+            <Link
+              href={`/percorso/${module.id}`}
+              className="card-light tappable flex h-full flex-col p-5 hover:-translate-y-0.5 active:bg-black/[0.02]"
+            >
+              {/* L'icona sta su un riquadro neutro: il colore è nel disegno,
+                  e non tocca a chi guarda decifrare cosa vuol dire un fondo. */}
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black/[0.04] ring-1 ring-black/[0.05]"
+              >
+                <ModuloIcon moduleId={module.id} className="h-7 w-7" />
+              </span>
+
+              <h3 className="mt-3 text-[17px] font-bold leading-tight">{module.title}</h3>
+
+              <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-muted">
+                {module.tagline}
+              </p>
+
+              <div className="mt-4">
+                <div className="mb-2 flex items-center justify-between text-xs font-semibold text-ink-muted">
+                  <span>
+                    {done}/{total} esercizi · {module.minutes} min
+                  </span>
+                  {/* Il miglior punteggio, al posto dell'anello che lo
+                      ripeteva in alto: su sfondo verde quando è sopra la
+                      soglia di padronanza. */}
+                  {done > 0 ? (
+                    <span
+                      className={
+                        padroneggiato
+                          ? "rounded-full bg-mint px-2 py-0.5 font-bold text-ink"
+                          : "font-bold text-ink"
+                      }
+                    >
+                      <span className="sr-only">Miglior punteggio </span>
+                      {pct}%
+                    </span>
+                  ) : (
+                    <span>Da iniziare</span>
+                  )}
+                </div>
+                <ProgressBar
+                  value={total > 0 ? (done / total) * 100 : 0}
+                  tone={padroneggiato ? "mint" : "dark"}
+                />
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

@@ -13,7 +13,7 @@ import {
 } from "@/lib/data";
 import { MASTERY_THRESHOLD, levelMeta, rankForXp } from "@/lib/progression";
 import { nomeDiBattesimo } from "@/lib/labels";
-import { ACCENT_BG, ProgressBar, ScoreRing } from "@/components/ui";
+import { ProgressBar, ScoreRing } from "@/components/ui";
 import { Bity } from "@/components/Bity";
 import { PremioIcon } from "@/components/icone-premi";
 import { ImpostazioniNotifiche } from "@/components/ImpostazioniNotifiche";
@@ -160,9 +160,9 @@ export default async function ProfiloPage() {
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${ACCENT_BG[g.modulo.accent]}`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] ring-1 ring-black/[0.05]"
                   >
-                    <ModuloIcon moduleId={g.modulo.id} className="h-5 w-5" />
+                    <ModuloIcon moduleId={g.modulo.id} className="h-6 w-6" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] font-bold">{g.modulo.title}</p>
