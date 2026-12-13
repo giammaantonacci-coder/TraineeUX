@@ -164,7 +164,7 @@ function Livello({ livello, best }: { livello: LevelId; best: ExerciseBest[] }) 
 
 function ElencoModuli({ moduli, best }: { moduli: Module[]; best: ExerciseBest[] }) {
   return (
-    <ul className="grid gap-3 md:grid-cols-2">
+    <ul className="grid gap-2.5 md:grid-cols-2">
       {moduli.map((module) => {
         const pct = moduleBestPct(best, module.id);
         const done = exercisesDoneInModule(best, module.id);
@@ -172,53 +172,51 @@ function ElencoModuli({ moduli, best }: { moduli: Module[]; best: ExerciseBest[]
         const padroneggiato = pct >= MASTERY_THRESHOLD;
 
         return (
-          <li key={module.id}>
+          <li key={module.id} className="min-w-0">
             <Link
               href={`/percorso/${module.id}`}
-              className="card-light tappable flex h-full flex-col p-5 hover:-translate-y-0.5 active:bg-black/[0.02]"
+              className="card-light tappable flex items-center gap-3 p-2.5 pr-3.5 hover:-translate-y-0.5 active:bg-black/[0.02]"
             >
-              {/* L'icona sta su un riquadro neutro: il colore è nel disegno,
-                  e non tocca a chi guarda decifrare cosa vuol dire un fondo. */}
+              {/* Come in Uxcel: un riquadro grande con l'icona, poco margine
+                  intorno, e accanto tutto quello che serve in tre righe. Il
+                  colore sta nel disegno, il riquadro resta neutro. */}
               <span
                 aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black/[0.04] ring-1 ring-black/[0.05]"
+                className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[18px] bg-black/[0.04] ring-1 ring-black/[0.05]"
               >
-                <ModuloIcon moduleId={module.id} className="h-7 w-7" />
+                <ModuloIcon moduleId={module.id} className="h-10 w-10" />
               </span>
 
-              <h3 className="mt-3 text-[17px] font-bold leading-tight">{module.title}</h3>
-
-              <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-muted">
-                {module.tagline}
-              </p>
-
-              <div className="mt-4">
-                <div className="mb-2 flex items-center justify-between text-xs font-semibold text-ink-muted">
-                  <span>
-                    {done}/{total} esercizi · {module.minutes} min
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-[15px] font-bold leading-tight">{module.title}</h3>
+                <p className="mt-0.5 truncate text-[12px] text-ink-muted">{module.sintesi}</p>
+                <div className="mt-2 flex items-center gap-2 text-[11px] font-semibold text-ink-muted">
+                  <ProgressBar
+                    value={total > 0 ? (done / total) * 100 : 0}
+                    tone={padroneggiato ? "mint" : "dark"}
+                    className="!h-1.5 flex-1"
+                  />
+                  <span className="shrink-0">
+                    {done}/{total}
+                    <span className="sr-only"> esercizi</span>
                   </span>
-                  {/* Il miglior punteggio, al posto dell'anello che lo
-                      ripeteva in alto: su sfondo verde quando è sopra la
-                      soglia di padronanza. */}
+                  {/* Il miglior punteggio: su fondo verde sopra la soglia di
+                      padronanza. */}
                   {done > 0 ? (
                     <span
-                      className={
+                      className={`shrink-0 ${
                         padroneggiato
-                          ? "rounded-full bg-mint px-2 py-0.5 font-bold text-ink"
+                          ? "rounded-full bg-mint px-1.5 py-px font-bold text-ink"
                           : "font-bold text-ink"
-                      }
+                      }`}
                     >
                       <span className="sr-only">Miglior punteggio </span>
                       {pct}%
                     </span>
                   ) : (
-                    <span>Da iniziare</span>
+                    <span className="shrink-0">Da iniziare</span>
                   )}
                 </div>
-                <ProgressBar
-                  value={total > 0 ? (done / total) * 100 : 0}
-                  tone={padroneggiato ? "mint" : "dark"}
-                />
               </div>
             </Link>
           </li>
