@@ -7,6 +7,7 @@ export const seniorModules: Module[] = [
     title: "Metriche ed esperimenti",
     tagline:
       "Chi non sceglie la metrica si fa scegliere la roadmap da chi la sceglie.",
+    sintesi: "Scegliere la metrica, leggere i test",
     accent: "sky",
     minutes: 55,
     outcomes: [
@@ -423,6 +424,7 @@ export const seniorModules: Module[] = [
     title: "Strategia di prodotto per designer",
     tagline:
       "Il design senior non risponde alla domanda 'come lo facciamo': risponde a 'perché questo e non altro'.",
+    sintesi: "Perché questo e non altro",
     accent: "mint",
     minutes: 60,
     outcomes: [
@@ -846,6 +848,7 @@ export const seniorModules: Module[] = [
     title: "Influenza, critique e stakeholder",
     tagline:
       "Il design migliore che non viene costruito vale zero. La capacità di farlo accadere è parte del mestiere.",
+    sintesi: "Far accadere il design con gli altri",
     accent: "blush",
     minutes: 50,
     outcomes: [

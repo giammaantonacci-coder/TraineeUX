@@ -7,6 +7,7 @@ export const intermedioModules: Module[] = [
     title: "Euristiche e leggi UX, applicate",
     tagline:
       "Smetti di citare Nielsen a memoria: usa le euristiche come strumento diagnostico.",
+    sintesi: "Le euristiche come strumento diagnostico",
     accent: "mint",
     minutes: 45,
     outcomes: [
@@ -447,6 +448,7 @@ export const intermedioModules: Module[] = [
     title: "Architettura informativa e navigazione",
     tagline:
       "La struttura è il 70% dell'usabilità di un prodotto complesso — ed è invisibile finché non è sbagliata.",
+    sintesi: "Struttura, etichette e navigazione",
     accent: "sky",
     minutes: 55,
     outcomes: [
@@ -809,6 +811,7 @@ export const intermedioModules: Module[] = [
     title: "Stati, errori e microcopy",
     tagline:
       "Il prodotto vive negli stati intermedi. Il design che li ignora è una demo, non un prodotto.",
+    sintesi: "Stati vuoti, errori e parole giuste",
     accent: "blush",
     minutes: 40,
     outcomes: [

@@ -7,6 +7,7 @@ export const avanzatoModules: Module[] = [
     title: "Design system e token",
     tagline:
       "Un design system non è una libreria di componenti: è un accordo su come si prendono le decisioni.",
+    sintesi: "Token, componenti e regole condivise",
     accent: "sky",
     minutes: 55,
     outcomes: [
@@ -434,6 +435,7 @@ export const avanzatoModules: Module[] = [
     title: "Ricerca applicata al prodotto",
     tagline:
       "La domanda giusta con il metodo economico batte la domanda vaga con il metodo costoso.",
+    sintesi: "La domanda giusta, col metodo giusto",
     accent: "mint",
     minutes: 60,
     outcomes: [
@@ -858,6 +860,7 @@ export const avanzatoModules: Module[] = [
     title: "Accessibilità che regge un audit",
     tagline:
       "Non è una checklist a fine progetto: è un insieme di decisioni prese nelle prime due ore.",
+    sintesi: "Accessibile dalle prime decisioni",
     accent: "butter",
     minutes: 50,
     outcomes: [

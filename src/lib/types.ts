@@ -133,6 +133,8 @@ export interface Module {
   level: LevelId;
   title: string;
   tagline: string;
+  /** la tagline in poche parole, per le card del percorso: sta su una riga */
+  sintesi: string;
   /** parola chiave per l'accento cromatico della card */
   accent: "mint" | "sky" | "blush" | "butter";
   minutes: number;

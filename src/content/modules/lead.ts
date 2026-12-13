@@ -7,6 +7,7 @@ export const leadModules: Module[] = [
     title: "Scalare un'organizzazione di design",
     tagline:
       "Da un certo punto in poi il tuo impatto non passa più dal tuo lavoro, ma dalle condizioni che crei.",
+    sintesi: "Far crescere un team di design",
     accent: "butter",
     minutes: 60,
     outcomes: [
@@ -421,6 +422,7 @@ export const leadModules: Module[] = [
     title: "Design di piattaforma e migrazioni",
     tagline:
       "Progettare per più prodotti, più team e più anni — sapendo che ogni scelta diventa un vincolo per qualcun altro.",
+    sintesi: "Scelte che valgono per anni e più team",
     accent: "sky",
     minutes: 55,
     outcomes: [

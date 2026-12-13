@@ -7,6 +7,7 @@ export const expertModules: Module[] = [
     title: "Design etico e interfacce AI",
     tagline:
       "Progettare per sistemi che sbagliano in modo plausibile, in un contesto in cui la manipolazione è diventata illegale.",
+    sintesi: "Interfacce AI oneste, senza trucchi",
     accent: "blush",
     minutes: 65,
     outcomes: [
