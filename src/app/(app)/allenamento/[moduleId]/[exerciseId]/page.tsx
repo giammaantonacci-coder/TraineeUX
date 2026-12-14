@@ -52,6 +52,7 @@ export default async function AllenamentoPage({
         maxXp={Math.round(BASE_XP[exercise.type] * level.xpMultiplier)}
         capabilities={mod.capabilities}
         exercise={toPublicExercise(exercise)}
+        teoria={mod.lessons}
       />
     </div>
   );

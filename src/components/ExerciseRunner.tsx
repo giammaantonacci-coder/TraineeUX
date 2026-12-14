@@ -8,14 +8,25 @@ import type { Capability, LevelId } from "@/lib/types";
 import { MASTERY_THRESHOLD } from "@/lib/progression";
 import { badgeById } from "@/content/badges";
 import { EXERCISE_TYPE_LABEL, verdict } from "@/lib/labels";
-import { ACCENT_BG, Pill, ProgressBar, Prose, ScoreRing, renderInline } from "@/components/ui";
+import { ACCENT_BG, Pill, Prose, ScoreRing, renderInline } from "@/components/ui";
 import { Bity, moodForScore } from "@/components/Bity";
 import { CheckIcon, CircleIcon, FlameIcon, TrophyIcon } from "@/components/icons";
 import { PremioIcon } from "@/components/icone-premi";
 import { Mock } from "@/components/mocks";
 import { Approfondisci, ElencoFonti, ElencoVideo, OpzioniCorrette } from "@/components/correzione";
+import { Cornice, Domanda, Lettore, Opzione, impagina, type PaginaTeoria } from "@/components/Lettore";
 
 type Phase = "intro" | "run" | "done";
+
+/** Una schermata del lettore. */
+type Passo =
+  | ({ k: "teoria" } & PaginaTeoria)
+  | { k: "situazione" }
+  | { k: "domanda"; i: number }
+  | { k: "critique" }
+  | { k: "scelta"; i: number }
+  | { k: "scrivi" }
+  | { k: "valuta" };
 
 export function ExerciseRunner({
   moduleId,
@@ -26,6 +37,7 @@ export function ExerciseRunner({
   maxXp,
   capabilities,
   exercise,
+  teoria,
 }: {
   moduleId: string;
   moduleTitle: string;
@@ -35,6 +47,8 @@ export function ExerciseRunner({
   maxXp: number;
   capabilities: Capability[];
   exercise: PublicExercise;
+  /** le lezioni del modulo: la teoria che si legge prima delle domande */
+  teoria: { title: string; body: string[]; source?: string }[];
 }) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -48,7 +62,45 @@ export function ExerciseRunner({
   const [selected, setSelected] = useState<string[]>([]);
   const [text, setText] = useState("");
   const [selfScores, setSelfScores] = useState<Record<string, number>>({});
-  const [briefStage, setBriefStage] = useState<"write" | "assess">("write");
+
+  // Il lettore: la sequenza di schermate e quella in cui si è. La teoria del
+  // modulo apre la sequenza finché non la si è letta una volta su questo
+  // dispositivo; dopo si va dritti alle domande, e resta a un tocco dal menu.
+  const chiaveTeoria = `traineeux:teoria:${moduleId}`;
+  const [passi, setPassi] = useState<Passo[]>(() => costruisci(false));
+  const [passo, setPasso] = useState(0);
+
+  function costruisci(conTeoria: boolean): Passo[] {
+    const t: Passo[] = conTeoria ? impagina(teoria).map((x) => ({ k: "teoria" as const, ...x })) : [];
+    switch (exercise.type) {
+      case "quiz":
+        return [...t, ...exercise.questions.map((_, i) => ({ k: "domanda" as const, i }))];
+      case "critique":
+        return [...t, { k: "situazione" }, { k: "critique" }];
+      case "scenario":
+        return [...t, { k: "situazione" }, ...exercise.steps.map((_, i) => ({ k: "scelta" as const, i }))];
+      case "brief":
+        return [...t, { k: "situazione" }, { k: "scrivi" }, { k: "valuta" }];
+    }
+  }
+
+  function rivediTeoria() {
+    const nuovi = costruisci(true);
+    setPassi(nuovi);
+    setPasso(0);
+  }
+
+  // Superata l'ultima pagina di teoria, la si segna come letta.
+  useEffect(() => {
+    if (phase !== "run") return;
+    if (passi.some((x) => x.k === "teoria") && passi[passo]?.k !== "teoria") {
+      try {
+        window.localStorage.setItem(chiaveTeoria, "1");
+      } catch {
+        /* storage bloccato: la teoria tornerà la prossima volta, pazienza */
+      }
+    }
+  }, [phase, passi, passo, chiaveTeoria]);
 
   // Prevenzione degli errori, non messaggistica: un brief e' venti minuti di
   // scrittura, e un tocco sbagliato non deve buttarli. La bozza sopravvive a
@@ -98,6 +150,14 @@ export function ExerciseRunner({
 
   function begin() {
     startedAt.current = Date.now();
+    let letta = false;
+    try {
+      letta = window.localStorage.getItem(chiaveTeoria) === "1";
+    } catch {
+      /* senza storage si mostra la teoria: meglio una volta in più */
+    }
+    setPassi(costruisci(!letta));
+    setPasso(0);
     setPhase("run");
   }
 
@@ -142,7 +202,6 @@ export function ExerciseRunner({
     setSelected([]);
     setText("");
     setSelfScores({});
-    setBriefStage("write");
     setPhase("intro");
     window.scrollTo({ top: 0 });
   }
@@ -455,268 +514,277 @@ export function ExerciseRunner({
   }
 
   /* ------------------------------ RUN ------------------------------ */
-  return (
-    <div>
-      <div className="mb-5">
-        <h1 className="text-lg font-extrabold tracking-tight md:text-[21px]">
-          {exercise.title}
-        </h1>
-        <p className="mt-1 text-[13px] text-ink-muted">
-          {moduleTitle} · {EXERCISE_TYPE_LABEL[exercise.type]}
-        </p>
-      </div>
+  const p = passi[passo] ?? passi[0];
+  const ultimo = passo === passi.length - 1;
+  const puoiAndare = (() => {
+    switch (p.k) {
+      case "domanda":
+        return exercise.type === "quiz" && Boolean(choices[exercise.questions[p.i].id]);
+      case "scelta":
+        return exercise.type === "scenario" && Boolean(choices[exercise.steps[p.i].id]);
+      case "scrivi":
+        return text.trim().length >= 20;
+      case "valuta":
+        return complete;
+      default:
+        return true;
+    }
+  })();
 
-      {exercise.type === "quiz" ? (
-        <ol className="space-y-4">
-          {exercise.questions.map((q, i) => (
-            <li key={q.id} className="card-light p-5">
-              <fieldset>
-                <legend className="mb-3 text-[14px] font-bold leading-snug">
-                  <span className="mr-2 text-ink-muted">{i + 1}.</span>
-                  {q.prompt}
-                </legend>
-                {/* Quando la domanda chiede di immaginare uno schermo, lo
-                    schermo c'è: descritto a parole, il difetto si doveva
-                    ricostruire prima ancora di poterlo giudicare. */}
+  function avanti() {
+    if (ultimo) send();
+    else setPasso((n) => n + 1);
+  }
+
+  function esci() {
+    const qualcosa =
+      Object.keys(choices).length > 0 || selected.length > 0 || text.trim().length > 0;
+    if (qualcosa && !window.confirm("Uscire dall'esercizio? Le risposte date finora si perdono.")) {
+      return;
+    }
+    setPhase("intro");
+  }
+
+  return (
+    <Lettore
+      passo={passo}
+      avanzamento={((passo + 1) / passi.length) * 100}
+      onEsci={esci}
+      menu={[
+        ...(passi.some((x) => x.k === "teoria")
+          ? [{ etichetta: "Rivedi la teoria", onClick: () => setPasso(0) }]
+          : [{ etichetta: "Leggi la teoria", onClick: () => rivediTeoria() }]),
+        { etichetta: "Esci dall'esercizio", onClick: esci },
+      ]}
+      pulsante={{
+        etichetta: pending ? "Correggo…" : ultimo ? "Consegna" : "Continua",
+        onClick: avanti,
+        disabilitato: !puoiAndare,
+        occupato: pending,
+      }}
+    >
+      {p.k === "teoria" ? (
+        <article>
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            Teoria{p.di > 1 ? ` · ${p.n} di ${p.di}` : ""}
+          </p>
+          <h2 className="mt-2 text-[21px] font-extrabold leading-tight tracking-tight">{p.titolo}</h2>
+          <div className="mt-4 text-[15px]">
+            <Prose paragraphs={p.paragrafi} />
+          </div>
+          {p.fonte ? (
+            <p className="mt-5 text-[12px] font-medium text-ink-muted">Fonte: {p.fonte}</p>
+          ) : null}
+          {passo === 0 ? (
+            <button
+              type="button"
+              onClick={() => setPasso(passi.findIndex((x) => x.k !== "teoria"))}
+              className="tappable mt-6 rounded-full px-1 py-1 text-[13px] font-semibold text-ink-muted underline underline-offset-2"
+            >
+              Salta la teoria
+            </button>
+          ) : null}
+        </article>
+      ) : null}
+
+      {p.k === "situazione" ? (
+        <article>
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            {exercise.type === "critique"
+              ? `Lente: ${exercise.lens}`
+              : exercise.type === "brief"
+                ? `Il brief · ${exercise.minutes} minuti`
+                : "La situazione"}
+          </p>
+          <p className="mt-3 text-[16px] leading-relaxed">
+            {exercise.type === "critique"
+              ? exercise.context
+              : exercise.type === "scenario"
+                ? exercise.setup
+                : exercise.type === "brief"
+                  ? exercise.brief
+                  : null}
+          </p>
+          {exercise.type === "brief" ? (
+            <div className="mt-6 space-y-5">
+              <div>
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">Vincoli</h3>
+                <ul className="mt-2 space-y-1.5">
+                  {exercise.constraints.map((c) => (
+                    <li key={c} className="flex gap-2 text-[14px] leading-relaxed">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blush-deep" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">Cosa consegnare</h3>
+                <ul className="mt-2 space-y-1.5">
+                  {exercise.deliverables.map((d) => (
+                    <li key={d} className="flex gap-2 text-[14px] leading-relaxed">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint-deep" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : null}
+          {exercise.type === "scenario" ? (
+            <p className="mt-5 text-[13px] leading-relaxed text-ink-muted">
+              Le conseguenze le vedi solo alla fine. Decidi come decideresti davvero, non come
+              pensi voglia l&apos;esercizio.
+            </p>
+          ) : null}
+        </article>
+      ) : null}
+
+      {p.k === "domanda" && exercise.type === "quiz"
+        ? (() => {
+            const q = exercise.questions[p.i];
+            return (
+              <div>
+                {/* Quando la domanda chiede di guardare uno schermo, lo
+                    schermo sta in cima in una cornice, come nelle domande
+                    a immagine di Uxcel. */}
                 {q.mockId ? (
-                  <div className="mb-4">
-                    <Mock id={q.mockId} />
+                  <div className="mb-5">
+                    <Cornice>
+                      <Mock id={q.mockId} />
+                    </Cornice>
                   </div>
                 ) : null}
-                <div className="space-y-2">
+                <Domanda>{q.prompt}</Domanda>
+                <div role="radiogroup" aria-label={q.prompt} className="mt-5 space-y-3">
                   {q.options.map((o) => (
-                    <Choice
+                    <Opzione
                       key={o.id}
-                      name={q.id}
-                      value={o.id}
-                      label={o.label}
-                      checked={choices[q.id] === o.id}
-                      onChange={() => setChoices((c) => ({ ...c, [q.id]: o.id }))}
+                      etichetta={o.label}
+                      scelta={choices[q.id] === o.id}
+                      onClick={() => setChoices((c) => ({ ...c, [q.id]: o.id }))}
                     />
                   ))}
                 </div>
-              </fieldset>
-            </li>
-          ))}
-        </ol>
-      ) : null}
-
-      {exercise.type === "critique" ? (
-        <div className="space-y-5">
-          <div className="card-light p-5">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-              Lente: {exercise.lens}
-            </p>
-            <p className="mt-2 text-[14px] leading-relaxed">{exercise.context}</p>
-          </div>
-
-          <Mock id={exercise.mockId} />
-
-          <div className="card-light p-5">
-            <fieldset>
-              <legend className="mb-1 text-[14px] font-bold">
-                Quali di queste sono difetti reali?
-              </legend>
-              <p className="mb-4 text-[13px] text-ink-muted">
-                Seleziona solo ciò che è davvero un problema. Ogni trappola che
-                segnali costa un punto, come un difetto mancato.
-              </p>
-              <div className="space-y-2">
-                {exercise.issues.map((issue) => (
-                  <Choice
-                    key={issue.id}
-                    type="checkbox"
-                    name={issue.id}
-                    value={issue.id}
-                    label={issue.label}
-                    checked={selected.includes(issue.id)}
-                    onChange={() =>
-                      setSelected((s) =>
-                        s.includes(issue.id)
-                          ? s.filter((x) => x !== issue.id)
-                          : [...s, issue.id],
-                      )
-                    }
-                  />
-                ))}
               </div>
-            </fieldset>
+            );
+          })()
+        : null}
+
+      {p.k === "critique" && exercise.type === "critique" ? (
+        <div>
+          <div className="mb-5">
+            <Cornice>
+              <Mock id={exercise.mockId} />
+            </Cornice>
+          </div>
+          <Domanda>Quali di queste sono difetti reali?</Domanda>
+          <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">
+            Seleziona solo i problemi veri: ogni trappola segnalata costa come un difetto mancato.
+          </p>
+          <div className="mt-5 space-y-3">
+            {exercise.issues.map((issue) => (
+              <Opzione
+                key={issue.id}
+                multipla
+                etichetta={issue.label}
+                scelta={selected.includes(issue.id)}
+                onClick={() =>
+                  setSelected((s) =>
+                    s.includes(issue.id) ? s.filter((x) => x !== issue.id) : [...s, issue.id],
+                  )
+                }
+              />
+            ))}
           </div>
         </div>
       ) : null}
 
-      {exercise.type === "scenario" ? (
-        <div className="space-y-4">
-          <div className="card-dark p-5 md:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
-              La situazione
-            </p>
-            <p className="mt-2 text-[14px] leading-relaxed text-white/85">
-              {exercise.setup}
-            </p>
-          </div>
-          <p className="text-[13px] text-ink-muted">
-            Le conseguenze le vedi solo alla consegna. Decidi come decideresti
-            davvero, non come pensi voglia l&apos;esercizio.
-          </p>
-          <ol className="space-y-4">
-            {exercise.steps.map((step, i) => (
-              <li key={step.id} className="card-light p-5">
-                <p className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
-                  Decisione {i + 1} di {exercise.steps.length}
+      {p.k === "scelta" && exercise.type === "scenario"
+        ? (() => {
+            const step = exercise.steps[p.i];
+            return (
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+                  Decisione {p.i + 1} di {exercise.steps.length}
                 </p>
-                <p className="mb-3 text-[14px] leading-relaxed">{step.situation}</p>
-                <fieldset>
-                  <legend className="mb-3 text-[14px] font-bold leading-snug">
-                    {step.question}
-                  </legend>
-                  <div className="space-y-2">
-                    {step.options.map((o) => (
-                      <Choice
-                        key={o.id}
-                        name={step.id}
-                        value={o.id}
-                        label={o.label}
-                        checked={choices[step.id] === o.id}
-                        onChange={() => setChoices((c) => ({ ...c, [step.id]: o.id }))}
-                      />
-                    ))}
-                  </div>
-                </fieldset>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{step.situation}</p>
+                <div className="mt-4">
+                  <Domanda>{step.question}</Domanda>
+                </div>
+                <div role="radiogroup" aria-label={step.question} className="mt-5 space-y-3">
+                  {step.options.map((o) => (
+                    <Opzione
+                      key={o.id}
+                      etichetta={o.label}
+                      scelta={choices[step.id] === o.id}
+                      onClick={() => setChoices((c) => ({ ...c, [step.id]: o.id }))}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })()
+        : null}
+
+      {p.k === "scrivi" && exercise.type === "brief" ? (
+        <div>
+          <Domanda>La tua risposta</Domanda>
+          <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">
+            Scrivi come a un collega: punti, non prosa. La legge solo chi la scrive; la rubrica
+            arriva dopo.
+          </p>
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={14}
+            placeholder="1. …"
+            aria-label="La tua risposta al brief"
+            className="mt-4 w-full rounded-2xl border-[1.5px] border-black/[0.09] bg-white p-4 text-[15px] leading-relaxed focus:border-ink focus:outline-none"
+          />
+          {text.trim().length < 20 ? (
+            <p className="mt-2 text-[12px] text-ink-muted">
+              Scrivi almeno qualche riga prima di passare all&apos;autovalutazione.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {p.k === "valuta" && exercise.type === "brief" ? (
+        <div>
+          <Domanda>Datti un voto</Domanda>
+          <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">
+            Rileggi quello che hai scritto, criterio per criterio. Sii severo: valutarti largo
+            rende inutile l&apos;esercizio.
+          </p>
+          <ul className="mt-5 space-y-3">
+            {exercise.rubric.map((r) => (
+              <li key={r.id} className="rounded-2xl border-[1.5px] border-black/[0.09] bg-white p-4">
+                <p className="text-[15px] font-bold">{r.criterion}</p>
+                <p className="mt-1 text-[13px] leading-snug text-ink-muted">{r.description}</p>
+                <p className="mt-2 text-[13px] leading-snug">{renderInline(r.excellent)}</p>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {[
+                    { v: 0, label: "0 · no" },
+                    { v: 1, label: "1 · in parte" },
+                    { v: 2, label: "2 · pieno" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.v}
+                      type="button"
+                      aria-pressed={selfScores[r.id] === opt.v}
+                      onClick={() => setSelfScores((s) => ({ ...s, [r.id]: opt.v }))}
+                      className={`tappable rounded-xl py-2.5 text-[13px] font-semibold ${
+                        selfScores[r.id] === opt.v ? "bg-ink text-white" : "bg-black/5 text-ink-muted"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
-          </ol>
-        </div>
-      ) : null}
-
-      {exercise.type === "brief" ? (
-        <div className="space-y-4">
-          <div className="card-dark p-5 md:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">
-              Il brief · {exercise.minutes} minuti
-            </p>
-            <p className="mt-2 text-[14px] leading-relaxed text-white/85">
-              {exercise.brief}
-            </p>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-2">
-            <div className="card-light p-5">
-              <h2 className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                Vincoli
-              </h2>
-              <ul className="space-y-1.5">
-                {exercise.constraints.map((c) => (
-                  <li key={c} className="flex gap-2 text-[13px] leading-relaxed">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blush-deep" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="card-light p-5">
-              <h2 className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                Cosa consegnare
-              </h2>
-              <ul className="space-y-1.5">
-                {exercise.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2 text-[13px] leading-relaxed">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint-deep" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {briefStage === "write" ? (
-            <div className="card-light p-5">
-              <label htmlFor="brief-text" className="mb-2 block text-[14px] font-bold">
-                La tua risposta
-              </label>
-              <p className="mb-3 text-[13px] text-ink-muted">
-                Scrivi come scriveresti a un collega: punti, non prosa. Non la
-                legge nessuno tranne te. L&apos;autovalutazione arriva dopo, con la
-                rubrica davanti.
-              </p>
-              <textarea
-                id="brief-text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={14}
-                placeholder="1. …"
-                className="w-full rounded-2xl border border-black/10 bg-white p-4 text-[14px] leading-relaxed focus:border-ink focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setBriefStage("assess");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                disabled={text.trim().length < 20}
-                className="tappable mt-4 rounded-full bg-ink px-6 py-3.5 text-[13px] font-bold text-white disabled:opacity-40"
-              >
-                Ho finito, passa alla rubrica
-              </button>
-              {text.trim().length < 20 ? (
-                <p className="mt-2 text-[13px] text-ink-muted">
-                  Scrivi qualcosa prima di passare all&apos;autovalutazione.
-                </p>
-              ) : null}
-            </div>
-          ) : (
-            <div className="card-light p-5">
-              <h2 className="text-[14px] font-bold">Autovalutazione</h2>
-              <p className="mt-1 mb-4 text-[13px] leading-relaxed text-ink-muted">
-                Rileggi quello che hai scritto e datti un voto per ogni criterio.
-                Sii severo: valutarti largo è l&apos;unico modo di rendere inutile
-                l&apos;esercizio.
-              </p>
-              <ul className="space-y-4">
-                {exercise.rubric.map((r) => (
-                  <li key={r.id} className="border-t border-black/5 pt-4 first:border-0 first:pt-0">
-                    <p className="text-[14px] font-bold">{r.criterion}</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
-                      {r.description}
-                    </p>
-                    <p className="mt-2 text-[13px] leading-relaxed">
-                      {renderInline(r.excellent)}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {[
-                        { v: 0, label: "0 — non l'ho fatto" },
-                        { v: 1, label: "1 — parzialmente" },
-                        { v: 2, label: "2 — pienamente" },
-                      ].map((opt) => (
-                        <button
-                          key={opt.v}
-                          type="button"
-                          aria-pressed={selfScores[r.id] === opt.v}
-                          onClick={() =>
-                            setSelfScores((s) => ({ ...s, [r.id]: opt.v }))
-                          }
-                          className={`tappable rounded-full px-4 py-2.5 text-[13px] font-semibold ${
-                            selfScores[r.id] === opt.v
-                              ? "bg-ink text-white"
-                              : "bg-black/5 text-ink-muted hover:bg-black/10"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={() => setBriefStage("write")}
-                className="mt-4 text-[13px] font-semibold text-ink-muted underline"
-              >
-                Torna al testo
-              </button>
-            </div>
-          )}
+          </ul>
         </div>
       ) : null}
 
@@ -725,136 +793,7 @@ export function ExerciseRunner({
           {error}
         </p>
       ) : null}
-
-      {/* Riserva lo spazio che la barra occupava quando stava nel flusso: da
-          fissa non ne occupa più, e senza questo coprirebbe l'ultima risposta. */}
-      {!(exercise.type === "brief" && briefStage === "write") ? (
-        <div aria-hidden="true" className="h-24 md:h-20" />
-      ) : null}
-
-      {/* Fissa e non sticky: su iOS lo scorrimento a inerzia ridisegna un
-          elemento sticky nel punto sbagliato, e la barra restava piantata a
-          metà schermo. Fissa non dipende dallo scorrimento.
-          L'incolonnamento con il contenuto va rifatto a mano, perché un
-          elemento fisso è ancorato alla finestra e non alla colonna. */}
-      {!(exercise.type === "brief" && briefStage === "write") ? (
-        <div className="fixed inset-x-0 bottom-[calc(6.25rem+env(safe-area-inset-bottom))] z-30 px-4 md:bottom-6 md:px-6">
-          {/* max-w-5xl e il rientro da desktop replicano la colonna del
-              contenuto: 224px di barra laterale più 32px di stacco. */}
-          <div className="vetro-sfocato mx-auto flex max-w-5xl bg-white/[0.97] items-center gap-3 rounded-full p-2 pl-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(15,17,23,0.08),0_18px_36px_-20px_rgba(15,17,23,0.65)] md:ml-[calc(50%-32rem+16rem)]">
-            <div className="min-w-0 flex-1">
-              {/* Il conteggio cambia a ogni risposta: senza regione live, chi
-                  usa uno screen reader non sa di aver completato. */}
-              <p
-                aria-live="polite"
-                className="truncate text-[13px] font-semibold"
-              >
-                {statusLabel(exercise, choices, selected, selfScores)}
-              </p>
-              {exercise.type !== "critique" ? (
-                <ProgressBar
-                  className="mt-1.5"
-                  value={progressOf(exercise, choices, selfScores)}
-                />
-              ) : null}
-            </div>
-            <button
-              type="button"
-              onClick={send}
-              disabled={!complete || pending}
-              aria-busy={pending}
-              className="tappable shrink-0 rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white disabled:opacity-40"
-            >
-              {pending ? "Correggo…" : "Consegna"}
-            </button>
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-/** Stato compatto per la barra di consegna: una riga, e dice qualcosa di vero. */
-function statusLabel(
-  exercise: PublicExercise,
-  choices: Record<string, string>,
-  selected: string[],
-  selfScores: Record<string, number>,
-): string {
-  switch (exercise.type) {
-    case "quiz": {
-      const done = exercise.questions.filter((q) => choices[q.id]).length;
-      return `${done} di ${exercise.questions.length} risposte`;
-    }
-    case "scenario": {
-      const done = exercise.steps.filter((s) => choices[s.id]).length;
-      return `${done} di ${exercise.steps.length} decisioni`;
-    }
-    case "brief": {
-      const done = exercise.rubric.filter((r) => selfScores[r.id] !== undefined).length;
-      return `${done} di ${exercise.rubric.length} criteri valutati`;
-    }
-    case "critique":
-      return selected.length === 0
-        ? "Nessun difetto segnalato"
-        : `${selected.length} ${selected.length === 1 ? "difetto segnalato" : "difetti segnalati"}`;
-  }
-}
-
-function progressOf(
-  exercise: PublicExercise,
-  choices: Record<string, string>,
-  selfScores: Record<string, number>,
-): number {
-  switch (exercise.type) {
-    case "quiz": {
-      const done = exercise.questions.filter((q) => choices[q.id]).length;
-      return (done / exercise.questions.length) * 100;
-    }
-    case "scenario": {
-      const done = exercise.steps.filter((s) => choices[s.id]).length;
-      return (done / exercise.steps.length) * 100;
-    }
-    case "brief": {
-      const done = exercise.rubric.filter((r) => selfScores[r.id] !== undefined).length;
-      return (done / exercise.rubric.length) * 100;
-    }
-    case "critique":
-      return 100;
-  }
-}
-
-function Choice({
-  type = "radio",
-  name,
-  value,
-  label,
-  checked,
-  onChange,
-}: {
-  type?: "radio" | "checkbox";
-  name: string;
-  value: string;
-  label: string;
-  checked: boolean;
-  onChange: () => void;
-}) {
-  return (
-    <label
-      className={`tappable flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-[14px] leading-relaxed ${
-        checked ? "border-ink bg-ink/5" : "border-black/10 hover:border-black/25"
-      }`}
-    >
-      <input
-        type={type}
-        name={name}
-        value={value}
-        checked={checked}
-        onChange={onChange}
-        className="mt-1 h-4 w-4 shrink-0 accent-[#0f1117]"
-      />
-      <span>{label}</span>
-    </label>
+    </Lettore>
   );
 }
 
